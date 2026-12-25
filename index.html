@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MineMath</title>
-<meta name="claude:search" content="Et 3D-blokkspill i nettleseren der barn utforsker fire øyer, hakker krystaller, lager verktøy og hjelper innbyggere med å bygge ved å løse mattestykker. Egne øyer for klokka, penger og former. Vanskelighetsgrad velges etter trinn, fra 1. til 7., og tilpasser seg underveis. Pikselteksturer, vann, skygger og døgnrytme. Norwegian voxel math game, Minecraft-like, learning game for kids.">
+<meta name="claude:search" content="Et 3D-blokkspill i nettleseren der barn utforsker fire øyer, hakker krystaller, lager verktøy, temmer kjæledyr og hjelper innbyggere med å bygge ved å løse mattestykker. Egne øyer for klokka, penger og former. Vanskelighetsgrad velges etter trinn, fra 1. til 7., og tilpasser seg underveis. Pikselteksturer, vann, skygger og døgnrytme. Norwegian voxel math game, Minecraft-like, learning game for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -52,6 +52,12 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
 #talk .panel{width:min(100%,460px)}#talk .who{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}#tkF{width:96px;height:96px;flex:none;box-shadow:0 0 0 4px var(--edge)}#tkT{margin:8px 0 0;font-size:19px;line-height:1.4}
 #q .st{display:block;font:500 18px/1.4 Rubik,sans-serif;text-align:left;margin-bottom:6px}
 #friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#0003;padding:8px;font-size:14px;line-height:1.3}.fr img{width:44px;height:44px}.fr b{font-size:16px}.fr button{padding:8px 12px}
+/* kjæledyr */
+#pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}#pets .fr img{image-rendering:auto}#pets .help{grid-column:1/-1}.fr .by{display:grid;gap:6px}
+#nmF{width:112px;height:112px;flex:none;box-shadow:0 0 0 4px var(--edge)}#name h2{overflow-wrap:anywhere}#name h3{font-size:18px;margin:16px 0 8px}
+#nmL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#nmL button{font-size:18px;min-height:52px;padding:6px}
+#nmC button{width:48px;height:48px;padding:0}#nmC button[aria-pressed=true]{background:var(--c);box-shadow:inset 0 0 0 4px #fff,0 0 0 3px var(--dark)}#nmC button{background:var(--c)}
+#nmI{flex:1;min-width:140px;font:500 18px Rubik,sans-serif;color:var(--cream);background:var(--dark);border:0;box-shadow:inset 0 0 0 2px var(--edge);padding:10px 12px;min-height:48px;-webkit-user-select:text;user-select:text}#nmI:focus{outline:3px solid var(--sea)}
 /* byggeskolen */
 #pic,#sk{display:none}
 body.sk #quest{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-items:center;width:min(370px,calc(100% - 108px));max-width:none}
@@ -155,6 +161,13 @@ svg.pic text{font:700 10px Rubik,sans-serif;text-anchor:middle;fill:#2a1a15}svg.
   <div id="q"></div><div id="ans" aria-live="polite"></div><div id="hint"></div><div id="pad"></div>
 </div></div>
 <div id="talk" class="veil" hidden><div class="panel" role="dialog" aria-labelledby="tkN"><div class="who"><img class="i" id="tkF" alt=""><div><h2 id="tkN"></h2><p id="tkT"></p></div></div><div class="row" id="tkB"></div></div></div>
+<div id="name" class="veil" hidden><div class="panel" role="dialog" aria-labelledby="nmT">
+  <div class="who" style="display:flex;gap:18px;align-items:center"><img id="nmF" alt=""><h2 id="nmT" style="font-size:36px"></h2></div>
+  <h3>Velg navn</h3><div class="pick" id="nmL"></div>
+  <div class="row" style="margin-top:8px"><button id="nmM">Flere navn</button><input id="nmI" maxlength="12" placeholder="Skriv selv" aria-label="Skriv navnet selv" autocomplete="off" spellcheck="false"></div>
+  <h3>Halsbånd</h3><div class="row pick" id="nmC"></div>
+  <div class="row" style="margin-top:20px"><button class="go" id="nmOk" style="flex:1;font-size:19px">Ferdig</button></div>
+</div></div>
 <div id="craft" class="veil" hidden><div class="panel w" role="dialog"><div class="head"><h2>Verksted</h2><button data-close>Lukk</button></div><div id="recs"></div></div></div>
 <div id="menu" class="veil" hidden><div class="panel w" role="dialog"><div class="head"><h2>Meny</h2><button data-close>Tilbake til spillet</button></div>
   <div class="me"><img class="i" id="meF" alt=""><b id="meN"></b><button id="oSwap">Bytt spiller</button></div>
@@ -162,6 +175,7 @@ svg.pic text{font:700 10px Rubik,sans-serif;text-anchor:middle;fill:#2a1a15}svg.
   <h3>Regnearter</h3><div class="row pick" id="mOps"></div>
   <h3>Øyer</h3><div class="row"><button id="oMap">Åpne kartet</button></div>
   <h3>Venner på Hjemøya</h3><div id="friends"></div>
+  <h3>Kjæledyr</h3><div id="pets"></div>
   <h3>Byggeskole</h3><div class="row"><button id="oSchool"></button></div>
   <h3>Fremgang</h3><div id="stats"></div>
   <h3>Innstillinger</h3><div class="row pick"><button id="oSnd">Lyd</button><button id="oGfx">Høy grafikk</button><button id="oNew">Ny verden</button></div>
@@ -770,24 +784,29 @@ function drawBeams() {
 const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.castShadow = true; return m; };
 const animals = [];
 function makeAnimals() {
-  animals.splice(0).forEach(a => scene.remove(a.g));
-  if (S.isle) { for (let k = 0, t = 0; k < 14 && t < 1500; t++) { const x = rint(12, W - 12), z = rint(12, W - 12), y = top(x, z); if (y <= SEA || ![SAND, SNOWB, GRASS, BASALT].includes(get(x, y, z)) || Math.hypot(x - C0, z - C0) < 10) continue; isleBeast(x + .5, y + 1, z + .5); k++; } return; }
+  animals.splice(0).forEach(a => scene.remove(a.g)); makePets();
+  if (S.isle) { for (let k = 0, t = 0; k < 14 && t < 1500; t++) { const x = rint(12, W - 12), z = rint(12, W - 12), y = top(x, z); if (y <= SEA || ![SAND, SNOWB, GRASS, BASALT].includes(get(x, y, z)) || Math.hypot(x - C0, z - C0) < 10) continue; beast(x + .5, y + 1, z + .5, [0, 'kamel', 'pingvin', 'ogle'][S.isle]); k++; } return; }
   for (let k = 0, t = 0; k < 14 && t < 900; t++) {
     const x = rint(20, W - 20), z = rint(20, W - 20), y = top(x, z); if (get(x, y, z) !== GRASS || Math.hypot(x - C0, z - C0) < 8) continue;
-    beast(x + .5, y + 1, z + .5, k); k++;
+    beast(x + .5, y + 1, z + .5, k % 3 === 2 ? 'rev' : k % 4 === 1 ? 'brun' : 'sau'); k++;
   }
 }
-function beast(x, y, z, k) {
-    const g = new THREE.Group(), fox = k % 3 === 2, legs = [];
-    if (fox) { g.add(box(.42, .4, .85, 0xe8743a, 0, .5, 0), box(.44, .4, .4, 0xf08546, 0, .72, .58), box(.22, .16, .2, 0xfff3e4, 0, .62, .86), box(.12, .16, .08, 0x3a2420, -.14, 1, .5), box(.12, .16, .08, 0x3a2420, .14, 1, .5), box(.24, .24, .5, 0xe8743a, 0, .6, -.62), box(.2, .2, .16, 0xfff3e4, 0, .6, -.92)); }
-    else { const c = k % 4 === 1 ? 0x6a5148 : 0xfaf4ea; g.add(box(.8, .72, 1.1, c, 0, .8, 0), box(.46, .46, .42, 0xd9b9a0, 0, 1.12, .68), box(.52, .2, .36, c, 0, 1.4, .64), box(.14, .1, .26, 0xc9a48c, -.32, 1.18, .62), box(.14, .1, .26, 0xc9a48c, .32, 1.18, .62)); }
-    const e = fox ? [.12, .78, .79] : [.14, 1.18, .9]; g.add(box(.07, .1, .02, 0x1b1410, -e[0], e[1], e[2]), box(.07, .1, .02, 0x1b1410, e[0], e[1], e[2]));
-    for (const a of [-1, 1]) for (const b of [-1, 1]) { const l = box(fox ? .12 : .18, fox ? .34 : .46, fox ? .12 : .18, fox ? 0x3a2420 : 0x4f3d36, a * (fox ? .14 : .26), fox ? .17 : .23, b * (fox ? .28 : .36)); g.add(l); legs.push(l); }
-    g.position.set(x, y, z); scene.add(g); const a = { g, legs, h: Math.random() * 6, t: 0, go: 0, sp: fox ? 1.7 : .9 }; animals.push(a); return a;
+// kind: ett av dyrene i BEASTS. Samme modell brukes for ville dyr, kjæledyr og portretter.
+function beastModel(kind) {
+  const g = new THREE.Group(), legs = [], leg = (w, h, c, a, b) => { const l = box(w, h, w, c, a, h / 2, b); g.add(l); legs.push(l); }, eyes = (a, b, c, w = .06, h = .09) => g.add(box(w, h, .02, 0x1b1410, -a, b, c), box(w, h, .02, 0x1b1410, a, b, c)), four = (w, h, c, x, z) => { for (const a of [-x, x]) for (const b of [-z, z]) leg(w, h, c, a, b); };
+  if (kind === 'rev') { g.add(box(.42, .4, .85, 0xe8743a, 0, .5, 0), box(.44, .4, .4, 0xf08546, 0, .72, .58), box(.22, .16, .2, 0xfff3e4, 0, .62, .86), box(.12, .16, .08, 0x3a2420, -.14, 1, .5), box(.12, .16, .08, 0x3a2420, .14, 1, .5), box(.24, .24, .5, 0xe8743a, 0, .6, -.62), box(.2, .2, .16, 0xfff3e4, 0, .6, -.92)); eyes(.12, .78, .79, .07, .1); four(.12, .34, 0x3a2420, .14, .28); }
+  else if (kind === 'kamel') { const c = 0xc99653; g.add(box(.72, .62, 1.35, c, 0, 1.2, 0), box(.46, .38, .5, 0xb58244, 0, 1.66, -.05), box(.28, .8, .28, c, 0, 1.62, .8), box(.34, .32, .56, c, 0, 2.06, .98), box(.08, .14, .08, 0xb58244, -.15, 2.28, .84), box(.08, .14, .08, 0xb58244, .15, 2.28, .84)); eyes(.12, 2.12, 1.27); for (const a of [-.24, .24]) for (const b of [-.5, .5]) leg(.17, .92, 0xb58244, a, b); }
+  else if (kind === 'pingvin') { g.add(box(.52, .7, .42, 0x26303f, 0, .5, 0), box(.4, .56, .04, 0xffffff, 0, .46, .22), box(.44, .34, .4, 0x26303f, 0, .98, 0), box(.34, .18, .04, 0xffffff, 0, .94, .21), box(.14, .08, .18, 0xffa62b, 0, .9, .28), box(.08, .44, .26, 0x26303f, -.31, .56, 0), box(.08, .44, .26, 0x26303f, .31, .56, 0)); eyes(.1, 1.02, .24); leg(.18, .14, 0xffa62b, -.13, .06); leg(.18, .14, 0xffa62b, .13, .06); }
+  else if (kind === 'ogle') { const c = 0xd2452c; g.add(box(.5, .26, 1, c, 0, .32, 0), box(.42, .26, .42, 0xe5603a, 0, .4, .66), box(.24, .16, .6, c, 0, .3, -.75), box(.12, .1, .4, 0xffb03a, 0, .28, -1.2)); for (let i = 0; i < 4; i++) g.add(box(.1, .14, .14, 0xffc83d, 0, .5, .3 - i * .25)); eyes(.13, .46, .88); for (const a of [-.28, .28]) for (const b of [-.32, .34]) leg(.13, .2, 0x9c2f20, a, b); }
+  else { const c = kind === 'brun' ? 0x6a5148 : 0xfaf4ea; g.add(box(.8, .72, 1.1, c, 0, .8, 0), box(.46, .46, .42, 0xd9b9a0, 0, 1.12, .68), box(.52, .2, .36, c, 0, 1.4, .64), box(.14, .1, .26, 0xc9a48c, -.32, 1.18, .62), box(.14, .1, .26, 0xc9a48c, .32, 1.18, .62)); eyes(.14, 1.18, .9, .07, .1); four(.18, .46, 0x4f3d36, .26, .36); }
+  return { g, legs };
 }
+function beast(x, y, z, kind) { const m = beastModel(kind); m.g.position.set(x, y, z); scene.add(m.g); const a = { ...m, kind, h: Math.random() * 6, t: 0, go: 0, sp: { rev: 1.7, kamel: 1, pingvin: .7, ogle: 1 }[kind] || .9 }; animals.push(a); return a; }
 const top = (x, z) => { for (let y = H - 1; y > 0; y--) { const b = get(x, y, z); if (b && B[b].solid) return y; } return 0; };
 function moveAnimals(dt) {
   for (const a of animals) {
+    if (a.pet) { movePet(a, dt); continue; }
+    if (a === friend && panel) { a.go = 0; a.t = 1; a.h = Math.atan2(P.x - a.g.position.x, P.z - a.g.position.z); }
     if ((a.t -= dt) < 0) { a.t = 1.5 + Math.random() * 4; a.go = !a.pen && Math.random() < .6; a.h += (Math.random() - .5) * 3; }
     const p = a.g.position; let fy = Math.floor(p.y + .01);
     if (a.go) { const nx = p.x + Math.sin(a.h) * a.sp * dt, nz = p.z + Math.cos(a.h) * a.sp * dt, bx = Math.floor(nx + Math.sin(a.h) * .4), bz = Math.floor(nz + Math.cos(a.h) * .4); const up = solid(bx, fy, bz); if (up && solid(bx, fy + 1, bz) || !up && !solid(bx, fy - 1, bz) && !solid(bx, fy - 2, bz) || get(bx, fy, bz) === WATER || get(bx, fy - 1, bz) === WATER) { a.h += 2; a.t = 1; } else { p.x = nx; p.z = nz; } }
@@ -902,7 +921,7 @@ function addPerson(i, x, y, z) {
     const mark = new THREE.Group(), mm = new THREE.MeshBasicMaterial({ color: 0xffc83d, fog: false }); for (const [hh, y] of [[.42, .38], [.15, 0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.16, hh, .16), mm); m.position.y = y; mark.add(m); } mark.position.y = 2.25; mark.scale.setScalar(.62); g.add(mark);
     g.position.set(x, y, z); scene.add(g); folk.push({ ...p, mark, i, wave: 0 });
 }
-function penSheep() { const [x, z] = S.vill[0]; animals.filter(a => a.pen).forEach(a => { scene.remove(a.g); animals.splice(animals.indexOf(a), 1); }); const a = beast(x + 2, top(x + 1, z + 1) + 1, z + 2, 0); a.pen = 1; a.sp = 0; }
+function penSheep() { const [x, z] = S.vill[0]; animals.filter(a => a.pen).forEach(a => { scene.remove(a.g); animals.splice(animals.indexOf(a), 1); }); const a = beast(x + 2, top(x + 1, z + 1) + 1, z + 2, 'sau'); a.pen = 1; a.sp = 0; }
 const has = i => S.school ? false : i > 9 ? true : S.job ? S.job.i === i && S.job.ready : true; // viser figuren utropstegn?
 function moveFolk(dt) {
   const t = U.uTime.value; let near = null, nd = 3.6;
@@ -913,7 +932,8 @@ function moveFolk(dt) {
     p.mark.visible = has(p.i) && !(p.i === 10 && S.sail) && !(p.i > 10 && isleState().met); p.mark.position.y = 2.25 + Math.sin(t * 3 + p.i) * .08; p.mark.rotation.y = t * 1.5;
     if (d < nd && Math.sin(P.yaw) * dx + Math.cos(P.yaw) * dz > 0 && Math.abs(P.y - q.y) < 3 && has(p.i)) { nd = d; near = p; }
   }
-  const b = $('bTalk'), show = near && playing && !panel; if (b.hidden === !!show) b.hidden = !show; if (show && +b.dataset.i !== near.i || show && !b.textContent) { b.dataset.i = near.i; b.textContent = `Snakk med ${who(near.i).n}${TOUCH ? '' : ' (T)'}`; }
+  const b = $('bTalk'), can = playing && !panel, wild = can && !near && !S.school ? beastNear() : null; near = can && near; nearBeast = wild;
+  const text = near ? `Snakk med ${who(near.i).n}` : wild ? wild.pet ? `Kos med ${wild.pet.n}` : `Bli venn med ${BEASTS[wild.kind].den}` : ''; b.hidden = !text; if (near) b.dataset.i = near.i; if (text) { const t = text + (TOUCH ? '' : ' (T)'); if (b.textContent !== t) b.textContent = t; }
 }
 const lookDir = () => new THREE.Vector3(0, 0, -1).applyEuler(cam.rotation);
 function folkAt(v, max = 5) { const r = new THREE.Ray(cam.position, v), o = new THREE.Vector3(); let best = null; for (const p of folk) { const q = p.g.position, b = new THREE.Box3(new THREE.Vector3(q.x - .4, q.y, q.z - .4), new THREE.Vector3(q.x + .4, q.y + 1.9, q.z + .4)); if (r.intersectBox(b, o)) { const d = o.distanceTo(cam.position); if (d < max) { max = d; best = p; } } } return best && { p: best, d: max }; }
@@ -943,7 +963,9 @@ function face(f, i) { // lite portrett
   r(0x7fc4ee, 0, 0, 16, 16); r(f.coat, 3, 13, 10, 3); r(f.hair, 2, 6, 12, 8); r(0xf3c6a0, 4, 6, 8, 7); r(f.hat, 3, 4, 10, 2); r(f.hat, 5, 2, 7, 2); r(f.hat, 8, 1, 4, 1); r(0xfff6e6, 11, 0, 2, 2); r(0x1b1410, 5, 8, 1, 2); r(0x1b1410, 10, 8, 1, 2); r(0xe8a27e, 7, 9, 2, 2); r(0xf0957e, 4, 10, 1, 1); r(0xf0957e, 11, 10, 1, 1); if (i % 2 === 0 && i) r(f.hair, 4, 11, 8, 4); else r(0xb5563f, 7, 12, 2, 1); return c.toDataURL();
 }
 let talkFns = [];
-function say(i, text, btns) { const f = who(i); open('talk'); $('tkF').src = face(f, i); $('tkN').textContent = f.n[0].toUpperCase() + f.n.slice(1); $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
+const cap1 = t => t[0].toUpperCase() + t.slice(1);
+function say(i, text, btns) { const f = who(i); sayAs(face(f, i), cap1(f.n), text, btns); }
+function sayAs(src, name, text, btns) { open('talk'); $('tkF').src = src; $('tkN').textContent = name; $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
 $('tkB').onclick = e => { const k = e.target.dataset.b; if (!k) return; if (k === 'v') return speak($('tkT').textContent); const f = talkFns[k]; shut(!!f); f?.(); };
 function talk(i) {
   if (panel) return; if (S.school) return say(i, 'Hei! Bli ferdig hos Bo først, så kan du hjelpe meg.', [['Greit']]);
@@ -983,7 +1005,8 @@ function folkGoal() { // styrer oppdragslinjen når en figur venter
 }
 function drawFriends() { $('friends').innerHTML = FOLK.map((f, i) => `<div class="fr"><img class="i" src="${face(f, i)}" alt=""><div><b>${f.n}</b><br>${S.job?.i === i ? 'Du hjelper nå' : S.npc[i] ? `Hjulpet ${S.npc[i]} ${S.npc[i] === 1 ? 'gang' : 'ganger'}` : 'Trenger hjelp'}</div><button data-f="${i}" ${S.job || S.isle ? 'disabled' : ''}>Vis vei</button></div>`).join(''); }
 $('friends').onclick = e => { const i = e.target.dataset.f; if (i === undefined || S.job) return; S.track = +i; findGoal(); shut(); };
-$('bTalk').onclick = e => talk(+e.currentTarget.dataset.i);
+const chat = () => nearBeast ? meet(nearBeast) : talk(+$('bTalk').dataset.i);
+$('bTalk').onclick = chat;
 
 /* ============ BÅTEN, KARTET OG ØYBOERNE ============ */
 const PEOPLE = { 10: { n: 'skipper Storm', coat: 0x24508f, hat: 0xf4f7fb, hair: 0xe9e4da }, 11: { n: 'Solveig', coat: 0xe39b2d, hat: 0xfff0c9, hair: 0x3a2418 }, 12: { n: 'Isak', coat: 0x3f8fc4, hat: 0xd94f4f, hair: 0xd8b070 }, 13: { n: 'Embla', coat: 0x8f2f2a, hat: 0x3b3640, hair: 0xe0662c } };
@@ -1047,20 +1070,138 @@ function lightIsle(p) {
     } drawBar(); findGoal(); saveSoon();
   });
 }
-// Dyr på øyene: kamel, pingvin og ildøgle
-function isleBeast(x, y, z) {
-  const g = new THREE.Group(), legs = [], leg = (w, h, c, a, b) => { const l = box(w, h, w, c, a, h / 2, b); g.add(l); legs.push(l); }, eyes = (a, b, c) => g.add(box(.06, .09, .02, 0x1b1410, -a, b, c), box(.06, .09, .02, 0x1b1410, a, b, c));
-  if (S.isle === 1) { const c = 0xc99653; g.add(box(.72, .62, 1.35, c, 0, 1.2, 0), box(.46, .38, .5, 0xb58244, 0, 1.66, -.05), box(.28, .8, .28, c, 0, 1.62, .8), box(.34, .32, .56, c, 0, 2.06, .98), box(.08, .14, .08, 0xb58244, -.15, 2.28, .84), box(.08, .14, .08, 0xb58244, .15, 2.28, .84)); eyes(.12, 2.12, 1.27); for (const a of [-.24, .24]) for (const b of [-.5, .5]) leg(.17, .92, 0xb58244, a, b); }
-  else if (S.isle === 2) { g.add(box(.52, .7, .42, 0x26303f, 0, .5, 0), box(.4, .56, .04, 0xffffff, 0, .46, .22), box(.44, .34, .4, 0x26303f, 0, .98, 0), box(.34, .18, .04, 0xffffff, 0, .94, .21), box(.14, .08, .18, 0xffa62b, 0, .9, .28), box(.08, .44, .26, 0x26303f, -.31, .56, 0), box(.08, .44, .26, 0x26303f, .31, .56, 0)); eyes(.1, 1.02, .24); leg(.18, .14, 0xffa62b, -.13, .06); leg(.18, .14, 0xffa62b, .13, .06); }
-  else { const c = 0xd2452c; g.add(box(.5, .26, 1, c, 0, .32, 0), box(.42, .26, .42, 0xe5603a, 0, .4, .66), box(.24, .16, .6, c, 0, .3, -.75), box(.12, .1, .4, 0xffb03a, 0, .28, -1.2)); for (let i = 0; i < 4; i++) g.add(box(.1, .14, .14, 0xffc83d, 0, .5, .3 - i * .25)); eyes(.13, .46, .88); for (const a of [-.28, .28]) for (const b of [-.32, .34]) leg(.13, .2, 0x9c2f20, a, b); }
-  g.position.set(x, y, z); scene.add(g); animals.push({ g, legs, h: Math.random() * 6, t: 0, go: 0, sp: S.isle === 2 ? .7 : 1 });
-}
 // Snø på Isøya og glør på Vulkanøya
 const FN = 420, flakeP = new Float32Array(FN * 3).map(() => Math.random() * 40), flakes = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(flakeP, 3)), new THREE.PointsMaterial({ size: .11, fog: false, transparent: true, opacity: .9 })); flakes.frustumCulled = false; flakes.visible = false; scene.add(flakes);
 function moveFlakes(dt) {
   if (!(flakes.visible = S.isle > 1)) return; const snow = S.isle === 2, c = cam.position, o = [c.x - 20, c.y - 14, c.z - 20], t = U.uTime.value; flakes.material.color.set(snow ? 0xffffff : 0xff8a3a); flakes.geometry.setDrawRange(0, snow ? FN : 130);
   for (let i = 0; i < FN; i++) { flakeP[i * 3] += Math.sin(t + i) * dt * .5; flakeP[i * 3 + 1] += (snow ? -1.6 - i % 5 * .2 : .7 + i % 5 * .15) * dt; for (let k = 0; k < 3; k++) { const j = i * 3 + k, d = flakeP[j] - o[k]; flakeP[j] = o[k] + (d % 40 + 40) % 40; } } flakes.geometry.attributes.position.needsUpdate = true;
 }
+
+/* ============ KJÆLEDYR ============ */
+// S.pets: { k: dyreslag, n: navn, c: halsbånd, w: null når det følger etter, ellers [øy, x, y, z] der det venter }
+const BEASTS = { // ring: halsbåndet [bredde, høyde, dybde, y, z]. h: høyde. r: halv bredde.
+  sau: { n: 'sau', den: 'sauen', ring: [.52, .52, .09, 1.1, .59], h: 1.5, r: .6, f: 330 }, brun: { n: 'brun sau', den: 'den brune sauen', ring: [.52, .52, .09, 1.1, .59], h: 1.5, r: .6, f: 290 },
+  rev: { n: 'rev', den: 'reven', ring: [.49, .45, .08, .71, .43], h: 1.1, r: .5, f: 620 }, kamel: { n: 'kamel', den: 'kamelen', ring: [.35, .12, .35, 1.62, .8], h: 2.35, r: .8, f: 210 },
+  pingvin: { n: 'pingvin', den: 'pingvinen', ring: [.57, .1, .47, .82, 0], h: 1.2, r: .4, f: 740 }, ogle: { n: 'ildøgle', den: 'ildøgla', ring: [.48, .32, .09, .41, .46], h: .7, r: .6, f: 480 },
+};
+const PETNAMES = ['Bolle', 'Luna', 'Kanel', 'Tass', 'Nøtt', 'Stjerne', 'Lyn', 'Vaffel', 'Fnugg', 'Bamse', 'Pepper', 'Sol', 'Loppe', 'Mokka', 'Kompis', 'Pip', 'Rosa', 'Tiger', 'Trulte', 'Ludo', 'Knert', 'Måne', 'Sukker', 'Bille'];
+const COLLARS = [0xe5484d, 0x3f9bff, 0xffc83d, 0x4fb84a, 0xb06be8, 0xff8fc0], FOLLOW = 3, MAXPETS = 12, HEARTS = [0xff6b8a, 0xff9db3, 0xffffff];
+let friend = null, nearBeast = null; // friend: dyret barnet snakker med nå
+const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+const beastOf = p => animals.find(a => a.pet === p), followers = () => S.pets.filter(p => !p.w);
+
+function collar(g, kind, c) { const [w, h, d, y, z] = BEASTS[kind].ring, r = new THREE.Group(); r.add(box(w, h, d, c, 0, y, z), box(.12, .12, .06, 0xffd86b, 0, y - h / 2 + .02, z + d / 2 + .03)); g.add(r); return r; }
+function nameTag(p) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 320; c.height = 64; g.font = '700 38px Rubik, sans-serif'; const w = Math.min(320, g.measureText(p.n).width + 36), x = 160 - w / 2;
+  g.fillStyle = '#2a1a15d9'; g.fillRect(x, 4, w, 56); g.fillStyle = css(p.c); g.fillRect(x, 54, w, 6); g.fillStyle = '#fff1d6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.n, 160, 30, 300);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, fog: false, toneMapped: false, depthWrite: false })); s.scale.set(1.5, .3, 1); s.position.y = BEASTS[p.k].h + .35; return s;
+}
+function dress(a) { // halsbånd og navneskilt, også etter at de er byttet
+  if (a.ring) { a.g.remove(a.ring, a.tag); a.tag.material.map.dispose(); a.tag.material.dispose(); }
+  a.ring = collar(a.g, a.kind, a.pet.c); a.tag = nameTag(a.pet); a.g.add(a.tag);
+}
+function addPet(p) { const [, x, y, z] = p.w || [0, C0, H - 3, C0], a = beast(x, p.w ? petFloor(x, y, z) : y, z, p.k); a.pet = p; a.fresh = !p.w; a.g.visible = !!p.w; dress(a); return a; }
+function makePets() { S.pets.forEach(p => { if (!p.w || p.w[0] === S.isle) addPet(p); }); }
+function newHome() { S.pets.forEach((p, i) => p.w = i < FOLLOW ? null : [0, C0 + .5 + (i % 3 - 1) * 1.5, H - 3, C0 + 11.5 + (i / 3 | 0)]); } // ny verden: dyrene blir med
+
+const portraits = {};
+function portrait(kind, c) { // tegner modellen til et lite bilde
+  const key = kind + (c || ''); if (portraits[key]) return portraits[key];
+  const N = 192, sc = new THREE.Scene(), l = new THREE.DirectionalLight(0xffffff, 2.6), { g } = beastModel(kind), { h, r } = BEASTS[kind], q = Math.max(h, r * 2) * .66, o = new THREE.OrthographicCamera(-q, q, q, -q, .1, 20), t = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), px = new Uint8Array(N * N * 4);
+  if (c) collar(g, kind, c); sc.background = new THREE.Color(0x7fc4ee); l.position.set(2, 4, 5); sc.add(g, l, new THREE.HemisphereLight(0xffffff, 0x9a8a6a, 1.6)); o.position.set(3, h * .5 + 1.6, 5); o.lookAt(0, h * .5, 0);
+  const was = renderer.getRenderTarget(); renderer.setRenderTarget(t); renderer.render(sc, o); renderer.readRenderTargetPixels(t, 0, 0, N, N, px); renderer.setRenderTarget(was); t.dispose(); g.traverse(m => { m.geometry?.dispose(); m.material?.dispose(); });
+  const cv = document.createElement('canvas'), im = new ImageData(N, N); cv.width = cv.height = N;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let k = 0, a = (y * N + x) * 4, b = ((N - 1 - y) * N + x) * 4; k < 4; k++) im.data[a + k] = k === 3 ? 255 : 255 * (px[b + k] / 255) ** (1 / 2.2);
+  cv.getContext('2d').putImageData(im, 0, 0); return portraits[key] = cv.toDataURL();
+}
+
+// Bakken under et kjæledyr. I vann flyter det i overflaten.
+function petFloor(x, y, z) {
+  const X = Math.floor(x), Z = Math.floor(z), wet = f => get(X, f, Z) === WATER; let f = Math.floor(y + 1.2);
+  while (f > 1 && !solid(X, f - 1, Z) && !wet(f - 1)) f--; while (f < H - 2 && solid(X, f, Z)) f++;
+  if (!wet(f - 1)) return f; while (f < H && wet(f)) f++; return f - .55;
+}
+function comeHere(a, quiet) { // finner en ledig plass ved barnet, helst bak
+  const q = a.g.position;
+  for (const r of [2.2, 3.2, 1.3]) for (const t of [0, .6, -.6, 1.2, -1.2, 2, -2, 3.1]) {
+    const x = P.x + Math.sin(P.yaw + t) * r, z = P.z + Math.cos(P.yaw + t) * r; if (x < 1 || z < 1 || x > W - 1 || z > W - 1) continue;
+    const y = petFloor(x, P.y, z); if (Math.abs(y - P.y) > 2.6 || animals.some(o => o !== a && o.pet && Math.hypot(o.g.position.x - x, o.g.position.z - z) < .8 && Math.abs(o.g.position.y - y) < 2)) continue;
+    q.set(x, y, z); a.g.rotation.y = a.h = P.yaw + t + Math.PI; a.g.visible = true; a.fresh = false; a.at = null; if (!quiet) burst(x, y + .6, z, HEARTS, 10, 2, .6); return true;
+  }
+  return false;
+}
+function movePet(a, dt) {
+  const q = a.g.position, dx = P.x - q.x, dz = P.z - q.z, d = Math.hypot(dx, dz), t = U.uTime.value, follows = !a.pet.w; let v = 0;
+  if (!playing) { if (follows) return; } else if (a.fresh) { if ((a.t -= dt) < 0 && !comeHere(a, true)) a.t = 1; return; }
+  a.tag.visible = playing && d < 11;
+  if (playing && follows && !panel) {
+    a.go = a.go ? d > 2.3 : d > 3.4; let ang = Math.atan2(dx, dz);
+    if (a.go) v = clamp(d * 1.6, 1.5, 8);
+    else if (d < 1.1) { v = 1.6; ang += Math.PI; } // gir plass
+    else for (const o of animals) if (o !== a && o.pet) { const ox = q.x - o.g.position.x, oz = q.z - o.g.position.z, l = Math.hypot(ox, oz); if (l < 1.1) { v = 1; ang = l > .01 ? Math.atan2(ox, oz) : a.h; break; } }
+    if (v) {
+      let ok = false;
+      for (const s of [0, .6, -.6, 1.2, -1.2, 1.8, -1.8]) {
+        const h = ang + s * (a.side || 1), sx = Math.sin(h), sz = Math.cos(h), y = petFloor(q.x + sx * (.4 + v * dt), q.y, q.z + sz * (.4 + v * dt));
+        if (y - q.y > 1.6 || q.y - y > 5) continue; const nx = clamp(q.x + sx * v * dt, 1, W - 1), nz = clamp(q.z + sz * v * dt, 1, W - 1); q.x = nx; q.z = nz; a.h = h; if (s < 0) a.side = -(a.side || 1); ok = true; break;
+      }
+      if (!ok) v = 0;
+    }
+    if ((a.t -= dt) < 0) { const at = [q.x, q.z], far = d > 16 || Math.abs(P.y - q.y) > 4 && P.ground, stuck = a.at && a.go && d > 3.4 && Math.hypot(at[0] - a.at[0], at[1] - a.at[1]) < .7; a.t = 1.5; a.at = a.go ? at : null; if (far || stuck) comeHere(a); }
+  }
+  if (!v && playing && d < 9) a.h = Math.atan2(dx, dz);
+  const y = petFloor(q.x, q.y, q.z); a.base = (a.base ?? q.y) + (y - (a.base ?? q.y)) * Math.min(1, dt * 10); if (Math.abs(a.base - y) > 6) a.base = y;
+  a.joy = Math.max(0, (a.joy || 0) - dt); q.y = a.base + Math.abs(Math.sin(a.joy * 9)) * .35 * Math.min(1, a.joy * 3);
+  let r = a.h - a.g.rotation.y; r = Math.atan2(Math.sin(r), Math.cos(r)); a.g.rotation.y += r * Math.min(1, dt * 7);
+  a.legs.forEach((l, i) => l.rotation.x = v ? Math.sin(t * (6 + v) + (i === 1 || i === 2 ? 3.14 : 0)) * .5 : 0);
+}
+
+// Dyret barnet ser på. wild: bare ville dyr
+function beastAt(v, max, wild) { const r = new THREE.Ray(cam.position, v), o = new THREE.Vector3(), b = new THREE.Box3(); let best = null; for (const a of animals) { if (a.pen || wild && a.pet || !a.g.visible) continue; const q = a.g.position, { h, r: w } = BEASTS[a.kind]; b.min.set(q.x - w, q.y, q.z - w); b.max.set(q.x + w, q.y + h, q.z + w); if (b.containsPoint(cam.position)) continue; if (r.intersectBox(b, o)) { const d = o.distanceTo(cam.position); if (d < max) { max = d; best = a; } } } return best; }
+function beastNear() { let best = null, m = 4; const calm = Math.hypot(P.vx, P.vz) < .6; for (const a of animals) { if (a.pen || a.pet && !calm || !a.g.visible) continue; const q = a.g.position, dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz) + (a.pet ? .8 : 0); if (d < m && Math.abs(q.y - P.y) < 3 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) / (Math.hypot(dx, dz) || 1) > .8) { m = d; best = a; } } return best; }
+
+const sing = a => { const f = BEASTS[a.kind].f; [1, 1.25, 1.5].forEach((k, i) => tone(f * k, i * .09, .14, 'sine', .14)); };
+function pat(a) { const q = a.g.position; a.joy = 1; burst(q.x, q.y + BEASTS[a.kind].h, q.z, HEARTS, 14, 2.5, .9); sing(a); swing = .01; }
+function meet(a) {
+  if (panel || S.school) return; friend = a; const { n, den } = BEASTS[a.kind], p = a.pet;
+  if (p) return sayAs(portrait(a.kind, p.c), p.n, p.w ? `${p.n} venter her på deg.` : `${p.n} er glad i deg!`, [['Kos', () => { shut(); pat(a); }], p.w ? ['Bli med meg', () => { shut(); callPet(p); }] : ['Vent her', () => { shut(); parkPet(p); toast(`${p.n} venter her`); }], ['Navn og halsbånd', () => namePet(p)]]);
+  if (S.pets.length >= MAXPETS) return sayAs(portrait(a.kind), cap1(n), `Du har ${MAXPETS} kjæledyr, og det er fullt. Du kan slippe fri et dyr i menyen.`, [['Greit']]);
+  sayAs(portrait(a.kind), cap1(n), `Løs 3 oppgaver, så blir ${den} kjæledyret ditt.`, [['Ja, bli venn!', () => ask(`Bli venn med ${den}`, 3, g => tame(a, g))], ['Ikke nå', () => shut()]]);
+}
+function tame(a, extra) {
+  const p = { k: a.kind, n: freeNames(1)[0], c: pickOf(COLLARS), w: null }; S.pets.push(p); a.pet = p; a.t = 1; a.go = 0; a.base = a.g.position.y; dress(a); keepThree(p);
+  const q = a.g.position; burst(q.x, q.y + 1.4, q.z, HEARTS, 60, 5, 1.4); a.joy = 1.4; fanfare(); if (extra) give(LAMP, extra * 2); save(); namePet(p, extra ? ` Du fikk også ${extra * 2} lamper.` : ''); // har navn fra start, så dyret er trygt lagret
+}
+function parkPet(p) { const a = beastOf(p), q = a?.g.position; p.w = a && !a.fresh ? [S.isle, q.x, petFloor(q.x, q.y, q.z), q.z] : [S.isle, P.x, P.y, P.z]; if (a?.fresh) { a.fresh = false; a.g.visible = true; q.set(P.x, P.y, P.z); } if (a) a.go = 0; saveSoon(); }
+function keepThree(p) { const f = followers(); if (f.length > FOLLOW) { const o = f.find(x => x !== p); parkPet(o); return o; } }
+function callPet(p) { p.w = null; const a = beastOf(p) || addPet(p), o = keepThree(p); a.base = undefined; if (!comeHere(a)) { a.fresh = true; a.g.visible = false; a.t = 1; } else pat(a); toast(`${p.n} følger deg${o ? `. ${o.n} venter her` : ''}`); saveSoon(); }
+function freePet(p) { const a = beastOf(p); S.pets.splice(S.pets.indexOf(p), 1); if (a) { scene.remove(a.g); animals.splice(animals.indexOf(a), 1); } save(); }
+
+// Navn velges med ett trykk. Det går også an å skrive selv.
+let naming = null;
+const freeNames = n => { const used = S.pets.map(p => p.n), f = PETNAMES.filter(x => !used.includes(x)); return shuffle(f).slice(0, n); };
+function namePet(p, note = '') { naming = { p, note, list: [p.n, ...freeNames(5)] }; open('name'); $('nmI').value = PETNAMES.includes(p.n) ? '' : p.n; drawName(); }
+function drawName() {
+  const { p, list } = naming; $('nmF').src = portrait(p.k, p.c); $('nmT').textContent = p.n;
+  $('nmL').innerHTML = list.map((n, i) => `<button data-n="${i}" aria-pressed="${n === p.n}">${esc(n)}</button>`).join('');
+  $('nmC').innerHTML = COLLARS.map((c, i) => `<button data-c="${i}" style="--c:${css(c)}" aria-pressed="${c === p.c}" aria-label="${['Rødt', 'Blått', 'Gult', 'Grønt', 'Lilla', 'Rosa'][i]} halsbånd"></button>`).join('');
+}
+function rename(n) { naming.p.n = n; drawName(); }
+$('nmL').onclick = e => { const i = e.target.dataset.n; if (i === undefined) return; $('nmI').value = ''; rename(naming.list[i]); if (S.snd) speak(naming.p.n); };
+$('nmC').onclick = e => { const i = e.target.dataset.c; if (i === undefined) return; naming.p.c = COLLARS[i]; drawName(); };
+$('nmM').onclick = () => { naming.list = freeNames(6); drawName(); };
+$('nmI').oninput = e => { const n = e.target.value.trim(); if (n) rename(n); };
+$('nmI').onkeydown = e => { if (e.key === 'Enter') $('nmOk').click(); };
+$('nmOk').onclick = () => { $('nmI').blur(); shut(); };
+function doneNaming() { const { p, note } = naming, a = beastOf(p); naming = null; if (a) { dress(a); pat(a); } toast(`${p.n} ${p.w ? 'venter her' : 'følger deg'}!${note}`); save(); }
+
+function drawPets() {
+  const full = S.pets.length >= MAXPETS; $('pets').innerHTML = S.pets.map((p, i) => `<div class="fr"><img class="i" src="${portrait(p.k, p.c)}" alt=""><div><b>${esc(p.n)}</b><br>${p.w ? `Venter på ${ISLES[p.w[0]].n}` : 'Følger deg'}</div><div class="by"><button data-p="${i}" ${S.school ? 'disabled' : ''}>${p.w ? 'Hent' : 'Vent her'}</button>${full ? `<button data-x="${i}">Slipp fri</button>` : ''}</div></div>`).join('') || '<p class="help">Gå bort til et dyr og løs 3 oppgaver, så blir det kjæledyret ditt.</p>';
+}
+$('pets').onclick = e => {
+  const { p, x } = e.target.dataset; if (x !== undefined) { if (!e.target.dataset.s) { e.target.dataset.s = 1; e.target.textContent = 'Sikker?'; return; } freePet(S.pets[x]); return drawPets(); }
+  if (p === undefined) return; const o = S.pets[p]; shut(); if (o.w) callPet(o); else { parkPet(o); toast(`${o.n} venter her`); }
+};
 
 /* ============ BYGGESKOLEN ============ */
 // Bo viser ett grep om gangen. S.school = { k: steg, x, z, y }, der x og z er hjørnet av øvingsplassen.
@@ -1198,7 +1339,7 @@ function picture(kind, id, slot) {
 }
 
 /* ============ SPILLET ============ */
-const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null, schooled: false, isle: 0, iq: {}, sail: false, homeJob: null };
+const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null, schooled: false, isle: 0, iq: {}, sail: false, homeJob: null, pets: [] };
 const FRESH = JSON.stringify([S, prog]); // slik starter en ny spiller
 const maps = [0, 1, 2, 3].map(() => new Map()); let edits = maps[0], homePos = null; // endringer på hver øy
 const P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: false, turn: 0, jumps: 0 };
@@ -1343,8 +1484,9 @@ function drawPad() {
 $('pad').onclick = e => { const b = e.target.closest('button'); if (b) key(b.dataset.k); };
 
 /* Paneler */
-function open(id) { shut(true); panel = id; clearInput(); $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); if (id === 'map') drawMap(); if (id === 'craft') drawCraft(); if (id === 'menu') { drawMenu(); drawFriends(); } }
-function shut(keep) { if (panel) $(panel).hidden = true; panel = null; if (!keep && playing && !TOUCH) lock(); }
+function open(id) { shut(true); panel = id; clearInput(); $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); if (id === 'map') drawMap(); if (id === 'craft') drawCraft(); if (id === 'menu') { drawMenu(); drawFriends(); drawPets(); } }
+function shut(keep) { if (panel) $(panel).hidden = true; panel = null; if (naming && !keep) doneNaming(); if (!keep && playing && !TOUCH) lock(); }
+document.addEventListener('pointerlockchange', () => { if (panel && document.pointerLockElement) document.exitPointerLock(); }); // låsen kan komme etter at et nytt panel er åpnet
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => shut()); $('bCraft').onclick = () => open('craft'); $('bMenu').onclick = () => open('menu');
 const costs = [[[LOG, 3], [STONE, 6]], [[COPPER, 3], [LOG, 2]], [[GOLD, 3], [LOG, 2]], [[SAFIR, 3], [LOG, 2]]];
 const ic = id => ALLGEMS.includes(id) ? img('g' + ALLGEMS.indexOf(id)) : img(id);
@@ -1368,7 +1510,7 @@ function drawMenu() {
   $('help').textContent = TOUCH ? 'Gå med styrespaken til venstre. Dra på skjermen for å se deg rundt. Hold Hakk for å hakke, trykk Bygg for å sette ut blokken du har valgt nederst.' : 'WASD eller piltaster: gå. Mus: se deg rundt. Mellomrom: hopp. Hold venstre museknapp: hakk. Høyre museknapp: bygg. 1–9 eller hjulet: velg blokk. Q: bytt rad med blokker. E: verksted. T: snakk. M: meny. Uten musepeker-lås: dra for å se, og bruk F for å hakke og R for å bygge.';
 }
 $('oSnd').onclick = () => { S.snd = !S.snd; drawMenu(); saveSoon(); }; $('oGfx').onclick = () => { scaleQ = 1; autoQ = false; setGfx(!gfx); drawMenu(); };
-$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } if (busy) return; busy = $('oSwap').disabled = true; maps.forEach(m => m.clear()); edits = maps[0]; Object.assign(S, { isle: 0, iq: {}, sail: false, homeJob: null, tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null }); removeBo(); hideSchool(); b.textContent = 'Lager verden …'; await buildWorld(); busy = false; spawn(); makeHand(); drawBar(); if (!S.schooled) startSchool(); findGoal(); shut(); save(); };
+$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } if (busy) return; busy = $('oSwap').disabled = true; maps.forEach(m => m.clear()); edits = maps[0]; Object.assign(S, { isle: 0, iq: {}, sail: false, homeJob: null, tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null }); newHome(); removeBo(); hideSchool(); b.textContent = 'Lager verden …'; await buildWorld(); busy = false; spawn(); makeHand(); drawBar(); if (!S.schooled) startSchool(); findGoal(); shut(); save(); };
 
 /* Styring */
 const K = {}, act = { mine: false, used: false }, joy = { x: 0, y: 0 }; let lockOK = true;
@@ -1378,7 +1520,7 @@ addEventListener('keydown', e => {
   if (panel === 'task') { if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === ',' || e.key === '.') prog.grade === 3 && key(','); else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) key('ok'); } else if (e.key === 'Backspace') key('del'); else if (e.key === 'Escape') key('x'); return; }
   if (panel === 'sail') return;
   if (panel) { if (e.key === 'Escape' || panel === 'craft' && e.code === 'KeyE') shut(); return; } if (!playing || e.ctrlKey || e.metaKey) return;
-  if (/^Digit[1-9]$/.test(e.code)) select(+e.code[5] - 1 + (S.slot > 8 ? 9 : 0)); else if (e.code === 'KeyQ' || e.code === 'Digit0') { if (rows() > 1) select(S.slot + 9); } else if (e.code === 'KeyE') { e.preventDefault(); open('craft'); } else if (e.code === 'KeyM') open('menu'); else if (e.code === 'KeyT') { if (!$('bTalk').hidden) talk(+$('bTalk').dataset.i); } else if (e.code === 'KeyR') place(); else if (e.code === 'KeyF') { if (!e.repeat) { act.mine = true; act.used = false; } }
+  if (/^Digit[1-9]$/.test(e.code)) select(+e.code[5] - 1 + (S.slot > 8 ? 9 : 0)); else if (e.code === 'KeyQ' || e.code === 'Digit0') { if (rows() > 1) select(S.slot + 9); } else if (e.code === 'KeyE') { e.preventDefault(); open('craft'); } else if (e.code === 'KeyM') open('menu'); else if (e.code === 'KeyT') { if (!$('bTalk').hidden) chat(); } else if (e.code === 'KeyR') place(); else if (e.code === 'KeyF') { if (!e.repeat) { act.mine = true; act.used = false; } }
   if (/^(Space|Arrow)/.test(e.code)) { e.preventDefault(); if (document.activeElement?.tagName === 'BUTTON') document.activeElement.blur(); } K[e.code] = true;
 });
 addEventListener('keyup', e => { K[e.code] = false; if (e.code === 'KeyF') act.mine = false; }); addEventListener('blur', clearInput);
@@ -1394,7 +1536,7 @@ addEventListener('pointermove', e => { if (document.pointerLockElement) return p
 const up = e => {
   if (e.pointerType === 'mouse' && e.button === 0) act.mine = false;
   if (drag?.id !== e.pointerId) return; const tap = drag.d < 9 && performance.now() - drag.t < 350 && !drag.mouse; drag = null;
-  if (tap && e.type === 'pointerup' && playing && !panel) { const v = new THREE.Vector3(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, .5).unproject(cam).sub(cam.position).normalize(), h = ray(v), w = folkAt(v, h ? h.d + .5 : 5); if (w) return talk(w.p.i); if (h && (B[h.id].use || B[h.id].ore)) use(h); }
+  if (tap && e.type === 'pointerup' && playing && !panel) { const v = new THREE.Vector3(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, .5).unproject(cam).sub(cam.position).normalize(), h = ray(v), w = folkAt(v, h ? h.d + .5 : 5); if (w) return talk(w.p.i); const a = !S.school && beastAt(v, h ? h.d + .3 : 5); if (a) return meet(a); if (h && (B[h.id].use || B[h.id].ore)) use(h); }
 };
 addEventListener('pointerup', up); addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (playing && !panel && Math.abs(e.deltaY) > 2) select(S.slot + Math.sign(e.deltaY)); }, { passive: false });
@@ -1428,7 +1570,7 @@ function ray(v = new THREE.Vector3(0, 0, -1).applyEuler(cam.rotation)) {
 let mining = null, placeT = 0;
 const need = b => b.tier && S.tier < b.tier;
 function place() {
-  const now = performance.now(); if (!playing || panel || now - placeT < 170) return; const h = ray(), gh = ghostAt(h ? h.d + .01 : 5.6), w = folkAt(lookDir(), gh ? gh.d : h ? h.d : 5); if (w) { placeT = now; return talk(w.p.i); } if (!h && !gh) return; if (!gh && B[h.id].use) return use(h); placeT = now;
+  const now = performance.now(); if (!playing || panel || now - placeT < 170) return; const h = ray(), gh = ghostAt(h ? h.d + .01 : 5.6), w = folkAt(lookDir(), gh ? gh.d : h ? h.d : 5); if (w) { placeT = now; return talk(w.p.i); } const wild = !gh && !S.school && beastAt(lookDir(), h ? h.d : 5, true); if (wild) { placeT = now; return meet(wild); } if (!h && !gh) return; if (!gh && B[h.id].use) return use(h); placeT = now;
   const b = HOT[S.slot], bw = gh || S.school || S.job?.k === 'build' && !S.job.ready ? buildWith() : null; if (gh && b !== bw.id) return toast(`Bruk ${bw.many} her`); if (!gh && S.school && toBuild().length) return toast('Sikt der det lyser'); if (!cnt(b) && bw?.id === b && toBuild().length) { const n = toBuild().length; give(b, n); toast(`Du fikk ${n} ${n > 1 ? bw.many : B[b].name.toLowerCase()} til`); }
   if (!cnt(b)) return toast(`Du har ikke flere ${B[b].name.toLowerCase()}`); const p = gh || (B[h.id].cross ? h.p : h.p.map((v, i) => v + h.n[i])); if (!inW(...p) || solid(...p)) return;
   if (p[0] + 1 > P.x - R && p[0] < P.x + R && p[2] + 1 > P.z - R && p[2] < P.z + R && p[1] + 1 > P.y && p[1] < P.y + HT) return gh && toast('Gå litt bort, så får blokken plass'); S.inv[b]--; setBlock(...p, b); if (get(p[0], p[1] - 1, p[2]) === GRASS) setBlock(p[0], p[1] - 1, p[2], DIRT); drawBar(); noise(520, .08, .25); swing = 1; drawGhost(); findGoal();
@@ -1443,9 +1585,10 @@ function use(h) { // krystaller, kister og sokler krever matte
   else if (h.id === CHEST) ask('Skattekiste', 3, g => { setBlock(x, y, z, OPENED); burst(x + .5, y + 1, z + .5, [0xffc83d, 0xfff2a0, 0x36c5c0], 50, 6, 1.4); fanfare(); const gem = isle().gem || GEMS[Math.min(3, S.tier)]; const n = 2 + g; S.inv[LAMP] = cnt(LAMP) + 4; S.inv[GLASS] = cnt(GLASS) + 8; S.inv[BRICK] = cnt(BRICK) + 8; give(gem, n); toast(`Du fant ${n} ${B[gem].name.toLowerCase()}, 4 lamper, glass og murstein!`); findGoal(); });
   else if (b.sock !== undefined) { const g = GEMS[b.sock]; if (cnt(g) < 3) return toast(`Sokkelen trenger 3 ${B[g].name.toLowerCase()}. Du har ${cnt(g)}.`); ask(`Tenn ${B[g].name.toLowerCase()}lyset`, 3, () => { S.inv[g] -= 3; setBlock(x, y, z, SOCK + 4 + b.sock); burst(x + .5, y + 1, z + .5, [GEMC[b.sock], 0xffffff], 70, 8, 1.6); fanfare(); drawBar(); if (drawBeams() === 4) setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => { burst(C0 + rint(-5, 5), towerY + 14, C0 + rint(-5, 5), GEMC, 60, 12, 2, .22); good(); }, i * 450); setTimeout(() => { const [r, n] = Object.values(prog.stat).reduce((a, s) => [a[0] + s[0], a[1] + s[1]], [0, 0]); $('winT').textContent = `Hele øya kan se lyset ditt. Du klarte ${r} av ${n} mattestykker på første forsøk.`; open('win'); }, 1900); }, 500); findGoal(); }); }
 }
-let digSnd = 0;
+let digSnd = 0, dug = false; // dug: har alt begynt å hakke med dette trykket, så dyr som går forbi, ikke stopper det
 function mine(dt, h) {
-  if (!act.mine || !h) { mining = null; crack.visible = false; return; } if (h.w) { crack.visible = false; if (!act.used) { act.used = true; talk(h.w.p.i); } return; } const b = B[h.id]; swing = Math.max(swing, .01); if (b.fixed) { crack.visible = false; return; }
+  if (!act.mine) dug = false;
+  if (!act.mine || !h) { mining = null; crack.visible = false; return; } if (h.w) { crack.visible = false; if (!act.used) { act.used = true; talk(h.w.p.i); } return; } if (h.a) { crack.visible = false; if (!act.used) { act.used = true; meet(h.a); } return; } dug = true; const b = B[h.id]; swing = Math.max(swing, .01); if (b.fixed) { crack.visible = false; return; }
   if (b.use) { if (!act.used) { act.used = true; use(h); } return; }
   if (need(b)) { if (!act.used) { act.used = true; use(h); } return; }
   if (S.school && SCHOOL[S.school.k].k === 'mine' && !schoolAll().some(c => I(...c) === h.i)) { mining = null; crack.visible = false; return; } // ingen hull i bakken på øvingsplassen
@@ -1461,7 +1604,7 @@ function step(dt) {
   U.uTime.value += dt; if (playing) S.time = (S.time + dt / 780) % 1; if ((sunT -= dt) < 0) { sunT = .5; skyAt(S.time); shadowDirty = true; }
   if (playing) { if (!panel) { for (let k = Math.ceil(dt / .02), i = 0; i < k; i++) movePlayer(dt / k); } cam.position.set(P.x, P.y + 1.6 + (P.ground ? Math.sin((P.step || 0) * 3) * .035 * Math.min(1, Math.hypot(P.vx, P.vz) / 4) : 0), P.z); cam.rotation.set(P.pitch, P.yaw, 0); cam.updateMatrixWorld(); }
   else { orbit += dt * .035; const a = .55 + Math.sin(orbit) * .5; cam.position.set(C0 + Math.sin(a) * 27, towerY + 11, C0 + Math.cos(a) * 27); cam.lookAt(C0, towerY + 5, C0); }
-  let h = playing && !panel ? ray() : null; if (playing && !panel) { const w = folkAt(lookDir(), h ? h.d : 5); if (w) h = { w }; } sel.visible = !!h && !h.w; if (sel.visible) sel.position.set(...h.p).addScalar(.5); if (playing && !panel) mine(dt, h); else crack.visible = false; const an = h?.w ? who(h.w.p.i).n : aimName(h); if ($('aim').textContent !== an) $('aim').textContent = an;
+  let h = playing && !panel ? ray() : null; if (playing && !panel) { const w = folkAt(lookDir(), h ? h.d : 5); if (w) h = { w }; else if (!dug && !S.school) { const a = beastAt(lookDir(), h ? h.d : 5); if (a && !a.pet) h = { a }; else if (a && act.mine) { dug = true; pat(a); } } } sel.visible = !!h && !h.w && !h.a; if (sel.visible) sel.position.set(...h.p).addScalar(.5); if (playing && !panel) mine(dt, h); else crack.visible = false; const an = h?.w ? who(h.w.p.i).n : h?.a ? cap1(BEASTS[h.a.kind].n) : aimName(h); if ($('aim').textContent !== an) $('aim').textContent = an;
   hand.visible = playing; if (swing > 0) { swing += dt * 4.5; if (swing > 1) swing = act.mine ? .01 : 0; } const w = Math.sin(swing * Math.PI), port = cam.aspect < 1; hand.position.set(port ? .1 : .3, -.42 + Math.sin((P.step || 0) * 3) * .01 - w * .06, -.72 - w * .1); hand.rotation.set(-w * .9, -.75, .1 + w * .3);
   if (handMesh && playing) { const i = I(clamp(P.x | 0, 0, 127), clamp(P.y + 1.6 | 0, 0, H - 1), clamp(P.z | 0, 0, 127)); handMesh.material.color.setScalar(Math.max(.3, (sky[i] / 15) ** 1.5, (blk[i] / 15) ** 1.5)); }
   const under = playing && get(Math.floor(cam.position.x), Math.floor(cam.position.y + .12), Math.floor(cam.position.z)) === WATER; $('wet').hidden = !under; scene.fog.near = U.fogN.value = under ? 2 : 50; scene.fog.far = U.fogF.value = under ? 28 : 135;

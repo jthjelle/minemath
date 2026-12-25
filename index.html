@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MineMath</title>
-<meta name="claude:search" content="Et 3D-blokkspill i nettleseren der barn utforsker en øy, hakker krystaller, lager verktøy og hjelper innbyggere med å bygge ved å løse mattestykker. Vanskelighetsgrad velges etter trinn, fra 1. til 7., og tilpasser seg underveis. Pikselteksturer, vann, skygger og døgnrytme. Norwegian voxel math game, Minecraft-like, learning game for kids.">
+<meta name="claude:search" content="Et 3D-blokkspill i nettleseren der barn utforsker fire øyer, hakker krystaller, lager verktøy og hjelper innbyggere med å bygge ved å løse mattestykker. Egne øyer for klokka, penger og former. Vanskelighetsgrad velges etter trinn, fra 1. til 7., og tilpasser seg underveis. Pikselteksturer, vann, skygger og døgnrytme. Norwegian voxel math game, Minecraft-like, learning game for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -34,9 +34,9 @@ img.i{image-rendering:pixelated;display:block}
 #cross{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 100% no-repeat;filter:drop-shadow(0 0 1px #000)}
 #aim{position:absolute;left:50%;top:calc(50% + 20px);transform:translateX(-50%);font-size:14px;font-weight:500;text-shadow:0 1px 3px #000,0 0 2px #000;text-align:center;width:max-content;max-width:80%}
 #bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;background:#2a1a15d9;padding:4px;gap:2px}
-#bar button{width:min(50px,calc((100vw - 34px)/9));height:min(50px,calc((100vw - 34px)/9));min-height:0;padding:0;position:relative;background:#0004;box-shadow:none;display:grid;place-items:center}
+#bar button{width:min(50px,calc((100vw - 34px)/var(--n,9)));height:min(50px,calc((100vw - 34px)/var(--n,9)));min-height:0;padding:0;position:relative;background:#0004;box-shadow:none;display:grid;place-items:center}
 #bar button.on{box-shadow:inset 0 0 0 3px var(--sun)}
-#bar img{width:76%;height:76%}#bar .no img{opacity:.3}
+#bar img{width:76%;height:76%}#bar .no img{opacity:.3}#bar #swap svg{width:62%;fill:var(--cream)}
 #bar span{position:absolute;right:3px;bottom:1px;font:700 13px Rubik,sans-serif;text-shadow:1px 1px #000,-1px 0 #000}
 #toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:#2a1a15ec;padding:10px 18px;font-weight:500;text-align:center;width:max-content;max-width:86%;transition:opacity .25s;opacity:0}
 #wet{position:absolute;inset:0;background:#0a6ea066}
@@ -91,7 +91,18 @@ body.t.sk #toast{top:176px}@media(max-height:560px){body.sk #quest{width:290px}b
 @keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #hint{background:#0003;padding:10px 12px;margin-bottom:10px;font-size:16px}#hint:empty{display:none}
 #hint .dots{display:grid;gap:3px;margin-top:8px;width:max-content}#hint .dots i{width:13px;height:13px;background:var(--sea)}
-#pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#pad button{height:52px;font:700 24px Rubik,sans-serif;padding:0}#pad .wide{grid-column:span 2;font:700 17px Rubik}
+#pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#pad button{height:52px;font:700 24px Rubik,sans-serif;padding:0}#pad .wide{grid-column:span 2;font:700 17px Rubik}#pad .tool{font:600 16px Rubik}
+#task.pic #q{margin:0 0 8px;min-height:0;font-size:19px;text-align:center}#q>span{display:block}
+svg.pic{display:block;margin:0 auto 8px;height:130px;max-width:100%}svg.pic.big{height:200px}svg.pic.wide{height:140px}
+svg.pic text{font:700 10px Rubik,sans-serif;text-anchor:middle;fill:#2a1a15}svg.pic .l{font-size:14px;fill:var(--cream)}
+.coins{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:8px}.coin{width:60px;height:60px}.coin.note{width:96px;height:58px}.coin text{font:700 21px Rubik,sans-serif;text-anchor:middle;fill:#2a1a15}.coin .s{font-size:11px}
+#ans.pay{height:auto;min-height:58px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px;gap:2px}#ans.pay .coin{width:46px;height:46px}#ans.pay .note{width:74px}
+#pad button.coinB{height:64px;display:grid;place-items:center;background:var(--dark)}#pad .coinB svg{height:56px;width:100%}
+#pad .opt{grid-column:span 2;height:auto;min-height:58px;font:700 19px Rubik,sans-serif;padding:6px}#pad .opt svg.pic{height:104px;margin:0 auto}#pad .opt.ok{background:#4f9a35}#pad .opt.no{opacity:.35}
+/* kart */
+#isles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#isles button{display:grid;justify-items:center;align-content:start;gap:3px;padding:14px 8px;min-height:164px;background:#1f6f86}#isles button:disabled{opacity:1;background:#0003}
+#isles img{width:72px;height:72px}#isles b{font:700 18px/1.2 Rubik,sans-serif}#isles em{font-style:normal;font-weight:700;color:var(--sun)}
+#sail{background:#1f6f86;text-align:center}#sail h2{font-size:34px}#sail div div{height:12px;background:#0005;width:min(320px,76vw);margin:18px auto 0}#sail i{display:block;height:100%;width:0;background:var(--sun)}
 /* verksted */
 .rec{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:2px solid #0003}
 .rec img.i{width:48px;height:48px}.rec b{display:block;font:700 18px/1.2 Rubik,sans-serif}
@@ -100,7 +111,7 @@ body.t.sk #toast{top:176px}@media(max-height:560px){body.sk #quest{width:290px}b
 #menu h3{font-size:20px;margin:18px 0 9px}
 .help{font-size:15px;margin:0}
 @media(max-width:460px){.rec{grid-template-columns:40px minmax(0,1fr)}.rec img.i{width:40px;height:40px}.rec .cost img.i{width:20px;height:20px}.rec button{grid-column:2;justify-self:start}#q{font-size:38px}}
-@media(max-height:560px){#task .panel{width:min(100%,680px);padding:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#task .head{grid-column:1/-1;margin:0}#pad{grid-column:2;grid-row:2/6}#pad button{height:44px}#start h1{font-size:54px}#start p{margin-bottom:8px}body.t #toast{top:70px}#stick{bottom:70px}}
+@media(max-height:560px){#task .panel{width:min(100%,680px);padding:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#task .head{grid-column:1/-1;margin:0}#pad{grid-column:2;grid-row:2/6;align-content:start}#pad button{height:44px}#pad button.coinB{height:52px}#pad .coinB svg{height:46px}#pad .opt svg.pic{height:76px}svg.pic.big{height:150px}svg.pic.wide{height:96px}#start h1{font-size:54px}#start p{margin-bottom:8px}body.t #toast{top:70px}#stick{bottom:70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -137,12 +148,15 @@ body.t.sk #toast{top:176px}@media(max-height:560px){body.sk #quest{width:290px}b
 <div id="menu" class="veil" hidden><div class="panel w" role="dialog"><div class="head"><h2>Meny</h2><button data-close>Tilbake til spillet</button></div>
   <h3 style="margin-top:0">Trinn</h3><div class="row pick" id="mGrade"></div>
   <h3>Regnearter</h3><div class="row pick" id="mOps"></div>
-  <h3>Venner på øya</h3><div id="friends"></div>
+  <h3>Øyer</h3><div class="row"><button id="oMap">Åpne kartet</button></div>
+  <h3>Venner på Hjemøya</h3><div id="friends"></div>
   <h3>Byggeskole</h3><div class="row"><button id="oSchool"></button></div>
   <h3>Fremgang</h3><div id="stats"></div>
   <h3>Innstillinger</h3><div class="row pick"><button id="oSnd">Lyd</button><button id="oGfx">Høy grafikk</button><button id="oNew">Ny verden</button></div>
   <h3>Styring</h3><p class="help" id="help"></p>
 </div></div>
+<div id="map" class="veil" hidden><div class="panel w" role="dialog"><div class="head"><h2>Hvor vil du seile?</h2><button data-close>Lukk</button></div><div id="isles"></div></div></div>
+<div id="sail" class="veil" hidden><div><h2 id="sailT"></h2><div><i id="sbar"></i></div></div></div>
 <div id="win" class="veil" hidden><div class="panel" role="dialog" style="text-align:center"><h2 style="font-size:36px;color:var(--sun)">Tårnet lyser!</h2><p id="winT"></p><button class="go" data-close>Bygg videre</button></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -214,8 +228,112 @@ const WORDS = {
   gange: (a, b) => pickOf([`Du finner ${a} kister med ${b} krystaller i hver. Hvor mange krystaller er det?`, `Et gulv er ${a} blokker bredt og ${b} blokker langt. Hvor mange blokker trenger du?`]),
   dele: (a, b) => pickOf([`${a} krystaller skal deles likt i ${b} kister. Hvor mange blir det i hver?`, `Du har ${a} lamper og skal ha like mange i ${b} rom. Hvor mange lamper får hvert rom?`]),
 };
+/* ============ MATTE PÅ ØYENE: KLOKKE, PENGER OG FORMER ============ */
+// Oppgavene kan ha en tegning (pic), svarknapper (opts, eventuelt med tegninger i optPic) eller mynter å betale med (pay).
+const THEMES = { klokke: 'Klokka', penger: 'Penger', former: 'Former' };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rint(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const options = (ans, wrong) => { const s = new Set([ans]); for (let i = 0; s.size < 4 && i < 80; i++) s.add(wrong()); return shuffle([...s]); };
+const hour = h => (h % 12 + 12 - 1) % 12 + 1, two = n => String(n).padStart(2, '0'), digital = t => { t = (t % 1440 + 1440) % 1440; return `${two(t / 60 | 0)}:${two(t % 60)}`; };
+function clockName(h, m) {
+  h = hour(h); const n = hour(h + 1);
+  return m === 0 ? `Klokka ${h}` : m === 15 ? `Kvart over ${h}` : m === 30 ? `Halv ${n}` : m === 45 ? `Kvart på ${n}` : m < 15 ? `${m} over ${h}` : m < 30 ? `${30 - m} på halv ${n}` : m < 45 ? `${m - 30} over halv ${n}` : `${60 - m} på ${n}`;
+}
+const clockHint = m => m === 0 ? 'Den lange viseren peker på 12. Da er det hel time. Se hvor den korte peker.' : m === 30 ? 'Den lange viseren peker på 6. Da er klokka halv. Den korte er halvveis til neste time.' : m === 15 ? 'Den lange viseren peker på 3. Da er det kvart over.' : m === 45 ? 'Den lange viseren peker på 9. Da er det kvart på neste time.' : 'Det er 5 minutter mellom hvert tall. Tell femmere med den lange viseren.';
+function clockTask(g, l) {
+  const h = rint(1, 12), five = () => rint(0, 11) * 5, op = 'klokke';
+  const name = ms => {
+    const m = pickOf(ms), ans = clockName(h, m), base = { op, ans, id: ans, hint: clockHint(m) }, other = () => [hour(h + pickOf([-2, -1, -1, 1, 1, 2, 0, ms.length > 1 ? 0 : 4])), pickOf(ms)];
+    if (Math.random() < .35) { const all = {}; all[ans] = ['clock', h, m]; const opts = options(ans, () => { const [a, b] = other(), n = clockName(a, b); all[n] = ['clock', a, b]; return n; }); return { ...base, id: 'finn ' + ans, text: `Finn klokka som viser ${ans.replace('Klokka ', '').toLowerCase()}.`, opts, optPic: opts.map(o => all[o]) }; }
+    return { ...base, text: 'Hva er klokka?', pic: ['clock', h, m], opts: options(ans, () => clockName(...other())) };
+  };
+  const later = (ms, kmax) => { const m = pickOf(ms), k = rint(1, kmax), ans = clockName(h + k, m); return { op, id: `${h}:${m}+${k}`, text: `Se på klokka. Hva er den om ${k} ${k === 1 ? 'time' : 'timer'}?`, pic: ['clock', h, m], ans, opts: options(ans, () => clockName(h + k + pickOf([-2, -1, 1, 2, -k]), m)), hint: `Tell ${k} ${k === 1 ? 'time' : 'timer'} fram fra ${clockName(h, m).toLowerCase()}.` }; };
+  const show = () => { const t = (h + (h < 7 ? 12 : 0)) * 60 + five(), ans = digital(t); return { op, id: ans, text: `Klokka er ${clockName(t / 60 | 0, t % 60).replace('Klokka ', '').toLowerCase()} ${t >= 720 ? 'på ettermiddagen' : 'på formiddagen'}. Hva viser en digital klokke?`, ans, opts: options(ans, () => digital(t + pickOf([-60, 60, 30, -30, 720, 5, -5]))), hint: t >= 780 ? 'Etter klokka 12 legger vi 12 til timen. Klokka 1 blir 13.' : 'Timene står først, så minuttene.' }; };
+  const span = (lo, hi, st) => { const a = rint(8, 18) * 60 + rint(0, 55 / st | 0) * st, d = rint(lo / st, hi / st) * st, b = a + d, up = 60 - a % 60; return { op, id: a + '-' + d, text: `Klokka er ${digital(a)}. Filmen starter ${digital(b)}. Hvor mange minutter er det til?`, ans: String(d), hint: d <= up ? `Trekk ${a % 60} fra ${a % 60 + d}.` : `Det er ${up} minutter til ${digital(a + up)}. Regn så videre til ${digital(b)}.` }; };
+  const arrive = (lo, hi) => { const a = rint(8, 18) * 60 + five(), d = rint(lo / 5, hi / 5) * 5, ans = digital(a + d), T = d / 60 | 0, M = d % 60, long = [T ? `${T} ${T === 1 ? 'time' : 'timer'}` : '', M ? `${M} minutter` : ''].filter(Boolean).join(' og '); return { op, id: a + '+' + d, text: `Båten går ${digital(a)} og bruker ${long}. Når er den framme?`, ans, opts: options(ans, () => digital(a + d + pickOf([-60, 60, 10, -10, 40, -40, 5]))), hint: `${T ? `Legg først til ${T} ${T === 1 ? 'time' : 'timer'}: ${digital(a + T * 60)}. ` : ''}${M ? `Legg ${T ? 'så' : ''} til ${M} minutter.`.replace('  ', ' ') : ''}` }; };
+  if (g === 1) return l > 2 && Math.random() < .35 ? later(l === 3 ? [0, 30] : [0, 15, 30, 45], l) : name([[0], [0, 30], [0, 15, 30, 45], [15, 30, 45], [5, 10, 20, 25, 35, 40, 50, 55, 15, 30, 45]][l - 1]);
+  if (g === 2) return l === 1 ? name([0, 15, 30, 45, 5, 10, 50, 55]) : l === 2 ? show() : l === 3 ? pickOf([show, () => span(10, 40, 5)])() : l === 4 ? span(20, 80, 5) : pickOf([() => span(35, 110, 5), () => arrive(30, 100)])();
+  if (l > 2 && Math.random() < .3) { const T = rint(1, l), M = rint(1, 11) * 5; return { op, id: `${T}t${M}`, text: `Hvor mange minutter er ${T} ${T === 1 ? 'time' : 'timer'} og ${M} minutter?`, ans: String(T * 60 + M), hint: `Én time er 60 minutter. ${T} · 60 = ${T * 60}. Legg til ${M}.` }; }
+  return l < 3 ? pickOf([() => span(20, 60 + l * 40, 5), () => arrive(30, 120)])() : pickOf([() => span(40, 60 * l, l > 3 ? 1 : 5), () => arrive(60, 90 * l)])();
+}
+const WARES = ['En is', 'Et eple', 'En ball', 'En bok', 'En lue', 'En drage'], CASH = [1, 5, 10, 20, 50, 100, 200];
+const kr = n => no(n).replace(/,(\d)$/, ',$10') + ' kr';
+function payTask(n, max) { const w = pickOf(WARES), c = CASH.filter(v => v <= max); return { op: 'penger', id: 'betal ' + n, text: `${w} koster ${n} kr. Legg på pengene.`, ans: String(n), pay: c, hint: `Start med den største du kan bruke: ${c.filter(v => v <= n).pop()} kr.` }; }
+function moneyTask(g, l) {
+  const op = 'penger', w = shuffle([...WARES]);
+  const count = (set, lo, hi) => { let c, s; do { c = Array.from({ length: rint(2, 4 + (l > 2)) }, () => pickOf(set)); s = c.reduce((a, b) => a + b, 0); } while (s < lo || s > hi); c.sort((a, b) => b - a); return { op, id: 'tell ' + c, text: 'Hvor mange kroner er dette?', pic: ['coins', c], ans: String(s), hint: `Begynn med den største: ${c.slice(0, 3).map((_, i) => c.slice(0, i + 1).reduce((a, b) => a + b, 0)).join(', ')}${c.length > 3 ? ' …' : ''}` }; };
+  const change = (a, p) => ({ op, id: a + '-' + p, text: `${w[0]} koster ${kr(p)}. Du betaler med ${a} kr. Hvor mange kroner får du igjen?`, pic: a <= 200 ? ['coins', [a]] : 0, ans: no(a - p), hint: `Tell opp fra ${no(p)} til ${a}.`, dots: a <= 20 ? [a, p, -1] : 0 });
+  const both = (a, b) => ({ op, id: a + '+' + b, text: `${w[0]} koster ${a} kr. ${w[1]} koster ${b} kr. Hvor mange kroner koster de til sammen?`, ans: String(a + b), hint: plusHint(a, b), dots: a + b <= 20 ? [a, b, 1] : 0 });
+  const many = (n, p) => ({ op, id: n + '*' + p, text: `En is koster ${kr(p)}. Hvor mange kroner koster ${n} is?`, ans: no(n * p), hint: `Regn ut ${n} · ${no(p)}.${p % 1 ? ` Ta ${n} · ${Math.floor(p)} først.` : ''}` });
+  if (g === 1) {
+    if (Math.random() < .4) return payTask([rint(2, 10), rint(6, 20), rint(11, 40), rint(21, 60), rint(30, 100)][l - 1], [10, 10, 20, 20, 50][l - 1]);
+    if (l > 2 && Math.random() < .4) return l === 3 ? change(10, rint(3, 9)) : l === 4 ? change(20, rint(8, 19)) : change(50, rint(30, 49));
+    if (l > 1 && Math.random() < .3) return both(rint(2, 4 + l * 2), rint(2, 4 + l));
+    return count(...[[[1, 1, 5], 2, 10], [[1, 5, 10], 6, 20], [[1, 5, 10, 20], 11, 40], [[5, 10, 20], 20, 60], [[5, 10, 20, 50], 30, 100]][l - 1]);
+  }
+  if (g === 2) return pickOf([() => payTask(rint(20, 60 * l), l < 3 ? 50 : 100), () => both(rint(15, 40 * l), rint(12, 40 * l)), () => { const a = [100, 100, 200, 200, 500][l - 1]; return change(a, rint(a * .4 | 0, a - 5)); }, () => many(rint(2, 2 + l), rint(4, 6 + l * 4))])();
+  return pickOf([() => many(rint(3, 9), rint(11, 20 + l * 8) + (l > 1 ? .5 : 0)), () => { const p = pickOf(l < 3 ? [50, 10] : [10, 20, 25]), a = rint(2, 5 + l * 2) * 40, s = a * p / 100; return { op, id: a + '%' + p, text: `En jakke koster ${a} kr. Du får ${p} % avslag. Hvor mange kroner må du betale?`, ans: no(a - s), hint: `${p} % av ${a} er ${no(s)}. Trekk det fra.` }; },
+    () => { const a = l < 3 ? 200 : 500; return change(a, rint(a * .3 | 0, a - 10) + (l > 2 ? .5 : 0)); }, () => { const p = rint(2, 5 + l) * 10, k = rint(1, 4) + .5; return { op, id: p + 'kg' + k, text: `Epler koster ${p} kr per kilo. Hvor mange kroner koster ${no(k)} kilo?`, ans: no(p * k), hint: `${Math.floor(k)} kilo koster ${p * Math.floor(k)} kr. En halv kilo koster ${p / 2} kr.` }; }])();
+}
+// navn: [entall, bestemt form, flertall, hjørner]
+const SHAPES = { sirkel: ['Sirkel', 'sirkelen', 'sirkler', 0], trekant: ['Trekant', 'trekanten', 'trekanter', 3], kvadrat: ['Kvadrat', 'kvadratet', 'kvadrater', 4], rektangel: ['Rektangel', 'rektangelet', 'rektangler', 4], femkant: ['Femkant', 'femkanten', 'femkanter', 5], sekskant: ['Sekskant', 'sekskanten', 'sekskanter', 6] };
+const SOLIDS = { kule: ['Kule', 'kula', 'Den er rund som en ball.'], kube: ['Kube', 'kuben', 'Den ser ut som en blokk. Alle sidene er like store.'], sylinder: ['Sylinder', 'sylinderen', 'Den ser ut som en boks, med en sirkel i hver ende.'], kjegle: ['Kjegle', 'kjeglen', 'Den er rund nederst og spiss øverst, som en iskremkjeks.'], pyramide: ['Pyramide', 'pyramiden', 'Den har flate sider som møtes i en spiss.'] };
+const PAINT = [0xff8a5c, 0xffc83d, 0x36c5c0, 0x8fd14f, 0xc58bff];
+const shapeHint = k => k === 'sirkel' ? 'En sirkel er helt rund.' : k === 'kvadrat' ? 'Et kvadrat har fire like lange sider.' : k === 'rektangel' ? 'Et rektangel har fire hjørner. To sider er lange og to er korte.' : `Tell hjørnene. En ${k} har ${SHAPES[k][3]}.`;
+function shapeTask(g, l) {
+  const op = 'former', keys = Object.keys(SHAPES), col = () => pickOf(PAINT);
+  // Et kvadrat er også et rektangel, så de to står aldri i samme oppgave.
+  const find = (names, kind) => {
+    const k = pickOf(Object.keys(names)), flat = kind === 'shape', no2 = { kvadrat: 'rektangel', rektangel: 'kvadrat' }, pool = shuffle(Object.keys(names).filter(q => q !== k && q !== no2[k])), rest = [];
+    for (const q of pool) if (rest.length < 3 && !rest.includes(no2[q])) rest.push(q);
+    const all = shuffle([k, ...rest]), base = { op, ans: names[k][0], opts: all.map(q => names[q][0]), hint: flat ? shapeHint(k) : names[k][2] };
+    return Math.random() < .5 ? { ...base, id: 'finn ' + k, text: `Trykk på ${names[k][1]}.`, optPic: all.map(q => [kind, q, col()]) } : { ...base, id: 'navn ' + k, text: 'Hva heter denne formen?', pic: [kind, k, col()] };
+  };
+  const corners = () => { const k = pickOf(keys.filter(q => q !== 'sirkel')); return { op, id: 'hjørner ' + k, text: 'Hvor mange hjørner har formen?', pic: ['shape', k, col()], ans: String(SHAPES[k][3]), hint: 'Sett fingeren på ett hjørne og tell rundt.' }; };
+  const tally = () => { const k = pickOf(['sirkel', 'trekant', 'kvadrat', 'rektangel']), n = rint(2, 5), rest = ['sirkel', 'trekant', 'sekskant', k === 'kvadrat' || k === 'rektangel' ? 'femkant' : 'kvadrat'].filter(q => q !== k), list = shuffle([...Array(n).fill(k), ...Array.from({ length: 9 - n }, () => pickOf(rest))]); return { op, id: 'tell ' + k + n, text: `Hvor mange ${SHAPES[k][2]} ser du?`, pic: ['shapes', list.map(q => [q, col()])], ans: String(n), hint: shapeHint(k) }; };
+  const grid = (a, b) => ({ op, id: `ruter ${a}x${b}`, text: 'Hvor mange ruter er det i figuren?', pic: ['grid', a, b], ans: String(a * b), hint: `Det er ${b} rader med ${a} ruter i hver.` });
+  const around = (a, b) => ({ op, id: `rundt ${a}x${b}`, text: 'Hvor mange meter er det rundt hele rektangelet?', pic: ['rect', a, b], ans: String(2 * a + 2 * b), hint: `Legg sammen alle fire sidene: ${a} + ${b} + ${a} + ${b}.` });
+  const area = (a, b) => ({ op, id: `areal ${a}x${b}`, text: 'Hvor mange kvadratmeter er arealet?', pic: ['rect', a, b], ans: String(a * b), hint: `Areal er lengde ganger bredde: ${a} · ${b}.` });
+  const angle = () => { const n = pickOf(['Rett', 'Spiss', 'Stump']), d = n === 'Rett' ? 90 : n === 'Spiss' ? rint(25, 65) : rint(115, 160); return { op, id: n + d, text: 'Hva slags vinkel er dette?', pic: ['angle', d], ans: n, opts: ['Spiss', 'Rett', 'Stump'], hint: 'En rett vinkel er som hjørnet på en bok. Spiss er mindre, stump er større.' }; };
+  if (g === 1) return [() => find({ sirkel: SHAPES.sirkel, trekant: SHAPES.trekant, kvadrat: SHAPES.kvadrat, femkant: SHAPES.femkant }, 'shape'), pickOf([corners, () => find(SHAPES, 'shape')]), pickOf([tally, corners]), pickOf([() => find(SOLIDS, 'solid'), tally]), pickOf([() => grid(rint(2, 5), rint(2, 4)), () => find(SOLIDS, 'solid')])][l - 1]();
+  if (g === 2) return [pickOf([() => grid(rint(3, 7), rint(2, 5)), corners]), pickOf([angle, () => find(SOLIDS, 'solid')]), pickOf([angle, () => around(rint(3, 9), rint(2, 8))]), pickOf([() => around(rint(6, 20), rint(4, 12)), () => area(rint(3, 9), rint(2, 9))]), pickOf([() => area(rint(4, 12), rint(3, 9)), () => { const a = rint(4, 14), b = rint(3, 12); return { op, id: `side ${a},${b}`, text: `Et rektangel er ${2 * a + 2 * b} meter rundt. Den ene siden er ${a} meter. Hvor lang er den andre?`, ans: String(b), hint: `To sider er ${2 * a} meter til sammen. Del resten på 2.` }; }])][l - 1]();
+  const tri = () => { const a = rint(2, 6 + l) * 2, b = rint(3, 6 + l); return { op, id: `tri ${a},${b}`, text: 'Hvor mange kvadratmeter er trekanten?', pic: ['tri', a, b], ans: String(a * b / 2), hint: `Trekanten er halvparten av rektangelet: ${a} · ${b} : 2.` }; };
+  const third = () => { const a = rint(5, 11) * 5, b = rint(8, 18) * 5; return { op, id: `vinkel ${a},${b}`, text: `To av vinklene i en trekant er ${a}° og ${b}°. Hvor mange grader er den tredje?`, ans: String(180 - a - b), hint: `Vinklene i en trekant er 180° til sammen. ${a} + ${b} = ${a + b}.` }; };
+  const vol = () => { const a = rint(2, 8), b = rint(2, 6), c = rint(2, 6); return { op, id: `vol ${a},${b},${c}`, text: `En kasse er ${a} m lang, ${b} m bred og ${c} m høy. Hvor mange kubikkmeter er den?`, ans: String(a * b * c), hint: `Gang de tre målene: ${a} · ${b} = ${a * b}. Gang så med ${c}.` }; };
+  return [() => area(rint(4, 12), rint(3, 12)), pickOf([() => around(rint(11, 40), rint(8, 30)), tri]), pickOf([tri, third]), pickOf([third, vol]), pickOf([vol, tri, third])][l - 1]();
+}
+const themeTask = (op, g, l) => (op === 'klokke' ? clockTask : op === 'penger' ? moneyTask : shapeTask)(g, l);
+// Tegninger til oppgavene
+const css = h => '#' + h.toString(16).padStart(6, '0'), shade = (h, k) => css(hex(h).reduce((a, v) => a << 8 | clamp(v * k, 0, 255), 0));
+function shapeSVG(k, c, x = 50, y = 50, r = 42) {
+  const f = `fill="${css(c)}" stroke="#2a1a15" stroke-width="3" stroke-linejoin="round"`, poly = (n, a0) => `<polygon points="${Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2; return `${(x + Math.sin(a) * r).toFixed(1)},${(y - Math.cos(a) * r).toFixed(1)}`; }).join(' ')}" ${f}/>`;
+  return k === 'sirkel' ? `<circle cx="${x}" cy="${y}" r="${r * .92}" ${f}/>` : k === 'kvadrat' ? `<rect x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" ${f}/>` : k === 'rektangel' ? `<rect x="${x - r}" y="${y - r * .52}" width="${r * 2}" height="${r * 1.04}" ${f}/>` : poly(SHAPES[k][3], k === 'sekskant' ? Math.PI / 6 : 0);
+}
+function solidSVG(k, c) {
+  const s = 'stroke="#2a1a15" stroke-width="3" stroke-linejoin="round"', a = css(c), b = shade(c, .78), d = shade(c, .58);
+  return { kule: `<circle cx="50" cy="50" r="38" fill="${a}" ${s}/><path d="M17 62a38 38 0 0 0 66 0 50 50 0 0 1-66 0z" fill="${b}"/><circle cx="37" cy="34" r="8" fill="#fff8"/>`, kube: `<path d="M50 10 86 29 50 48 14 29z" fill="${a}" ${s}/><path d="M14 29 50 48v42L14 71z" fill="${b}" ${s}/><path d="M86 29 50 48v42l36-19z" fill="${d}" ${s}/>`,
+    sylinder: `<path d="M20 24v52a30 12 0 0 0 60 0V24z" fill="${b}" ${s}/><ellipse cx="50" cy="24" rx="30" ry="12" fill="${a}" ${s}/>`, kjegle: `<path d="M50 8 18 76a32 13 0 0 0 64 0z" fill="${a}" ${s}/><path d="M50 8 62 87.5a32 13 0 0 0 20-11.5z" fill="${b}"/>`, pyramide: `<path d="M50 10 12 70 56 90z" fill="${a}" ${s}/><path d="M50 10 88 66 56 90z" fill="${d}" ${s}/>` }[k];
+}
+const coinSVG = v => v < 50 ? `<svg class="coin" viewBox="0 0 60 60" aria-label="${v} kr"><circle cx="30" cy="30" r="${{ 1: 21, 5: 27, 10: 24, 20: 28 }[v]}" fill="${v < 10 ? '#c3cad3' : '#e7b53c'}" stroke="${v < 10 ? '#7c8591' : '#95690f'}" stroke-width="3"/><text x="30" y="33">${v}</text><text x="30" y="45" class="s">kr</text></svg>` : `<svg class="coin note" viewBox="0 0 100 60" aria-label="${v} kr"><rect x="3" y="7" width="94" height="46" fill="${{ 50: '#8fcf8a', 100: '#f0a08c', 200: '#8fb8ee' }[v]}" stroke="#2a1a15" stroke-width="3"/><circle cx="76" cy="30" r="13" fill="#fff6"/><text x="36" y="38">${v}</text></svg>`;
+function drawPic([k, a, b]) {
+  const box = (w, h, s, cls = '') => `<svg class="pic ${cls}" viewBox="0 0 ${w} ${h}">${s}</svg>`;
+  if (k === 'coins') return `<div class="coins">${a.map(coinSVG).join('')}</div>`;
+  if (k === 'clock') { const hand = (deg, len, w, c) => `<line x1="50" y1="50" x2="${50 + Math.sin(deg * Math.PI / 180) * len}" y2="${50 - Math.cos(deg * Math.PI / 180) * len}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; return box(100, 100, `<circle cx="50" cy="50" r="46" fill="#fff6e6" stroke="#7b5237" stroke-width="5"/>${Array.from({ length: 60 }, (_, i) => { const t = i / 30 * Math.PI, r = i % 5 ? 41.5 : 40; return `<line x1="${50 + Math.sin(t) * 43}" y1="${50 - Math.cos(t) * 43}" x2="${50 + Math.sin(t) * r}" y2="${50 - Math.cos(t) * r}" stroke="#2a1a15" stroke-width="${i % 5 ? .6 : 1.6}"/>`; }).join('')}${Array.from({ length: 12 }, (_, i) => { const t = (i + 1) / 6 * Math.PI; return `<text x="${50 + Math.sin(t) * 33.5}" y="${53.4 - Math.cos(t) * 33.5}" class="n">${i + 1}</text>`; }).join('')}${hand((a % 12) * 30 + b / 2, 19, 5, '#c0392b')}${hand(b * 6, 27, 3, '#1d4f91')}<circle cx="50" cy="50" r="3.5" fill="#2a1a15"/>`, 'big'); }
+  if (k === 'shape') return box(100, 100, shapeSVG(a, b)); if (k === 'solid') return box(100, 100, solidSVG(a, b));
+  if (k === 'shapes') return box(190, 114, a.map(([q, c], i) => shapeSVG(q, c, 22 + i % 5 * 36.5, 30 + (i / 5 | 0) * 54, 15)).join(''), 'wide');
+  if (k === 'grid') { const c = Math.min(26, 180 / a); return box(a * c + 4, b * c + 4, Array.from({ length: a * b }, (_, i) => `<rect x="${2 + i % a * c}" y="${2 + (i / a | 0) * c}" width="${c}" height="${c}" fill="#36c5c0" stroke="#2a1a15" stroke-width="2"/>`).join(''), 'wide'); }
+  const lab = (x, y, t) => `<text x="${x}" y="${y}" class="l">${t}</text>`;
+  if (k === 'rect') { const s = 100 / Math.max(a, b), w = Math.max(34, a * s), h = Math.max(30, Math.min(80, b * s)); return box(w + 56, h + 30, `<rect x="6" y="6" width="${w}" height="${h}" fill="#36c5c0" stroke="#2a1a15" stroke-width="3"/>${lab(6 + w / 2, h + 24, a + ' m')}${lab(w + 32, h / 2 + 11, b + ' m')}`, 'wide'); }
+  if (k === 'tri') return box(160, 114, `<path d="M8 88V8L112 88z" fill="#ffc83d" stroke="#2a1a15" stroke-width="3"/><path d="M8 78h10v10" fill="none" stroke="#2a1a15" stroke-width="2"/>${lab(60, 107, a + ' m')}<text x="66" y="34" class="l">${b} m høy</text>`, 'wide');
+  const r = a * Math.PI / 180, x = 70 + Math.cos(r) * 58, y = 78 - Math.sin(r) * 58; return box(140, 88, `<path d="M${70 + Math.cos(r) * 20} ${78 - Math.sin(r) * 20}A20 20 0 0 1 90 78" fill="none" stroke="#ffc83d" stroke-width="5"/><path d="M${x} ${y}L70 78H132" fill="none" stroke="#fff1d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`, 'wide');
+}
 const prog = { grade: 1, ops: [...DEFAULT_OPS[1]], lvl: {}, run: {}, stat: {}, missed: [], streak: 0, best: 0, since: 0 };
 function nextTask(last) {
+  const theme = isle().op;
+  if (theme) for (let i = 0; ; i++) {
+    const k = prog.missed.findIndex(m => m.grade === prog.grade && m.op === theme); // bommet på tidligere
+    if (++prog.since > 3 && k >= 0) { prog.since = 0; return { ...prog.missed.splice(k, 1)[0], again: 1 }; }
+    const t = themeTask(theme, prog.grade, prog.lvl[prog.grade + theme] || 1); if (t.id !== last || i > 8) return { ...t, grade: prog.grade };
+  }
   prog.since++;
   // Oppgaver barnet bommet på, kommer tilbake litt senere.
   if (prog.missed.length && prog.since > 3) {
@@ -239,7 +357,7 @@ function record(t, ok) {
   } else {
     prog.streak = 0; prog.run[k] = Math.min(0, prog.run[k] || 0) - 1;
     if (prog.run[k] <= -2) { prog.run[k] = 0; prog.lvl[k] = Math.max(1, (prog.lvl[k] || 1) - 1); }
-    if (prog.missed.length < 12) prog.missed.push({ ...t, pre: undefined });
+    if (prog.missed.filter(m => !THEMES[m.op] === !THEMES[t.op]).length < 12) prog.missed.push({ ...t, pre: undefined });
   }
 }
 
@@ -280,6 +398,16 @@ const plant = (stalk, head, cx, cy, r) => (x, y) => { const d = Math.hypot(x - c
 const blades = Array.from({ length: 16 }, () => 5 + rnd() * 10 | 0);
 tile('tuft', (x, y) => x > 0 && x < 15 && x % 2 + (y > 11 ? 1 : 0) && y > blades[x] ? jit(y < 10 ? 0x93d655 : 0x6bb33d, 24) : [120, 190, 70, 0]);
 tile('flowerR', plant(0x4c9a35, 0xf2503f, 7.5, 6, 3.2)); tile('flowerY', plant(0x4c9a35, 0xffffff, 7.5, 7, 2.9)); tile('flowerB', plant(0x4c9a35, 0x6a7cff, 7.5, 5, 3));
+const kept = seed; // nye teksturer skal ikke endre de som kommer etter
+const sandP = patch(), iceP = patch(), basP = patch();
+tile('sandst', (x, y) => y % 8 === 7 || (y < 8 ? x === 11 : x === 4) ? jit(0xb98d4e, 10) : jit(sandP(x, y) > .55 ? 0xe2bd78 : 0xd9b06a, 12)); tile('sandstTop', (x, y) => jit(x % 15 && y % 15 ? 0xe4c17e : 0xc99f5d, 12));
+tile('cactus', (x, y) => x % 5 === 2 ? jit(y % 4 === 1 ? 0xf4f1c8 : 0x2f7a3a, 12) : jit(x % 5 === 0 ? 0x3c8f45 : 0x4fa853, 12)); tile('cactusTop', (x, y) => jit(Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5)) > 6 ? 0x3c8f45 : 0x7cc46a, 14));
+tile('ice', (x, y) => { const v = iceP(x, y); return (x + y * 2) % 23 === 0 && v > .4 ? hex(0xf2fdff) : jit(v > .6 ? 0xb5e6fa : v > .35 ? 0x9bd8f4 : 0x86c9ec, 8); });
+tile('snowb', (x, y) => x === 15 || y === 15 ? hex(0xdbe8f4) : pal(0xf7fbff, 0xf1f7fd, 0xffffff));
+tile('basalt', (x, y) => { const v = basP(x, y) + rnd() * .25; return hex(v > .85 ? 0x5b545f : v > .5 ? 0x474150 : v > .3 ? 0x3b3643 : 0x302b38); });
+tile('bush', (x, y) => y > 4 && (Math.abs(x - 7.5) < 1 && y > 9 || Math.abs(Math.abs(x - 7.5) - (15 - y) * .62) < .8 || Math.abs(Math.abs(x - 7.5) - (13 - y) * .9) < .6) ? jit(0x9a6f3c, 24) : [150, 110, 60, 0]);
+tile('mosaic', (x, y) => { const c = [0xff8a5c, 0x36c5c0, 0xffc83d, 0xc58bff][(x >> 3) + (y >> 3) * 2]; return x % 8 === 7 || y % 8 === 7 ? hex(0xf5efe6) : jit((x % 8) + (y % 8) < 7 ? c : c - 0x181008, 8); });
+seed = kept;
 const EMIT0 = tiles.length; // fra her betyr lav alfa at pikselen lyser
 const oreSpots = [[3, 3], [10, 2], [6, 8], [12, 10], [3, 12], [9, 13]];
 const ore = (lo, mid, hi) => (x, y) => { for (const [a, b] of oreSpots) { const d = Math.abs(x - a) + Math.abs(y - b); if (d < 2.5) return [...hex(d === 0 || (x < a && y <= b) ? hi : y > b ? lo : mid), 90]; if (d < 3.5 && y >= b) return jit(0x4c5058, 8); } return stoneC(x, y); };
@@ -288,14 +416,24 @@ tile('lamp', (x, y) => x % 15 === 0 || y % 15 === 0 || x === 7 && y < 2 ? jit(0x
 const GEMC = [0xf08a4b, 0xffc928, 0x3f9bff, 0xff3b62];
 for (const lit of [0, 1]) GEMC.forEach((c, i) => tile('sock' + i + lit, (x, y) => { const d = Math.abs(x - 7.5) + Math.abs(y - 7.5); if (d < 5.5) { const k = hex(c); return lit ? [...(d < 2 ? [255, 255, 255] : k), 20] : k.map(v => v * .32 + 20); } return d < 6.6 ? hex(0x6f665e) : jit(x % 15 && y % 15 ? 0xdcd3c8 : 0xb9aea3, 8); }));
 
+const ore2 = (base, lo, mid, hi) => (x, y) => { for (const [a, b] of oreSpots) { const d = Math.abs(x - a) + Math.abs(y - b); if (d < 2.5) return [...hex(d === 0 || (x < a && y <= b) ? hi : y > b ? lo : mid), 80]; } return base(); };
+tile('sungem', ore2(() => jit(0xcfa35c, 12), 0xf0730f, 0xff9d1f, 0xffe9a0)); tile('icegem', ore2(() => jit(0x7fb6d8, 12), 0x18a7b8, 0x3fe0e6, 0xe0ffff)); tile('firegem', ore2(() => jit(0x3b3643, 12), 0xc02a78, 0xff4fa0, 0xffd0ea));
+tile('lava', (x, y) => { const v = Math.sin(x * .9 + Math.sin(y * .8) * 1.6) + Math.sin(y * .7 + x * .35); return [...hex(v > 1 ? 0xffc23a : v > .2 ? 0xff7a10 : v > -.8 ? 0xe84a08 : 0xa82606), 165]; });
+GEMC.push(0xff9d1f, 0x3fe0e6, 0xff4fa0);
+const signs = [(x, y) => { const d = Math.hypot(x - 7.5, y - 7.5); return d < 6.6 && (d > 5.3 || x === 7 && y > 3 && y < 9 || y === 8 && x > 6 && x < 11); }, (x, y) => { const d = Math.hypot(x - 7.5, y - 7.5); return d < 6.6 && (d > 5.3 || x > 5 && x < 10 && y > 4 && y < 11 && !(x > 6 && x < 9 && y > 5 && y < 10)); }, (x, y) => y > 2 && y < 13 && Math.abs(x - 7.5) <= (y - 2) * .62 && (y > 10 || Math.abs(x - 7.5) > (y - 2) * .62 - 2)]; // klokke, mynt og trekant
+for (const on of [0, 1]) signs.forEach((f, i) => tile('sign' + i + on, (x, y) => { const c = hex(GEMC[4 + i]); return x % 15 === 0 || y % 15 === 0 ? jit([0xb98d4e, 0xdbe8f4, 0x5b545f][i], 8) : f(x, y) ? on ? [255, 250, 225, 10] : [120, 112, 108] : on ? [...c, 70] : [52, 46, 52]; }));
+[[0xffb52e, 0xfff0b0], [0x46cfe8, 0xe4fdff], [0xf0451f, 0xffd06a]].forEach(([a, b], i) => tile('lamp' + i, (x, y) => x % 15 === 0 || y % 15 === 0 ? jit([0xb98d4e, 0xeaf6fd, 0x3b3643][i], 12) : [...hex(Math.abs(x - 7.5) + Math.abs(y - 7.5) < 5.5 ? b : a), 45]));
+
 /* ============ BLOKKER ============ */
 const AIR = 0, GRASS = 1, DIRT = 2, STONE = 3, SAND = 4, LOG = 5, LEAF = 6, PINK = 7, PINE = 8, PLANK = 9, GLASS = 10, BRICK = 11, SNOW = 12, BASE = 13, TOWER = 14, CHEST = 15, OPENED = 16, WATER = 17, TUFT = 18, FLR = 19, FLY = 20, FLB = 21, COPPER = 22, GOLD = 23, SAFIR = 24, RUBIN = 25, LAMP = 26, SOCK = 27 /* 27–30 slukket, 31–34 tent */;
+// Blokker fra de andre øyene. Tallene lagres i spillet, så de må ikke endres.
+const SANDST = 35, CACTUS = 36, ICE = 37, BASALT = 38, LAVA = 39, SUNGEM = 40, ICEGEM = 41, FIREGEM = 42, DARK = 43 /* 43–45 slukkede felt */, LIT = 46 /* 46–48 tente */, SUNLAMP = 49, FROSTLAMP = 50, FIRELAMP = 51, BUSH = 52, SNOWB = 53, TILE = 54;
 const B = [];
 const def = (id, name, t, s, b, o) => B[id] = { name, t: TI[t], s: TI[s ?? t], b: TI[b ?? t], hard: .5, solid: 1, opaque: 1, drop: id, ...o };
 def(GRASS, 'Gress', 'grassTop', 'grassSide', 'dirt', { hard: .45 }); def(DIRT, 'Jord', 'dirt', 'dirt', 'dirt', { hard: .4 }); def(STONE, 'Stein', 'stone', 'stone', 'stone', { hard: .95 }); def(SAND, 'Sand', 'sand', 'sand', 'sand', { hard: .4 });
 def(LOG, 'Tømmer', 'logTop', 'logSide', 'logTop', { hard: .8 });
 def(LEAF, 'Løv', 'leaves', 'leaves', 'leaves', { hard: .15, opaque: 0, drop: 0, sway: 1 }); def(PINK, 'Blomsterløv', 'leavesPink', 'leavesPink', 'leavesPink', { hard: .15, opaque: 0, drop: 0, sway: 1 }); def(PINE, 'Barnåler', 'leavesPine', 'leavesPine', 'leavesPine', { hard: .15, opaque: 0, drop: 0, sway: 1 });
-def(PLANK, 'Planker', 'planks'); def(GLASS, 'Glass', 'glass', 'glass', 'glass', { opaque: 0, hard: .25 }); def(BRICK, 'Murstein', 'brick', 'brick', 'brick', { hard: .8 }); def(SNOW, 'Snø', 'snow', 'snowSide', 'stone', { hard: .5, drop: STONE }); def(BASE, 'Grunnfjell', 'base', 'base', 'base', { fixed: 1 });
+def(PLANK, 'Planker', 'planks'); def(GLASS, 'Glass', 'glass', 'glass', 'glass', { opaque: 0, hard: .25 }); def(BRICK, 'Murstein', 'brick', 'brick', 'brick', { hard: .8 }); def(SNOW, 'Snø', 'snow', 'snowSide', 'stone', { hard: .5, drop: SNOWB }); def(BASE, 'Grunnfjell', 'base', 'base', 'base', { fixed: 1 });
 def(TOWER, 'Tårnstein', 'tower', 'tower', 'tower', { fixed: 1 }); def(CHEST, 'Skattekiste', 'chestTop', 'chestSide', 'chestTop', { use: 1 }); def(OPENED, 'Tom kiste', 'chestOpen', 'chestSide', 'chestTop', { drop: 0 });
 B[WATER] = { name: 'Vann', solid: 0, opaque: 0 };
 [[TUFT, 'tuft', 'Gress'], [FLR, 'flowerR', 'Blomst'], [FLY, 'flowerY', 'Blomst'], [FLB, 'flowerB', 'Blomst']].forEach(([i, t, n]) => def(i, n, t, t, t, { solid: 0, opaque: 0, cross: 1, hard: .05, drop: 0 }));
@@ -303,6 +441,10 @@ B[WATER] = { name: 'Vann', solid: 0, opaque: 0 };
 def(LAMP, 'Lampe', 'lamp', 'lamp', 'lamp', { hard: .25, glow: 14 });
 const GEMS = [COPPER, GOLD, SAFIR, RUBIN];
 for (let i = 0; i < 4; i++) { def(SOCK + i, B[GEMS[i]].name + 'sokkel', 'sock' + i + 0, 'sock' + i + 0, 'tower', { use: 1, sock: i }); def(SOCK + 4 + i, B[GEMS[i]].name + 'lys', 'sock' + i + 1, 'sock' + i + 1, 'tower', { fixed: 1, glow: 12 }); }
+def(SANDST, 'Sandstein', 'sandstTop', 'sandst', 'sandstTop', { hard: .7 }); def(CACTUS, 'Kaktus', 'cactusTop', 'cactus', 'cactusTop', { hard: .4 }); def(ICE, 'Is', 'ice', 'ice', 'ice', { hard: .5 }); def(BASALT, 'Lavastein', 'basalt', 'basalt', 'basalt', { hard: .9 }); def(LAVA, 'Lava', 'lava', 'lava', 'lava', { fixed: 1, glow: 12 });
+def(SNOWB, 'Snøblokk', 'snowb', 'snowb', 'snowb', { hard: .35 }); def(TILE, 'Mosaikk', 'mosaic', 'mosaic', 'mosaic', { hard: .6 }); def(BUSH, 'Tørr busk', 'bush', 'bush', 'bush', { solid: 0, opaque: 0, cross: 1, hard: .05, drop: 0 });
+const SPEC = [SUNGEM, ICEGEM, FIREGEM], ALLGEMS = [...GEMS, ...SPEC];
+['Solstein', 'Iskrystall', 'Ildstein'].forEach((n, i) => { def(SPEC[i], n, ['sungem', 'icegem', 'firegem'][i], undefined, undefined, { hard: .7, ore: 1, glow: 7 }); for (const on of [0, 1]) def((on ? LIT : DARK) + i, ['Klokkefelt', 'Myntfelt', 'Formfelt'][i], 'sign' + i + on, 'sign' + i + on, 'sign' + i + on, on ? { fixed: 1, glow: 13 } : { use: 1, isle: 1 }); def(SUNLAMP + i, ['Sollampe', 'Frostlampe', 'Lavalampe'][i], 'lamp' + i, 'lamp' + i, 'lamp' + i, { hard: .25, glow: 14 }); });
 const PICKS = ['Trehakke', 'Steinhakke', 'Kobberhakke', 'Gullhakke', 'Safirhakke'], PICKC = [[0x9a6b3c, 0xc99a5e], [0x6b7078, 0xa3a7ad], [0xb5522a, 0xf6a06a], [0xd18a12, 0xffe066], [0x1d55c9, 0x7cc4ff]];
 const PICKART = ['..HHHHHH.....', '.HhhhhhhHs...', '..HHHHhhsS...', '......shhhH..', '.....sSHhhH..', '....sS..HhhH.', '...sS...HhhH.', '..sS.....HhH.', '.sS......HhH.', 'sS........H..'];
 const pickCol = (ch, t) => ch === 'H' ? PICKC[t][0] : ch === 'h' ? PICKC[t][1] : ch === 's' ? 0x8a5f38 : ch === 'S' ? 0x5f3f25 : -1;
@@ -386,6 +528,74 @@ function generate(s) {
   for (let k = 0, tries = 0; k < 9 && tries < 4000; tries++) {
     const x = 6 + rnd() * (W - 12) | 0, z = 6 + rnd() * (W - 12) | 0, h = hm[x + z * W]; if (h < SEA + 1 || Math.hypot(x - C0, z - C0) < 14 || !isOp[get(x, h, z)] || get(x, h + 1, z) && !B[get(x, h + 1, z)].cross) continue;
     if (chests.some(c => Math.hypot(c[0] - x, c[2] - z) < 20)) continue; world[I(x, h + 1, z)] = CHEST; chests.push([x, h + 1, z]); k++;
+  }
+}
+/* ============ DE ANDRE ØYENE ============ */
+// Hver øy er en egen verden på samme rutenett. Hjemøya (0) lages av generate() og er uendret.
+// Som i generate() lagres bare endringer oppå frøet, så rekkefølgen på rnd() her må ikke endres.
+const ISLES = [
+  { n: 'Hjemøya', icon: GRASS, theme: 'Regning' },
+  { n: 'Ørkenøya', icon: SANDST, op: 'klokke', theme: 'Klokka', mat: SANDST, gem: SUNGEM, gems: 'solsteiner', lamp: SUNLAMP, lamps: 'sollamper', mon: 'pyramiden', lit: 'Pyramiden', who: 11, hi: 'Hei! Jeg er Solveig. Klokkene på pyramiden har stoppet! Kan du finne solsteiner og sette dem i gang?' },
+  { n: 'Isøya', icon: ICE, op: 'penger', theme: 'Penger', mat: ICE, gem: ICEGEM, gems: 'iskrystaller', lamp: FROSTLAMP, lamps: 'frostlamper', mon: 'isslottet', lit: 'Isslottet', who: 12, hi: 'Hei! Jeg er Isak. Isslottet har mistet lyset. Kan du finne iskrystaller? Jeg har en butikk også!' },
+  { n: 'Vulkanøya', icon: LAVA, op: 'former', theme: 'Former', mat: BASALT, gem: FIREGEM, gems: 'ildsteiner', lamp: FIRELAMP, lamps: 'lavalamper', mon: 'ildporten', lit: 'Ildporten', who: 13, hi: 'Hei! Jeg er Embla. Ildporten er slukket. Kan du finne ildsteiner og tenne formene på den?' },
+];
+const isle = () => ISLES[S.isle], isleState = (n = S.isle) => S.iq[n] ||= { met: false, lit: false };
+function generateIsle(n, s) {
+  seed = s * 7 + n * 1013 | 0; for (let i = 0; i < 4096; i++) G2[i] = rnd();
+  world.fill(0); chests.length = sockets.length = 0;
+  const hm = new Int16Array(A), set = (x, y, z, t) => { if (inW(x, y, z)) world[I(x, y, z)] = t; }, { mat, gem } = ISLES[n];
+  const VX = C0, VZ = C0 - 28, OX = C0 + 21, OZ = C0 + 9; // vulkanen og oasen
+  const land = (x, z) => 1 - smooth(.46, .84, Math.hypot(x - C0, z - C0) / C0 + (fbm(x / 18, z / 18) - .5) * .42);
+  const cone = r => 31 * Math.max(0, 1 - Math.max(r, 5.5) / 27) ** 1.2 - (r < 5.5 ? 4 : 0);
+  const mesa = (x, z) => smooth(.6, .64, n3(x / 16, 21, z / 16)) * 8 * (z > C0 ? smooth(13, 14, Math.abs(x - C0)) : 1);
+  const raw = (x, z) => { const m = land(x, z); return n === 1 ? 4 + m * (11.5 + fbm(x / 26, z / 26) * 4 + (1 - Math.abs(n3(x / 11, 3, z / 17) * 2 - 1)) * 3 + mesa(x, z)) : n === 2 ? 4 + m * (11.5 + fbm(x / 28, z / 28) * 8) : 4 + m * (11.5 + fbm(x / 24, z / 24) * 5 + cone(Math.hypot(x - VX, z - VZ) + (n3(x / 6, 4, z / 6) - .5) * 3)); };
+  towerY = Math.max(SEA + 3, Math.round(4 + 11.5 + 3));
+  for (let z = 0; z < W; z++) for (let x = 0; x < W; x++) {
+    const near = 1 - smooth(9, 18, Math.hypot(x - C0, z - C0)); let f = raw(x, z) * (1 - near) + towerY * near; const o = Math.hypot(x - OX, z - OZ), v = Math.hypot(x - VX, z - VZ);
+    if (n === 1 && o < 12) f = f * smooth(7, 12, o) + (1 - smooth(7, 12, o)) * (SEA - 3 + smooth(2, 6, o) * 4.4);
+    const lake = n === 2 && near === 0 && land(x, z) > .9 && n3(x / 13, 30, z / 13) < .3; if (lake) f = SEA - 2;
+    const h = clamp(Math.round(f), 3, H - 8); hm[x + z * W] = h; const wild = n3(x / 9, 7, z / 9);
+    const topB = n === 1 ? (o < 8.5 && h > SEA ? GRASS : mesa(x, z) > 1 ? SANDST : SAND) : n === 2 ? (h < SEA ? SAND : SNOWB) : v < 5.5 && h > 30 ? LAVA : h > SEA + 1 && v > 24 && wild > .48 ? GRASS : BASALT;
+    for (let y = 0; y <= Math.max(h, SEA); y++) set(x, y, z, y === 0 ? BASE : y > h ? WATER : y === h ? topB : n === 1 ? (y > h - 3 && topB !== SANDST ? SAND : y > h - 12 ? SANDST : STONE) : n === 2 ? (y > h - 3 ? SNOWB : y > h - 6 ? ICE : STONE) : y > h - 10 ? BASALT : STONE);
+    if (n === 2 && h < SEA && (lake || n3(x / 5, 33, z / 5) > .66)) set(x, SEA, z, ICE); // islagte vann og isflak
+  }
+  const g = (x, z) => hm[x + z * W], far = (x, z) => Math.hypot(x - C0, z - C0), clear = (x, z) => get(x, g(x, z) + 1, z) === AIR && g(x, z) > SEA;
+  if (n === 3) { // lavaelver ned fra krateret, og noen små dammer
+    for (const a0 of [.55, 2.4, 4.3]) for (let r = 4; r < 34; r += .4) { const a = a0 + Math.sin(r * .35 + a0) * .22; for (const [i, k] of [[0, 0], [1, 0], [0, 1]]) { const x = Math.round(VX + Math.sin(a) * r) + i, z = Math.round(VZ + Math.cos(a) * r) + k; if (far(x, z) > 12 && g(x, z) > SEA) set(x, g(x, z), z, LAVA); } }
+    for (let z = 4; z < W - 4; z++) for (let x = 4; x < W - 4; x++) if (far(x, z) > 16 && Math.abs(x - C0) > 8 && z < C0 + 24 && g(x, z) > SEA + 1 && n3(x / 7, 40, z / 7) > .8) set(x, g(x, z), z, LAVA);
+  }
+  // Steiner med krystaller, lette å se på bakken
+  const rocks = [];
+  for (let k = 0, t = 0; k < 26 && t < 6000; t++) {
+    const x = 6 + rnd() * (W - 12) | 0, z = 6 + rnd() * (W - 12) | 0, h = g(x, z); if (h < SEA + 2 || far(x, z) < 13 || h > 34 || get(x, h, z) === LAVA || rocks.some(r => Math.hypot(r[0] - x, r[1] - z) < 7)) continue;
+    for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) if (Math.abs(a) + Math.abs(c) < 2 || rnd() < .35) for (let y = g(x + a, z + c) + 1; y <= h + 1; y++) set(x + a, y, z + c, mat);
+    set(x, h + 2, z, gem); const [a, c] = [[1, 0], [-1, 0], [0, 1], [0, -1]][rnd() * 4 | 0]; set(x + a, h + 1, z + c, gem); rocks.push([x, z]); k++;
+  }
+  // Planter
+  for (let z = 4; z < W - 4; z++) for (let x = 4; x < W - 4; x++) {
+    const h = g(x, z), b = get(x, h, z), q = rnd(), path = Math.abs(x - C0) < 4 && z > C0; if (!clear(x, z) || far(x, z) < 11 || path || b === LAVA || b === ICE) continue;
+    const o = Math.hypot(x - OX, z - OZ), leaf = (a, y, c, t) => { if (get(a, y, c) === AIR) set(a, y, c, t); }, room = r => { for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) if (get(x + a, h + 2, z + c)) return false; return true; };
+    if (n === 1) {
+      if (b === GRASS && o > 6 && q < .16 && room(1)) { const th = 5 + rnd() * 3 | 0; for (let i = 1; i <= th; i++) set(x, h + i, z, LOG); leaf(x, h + th + 1, z, LEAF); for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const L = a && c ? 2 : 3; for (let i = 1; i <= L; i++) leaf(x + a * i, h + th + (i === L ? 0 : 1), z + c * i, LEAF); } }
+      else if (b === GRASS) { if (q > .5) set(x, h + 1, z, q > .9 ? FLR : TUFT); }
+      else if (q < .008 && room(1)) { const th = 2 + rnd() * 2 | 0; for (let i = 1; i <= th; i++) set(x, h + i, z, CACTUS); if (th > 2 && rnd() < .6) { set(x + 1, h + 2, z, CACTUS); set(x + 1, h + 3, z, CACTUS); } } else if (q > .985) set(x, h + 1, z, BUSH);
+    } else if (n === 2) {
+      if (q < .003 && room(2)) { const th = 6 + rnd() * 7 | 0; for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) { const t = th * (1 - Math.hypot(a, c) / 2.6) | 0; for (let y = g(x + a, z + c) + 1; y <= h + t; y++) set(x + a, y, z + c, ICE); } }
+      else if (q > (n3(x / 12, 7, z / 12) > .5 ? .955 : .996) && room(1)) { const th = 6 + rnd() * 3 | 0; for (let i = 1; i <= th; i++) set(x, h + i, z, LOG); for (let i = 2; i <= th + 1; i++) { const r = i > th ? 0 : (th - i) % 2 ? 1 : Math.min(2, 1 + (th - i) / 2 | 0); for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) if (Math.abs(a) + Math.abs(c) <= r + (r > 1 ? 1 : 0)) leaf(x + a, h + i, z + c, PINE); } leaf(x, h + th + 2, z, SNOWB); }
+    } else if (b === GRASS) {
+      if (q < .02 && room(2)) { const th = 4 + rnd() * 2 | 0; for (let i = 1; i <= th; i++) set(x, h + i, z, LOG); for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) for (let i = -1; i <= 1; i++) if (Math.hypot(a, i * 1.4, c) < 2.4) leaf(x + a, h + th + i, z + c, PINK); } else if (q > .7) set(x, h + 1, z, q > .95 ? FLR : TUFT);
+    } else if (q < .006 && room(1)) { const th = 3 + rnd() * 3 | 0; for (let i = 1; i <= th; i++) set(x, h + i, z, LOG); set(x + 1, h + th - 1, z, LOG); } // brente trær
+  }
+  // Byggverket i midten med tre felt som skal tennes, i veggen mot stranda
+  const T = towerY, slab = (r, y, t) => { for (let a = -r; a <= r; a++) for (let c = -r; c <= r; c++) set(C0 + a, y, C0 + c, t); }, col = (a, c, y0, y1, t) => { for (let y = y0; y <= y1; y++) set(C0 + a, T + y, C0 + c, t); };
+  for (let a = -9; a <= 9; a++) for (let c = -9; c <= 9; c++) if (Math.hypot(a, c) < 9.5) for (let y = T + 1; y < T + 16; y++) set(C0 + a, y, C0 + c, AIR);
+  slab(6, T, mat); slab(5, T + 1, mat); slab(5, T + 2, mat);
+  if (n === 1) { for (let k = 1; k < 5; k++) { slab(5 - k, T + 1 + k * 2, mat); slab(5 - k, T + 2 + k * 2, mat); } set(C0, T + 11, C0, SUNLAMP); for (const a of [-5, 5]) for (const c of [-5, 5]) col(a, c, 3, 3, SUNLAMP); }
+  if (n === 2) { for (const [a, c, h] of [[-4, -4, 10], [4, -4, 10], [-4, 3, 7], [4, 3, 7], [0, -2, 13]]) { for (const [i, k] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) col(a + i, c + k, 3, i || k ? h - 3 : h, i || k ? SNOWB : ICE); col(a, c, h + 1, h + 1, FROSTLAMP); } for (let a = -3; a <= 3; a++) col(a, -4, 3, a % 2 ? 5 : 6, ICE); }
+  if (n === 3) { for (const a of [-4, 4]) { for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) col(a + i, k, 3, 9, i || k ? BASALT : LAVA); col(a, 1, 5, 7, LAVA); } for (let a = -5; a <= 5; a++) for (let k = -1; k <= 1; k++) col(a, k, 10, 11, BASALT); for (const a of [-5, 0, 5]) col(a, 0, 12, 12, FIRELAMP); for (const a of [-2, 2]) col(a, 1, 10, 10, LAVA); }
+  for (const a of [-3, 0, 3]) { set(C0 + a, T + 2, C0 + 5, DARK + n - 1); sockets.push([C0 + a, T + 2, C0 + 5]); }
+  for (let k = 0, t = 0; k < 6 && t < 4000; t++) {
+    const x = 6 + rnd() * (W - 12) | 0, z = 6 + rnd() * (W - 12) | 0, h = g(x, z); if (h < SEA + 1 || far(x, z) < 14 || get(x, h, z) === LAVA || get(x, h + 1, z) || chests.some(c => Math.hypot(c[0] - x, c[2] - z) < 18)) continue; set(x, h + 1, z, CHEST); chests.push([x, h + 1, z]); k++;
   }
 }
 // Lys: himmellys og lampelys flommer utover, som et felt fra 0 til 15.
@@ -536,6 +746,7 @@ const beams = [];
 function drawBeams() {
   beams.splice(0).forEach(m => { scene.remove(m); m.geometry.dispose(); });
   const add = (x, y, z, c, r, h) => { for (const [k, o] of [[1, .5], [2.2, .16]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(r * k, h, r * k), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.5), transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.position.set(x + .5, y + h / 2, z + .5); m.renderOrder = 3; scene.add(m); beams.push(m); } };
+  if (S.isle) { const c = GEMC[3 + S.isle], on = sockets.filter(s => get(...s) === LIT + S.isle - 1); on.forEach(s => add(s[0], s[1] + 1, s[2] + .8, c, .16, 26)); if (on.length === 3) add(C0, towerY + 12, C0, c, .7, 120); return on.length; }
   const lit = sockets.map((s, i) => get(...s) === SOCK + 4 + i); lit.forEach((l, i) => l && add(sockets[i][0], sockets[i][1] + 1, sockets[i][2], GEMC[i], .22, 34));
   if (lit.every(Boolean)) add(C0, towerY + 9, C0, 0xfff0c0, .7, 120); return lit.filter(Boolean).length;
 }
@@ -545,6 +756,7 @@ const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeo
 const animals = [];
 function makeAnimals() {
   animals.splice(0).forEach(a => scene.remove(a.g));
+  if (S.isle) { for (let k = 0, t = 0; k < 14 && t < 1500; t++) { const x = rint(12, W - 12), z = rint(12, W - 12), y = top(x, z); if (y <= SEA || ![SAND, SNOWB, GRASS, BASALT].includes(get(x, y, z)) || Math.hypot(x - C0, z - C0) < 10) continue; isleBeast(x + .5, y + 1, z + .5); k++; } return; }
   for (let k = 0, t = 0; k < 14 && t < 900; t++) {
     const x = rint(20, W - 20), z = rint(20, W - 20), y = top(x, z); if (get(x, y, z) !== GRASS || Math.hypot(x - C0, z - C0) < 8) continue;
     beast(x + .5, y + 1, z + .5, k); k++;
@@ -592,11 +804,13 @@ const crack = new THREE.Mesh(new THREE.BoxGeometry(1.006, 1.006, 1.006), new THR
 // Himmel og døgn
 const KEY = { n: [0x0b1436, 0x24365f], k: [0x4a66b5, 0xffa273], d: [0x2b7de0, 0xbfe4ff] }, cc = h => new THREE.Color(h); for (const k in KEY) KEY[k] = KEY[k].map(cc);
 const sunDir = new THREE.Vector3(); let lastSun = -1;
+const TINT = [[0x3f9be0, 0xffdfa6, .5], [0x6fb4ea, 0xeef8ff, .5], [0x7a5a86, 0xffb08a, .5]], tintC = new THREE.Color(); // himmelen på øyene
 function skyAt(t) { // t: 0 = soloppgang, .25 = midt på dagen
   const a = (t < .62 ? t / .62 * .5 : .5 + (t - .62) / .38 * .5) * Math.PI * 2, e = Math.sin(a), day = smooth(-.04, .32, e), dusk = Math.exp(-(((e - .04) / .17) ** 2)), night = 1 - smooth(-.16, .06, e);
   U.uNight.value = night; for (const [u, i] of [[U.uTop, 0], [U.uHor, 1]]) u.value.copy(KEY.n[i]).lerp(KEY.d[i], day).lerp(KEY.k[i], dusk * .75);
   const m = e > -.03 ? 1 : -1; sunDir.set(Math.cos(a) * m, Math.max(e * m, .06), .38).normalize(); U.uSun.value.copy(sunDir);
   sun.color.set(m > 0 ? 0xfff2dc : 0x9db8ff).lerp(cc(0xff9a55), m > 0 ? dusk * .7 : 0); sun.intensity = m > 0 ? 3.3 * smooth(-.03, .22, e) + .1 : .55 * smooth(.03, .2, -e); U.uSunC.value.copy(sun.color).multiplyScalar(m > 0 ? 1 : .45);
+  if (S.isle) { const [a, b, k] = TINT[S.isle - 1], d = .25 + .75 * day; U.uTop.value.lerp(tintC.set(a).multiplyScalar(d), k); U.uHor.value.lerp(tintC.set(b).multiplyScalar(d), k); }
   hemi.color.copy(U.uTop.value).lerp(cc(0xffffff), .62); hemi.groundColor.set(0x9a8462); hemi.intensity = .42 + 1.5 * day; scene.fog.color.copy(U.uHor.value); clouds.material.emissiveIntensity = .05 + .25 * day;
 }
 let composer = null, gfx = !TOUCH;
@@ -662,27 +876,29 @@ function person(f, beard, helmet) {
   return { g, h, legs, arms: [arm(-1), arm(1)] };
 }
 function makeFolk() {
-  S.vill ||= []; for (let i = 0; i < FOLK.length; i++) S.vill[i] ||= findPlot(i);
   folk.splice(0).forEach(p => scene.remove(p.g));
-  FOLK.forEach((f, i) => {
-    const p = person(f, i % 2 === 0 && i), { g } = p;
-    const mark = new THREE.Group(), mm = new THREE.MeshBasicMaterial({ color: 0xffc83d, fog: false }); for (const [hh, y] of [[.42, .38], [.15, 0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.16, hh, .16), mm); m.position.y = y; mark.add(m); } mark.position.y = 2.25; mark.scale.setScalar(.62); g.add(mark);
-    const [x, z] = S.vill[i]; g.position.set(x - .5, top(x - 1, z) + 1, z + .5); scene.add(g); folk.push({ ...p, mark, i, wave: 0 });
-  });
+  if (S.isle) { const x = C0 + 2, z = C0 + 8; addPerson(isle().who, x + .5, top(x, z) + 1, z + .5); return drawGhost(); }
+  S.vill ||= []; for (let i = 0; i < FOLK.length; i++) S.vill[i] ||= findPlot(i);
+  FOLK.forEach((f, i) => { const [x, z] = S.vill[i]; addPerson(i, x - .5, top(x - 1, z) + 1, z + .5); });
   if (S.npc[0] > 0) penSheep(); drawGhost();
 }
+function addPerson(i, x, y, z) {
+    const p = person(who(i), i % 2 === 0 && i), { g } = p;
+    const mark = new THREE.Group(), mm = new THREE.MeshBasicMaterial({ color: 0xffc83d, fog: false }); for (const [hh, y] of [[.42, .38], [.15, 0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.16, hh, .16), mm); m.position.y = y; mark.add(m); } mark.position.y = 2.25; mark.scale.setScalar(.62); g.add(mark);
+    g.position.set(x, y, z); scene.add(g); folk.push({ ...p, mark, i, wave: 0 });
+}
 function penSheep() { const [x, z] = S.vill[0]; animals.filter(a => a.pen).forEach(a => { scene.remove(a.g); animals.splice(animals.indexOf(a), 1); }); const a = beast(x + 2, top(x + 1, z + 1) + 1, z + 2, 0); a.pen = 1; a.sp = 0; }
-const has = i => S.school ? false : S.job ? S.job.i === i && S.job.ready : true; // viser figuren utropstegn?
+const has = i => S.school ? false : i > 9 ? true : S.job ? S.job.i === i && S.job.ready : true; // viser figuren utropstegn?
 function moveFolk(dt) {
   const t = U.uTime.value; let near = null, nd = 3.6;
   for (const p of folk) {
     const q = p.g.position, dx = P.x - q.x, dz = P.z - q.z, d = Math.hypot(dx, dz), X = Math.floor(q.x), Z = Math.floor(q.z); let y = Math.floor(q.y + 1.2); while (y > 1 && !solid(X, y - 1, Z)) y--; while (y < H - 2 && solid(X, y, Z)) y++; q.y += (y - q.y) * Math.min(1, dt * 9);
     const want = playing && d < 9 ? Math.atan2(dx, dz) : Math.sin(t * .2 + p.i) * 1.5; let a = want - p.g.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); p.g.rotation.y += a * Math.min(1, dt * 4);
     const w = playing && d < 9 && has(p.i); p.wave += ((w ? 1 : 0) - p.wave) * Math.min(1, dt * 5); p.arms[1].rotation.z = p.wave * (2.5 + Math.sin(t * 9) * .35); p.arms[0].rotation.x = Math.sin(t * 1.6 + p.i) * .1; p.h.position.y = .83 + Math.sin(t * 2.2 + p.i) * .012;
-    p.mark.visible = has(p.i); p.mark.position.y = 2.25 + Math.sin(t * 3 + p.i) * .08; p.mark.rotation.y = t * 1.5;
+    p.mark.visible = has(p.i) && !(p.i === 10 && S.sail) && !(p.i > 10 && isleState().met); p.mark.position.y = 2.25 + Math.sin(t * 3 + p.i) * .08; p.mark.rotation.y = t * 1.5;
     if (d < nd && Math.sin(P.yaw) * dx + Math.cos(P.yaw) * dz > 0 && Math.abs(P.y - q.y) < 3 && has(p.i)) { nd = d; near = p; }
   }
-  const b = $('bTalk'), show = near && playing && !panel; if (b.hidden === !!show) b.hidden = !show; if (show && +b.dataset.i !== near.i || show && !b.textContent) { b.dataset.i = near.i; b.textContent = `Snakk med ${FOLK[near.i].n}${TOUCH ? '' : ' (T)'}`; }
+  const b = $('bTalk'), show = near && playing && !panel; if (b.hidden === !!show) b.hidden = !show; if (show && +b.dataset.i !== near.i || show && !b.textContent) { b.dataset.i = near.i; b.textContent = `Snakk med ${who(near.i).n}${TOUCH ? '' : ' (T)'}`; }
 }
 const lookDir = () => new THREE.Vector3(0, 0, -1).applyEuler(cam.rotation);
 function folkAt(v, max = 5) { const r = new THREE.Ray(cam.position, v), o = new THREE.Vector3(); let best = null; for (const p of folk) { const q = p.g.position, b = new THREE.Box3(new THREE.Vector3(q.x - .4, q.y, q.z - .4), new THREE.Vector3(q.x + .4, q.y + 1.9, q.z + .4)); if (r.intersectBox(b, o)) { const d = o.distanceTo(cam.position); if (d < max) { max = d; best = p; } } } return best && { p: best, d: max }; }
@@ -712,10 +928,11 @@ function face(f, i) { // lite portrett
   r(0x7fc4ee, 0, 0, 16, 16); r(f.coat, 3, 13, 10, 3); r(f.hair, 2, 6, 12, 8); r(0xf3c6a0, 4, 6, 8, 7); r(f.hat, 3, 4, 10, 2); r(f.hat, 5, 2, 7, 2); r(f.hat, 8, 1, 4, 1); r(0xfff6e6, 11, 0, 2, 2); r(0x1b1410, 5, 8, 1, 2); r(0x1b1410, 10, 8, 1, 2); r(0xe8a27e, 7, 9, 2, 2); r(0xf0957e, 4, 10, 1, 1); r(0xf0957e, 11, 10, 1, 1); if (i % 2 === 0 && i) r(f.hair, 4, 11, 8, 4); else r(0xb5563f, 7, 12, 2, 1); return c.toDataURL();
 }
 let talkFns = [];
-function say(i, text, btns) { const f = FOLK[i] || BO; open('talk'); $('tkF').src = face(f, i); $('tkN').textContent = f.n; $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
+function say(i, text, btns) { const f = who(i); open('talk'); $('tkF').src = face(f, i); $('tkN').textContent = f.n[0].toUpperCase() + f.n.slice(1); $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
 $('tkB').onclick = e => { const k = e.target.dataset.b; if (!k) return; if (k === 'v') return speak($('tkT').textContent); const f = talkFns[k]; shut(!!f); f?.(); };
 function talk(i) {
   if (panel) return; if (S.school) return say(i, 'Hei! Bli ferdig hos Bo først, så kan du hjelpe meg.', [['Greit']]);
+  if (i === 10) return talkSkipper(); if (i > 10) return talkIsle(i);
   const f = FOLK[i], j = S.job; S.met = true; S.track = null; saveSoon();
   if (j && j.i !== i) return say(i, `Hei! Hjelp ${FOLK[j.i].n} ferdig først, så kan du hjelpe meg.`, [['Greit']]);
   if (j) {
@@ -746,11 +963,89 @@ function folkGoal() { // styrer oppdragslinjen når en figur venter
   const j = S.job, at = i => { const q = folk[i].g.position; return [Math.floor(q.x), Math.floor(q.y), Math.floor(q.z)]; };
   if (j) { const f = FOLK[j.i]; checkJob(); if (j.k === 'build') { const m = missing(); $('qt').textContent = j.ready ? `Snakk med ${f.n}` : `Bygg ${f.what}: ${j.n - m.length} av ${j.n}`; goal = j.ready ? at(j.i) : m[0]; } else { const c = Math.min(cnt(j.id), j.n); j.ready = c >= j.n; $('qt').textContent = j.ready ? `Gå til ${f.n}` : `${B[j.id].name} til ${f.n}: ${c} av ${j.n}`; if (j.ready) goal = at(j.i); else return j.id === PLANK ? LOG : j.id; } return true; }
   if (S.track != null || !S.met) { const i = S.track ?? 0; $('qt').textContent = `Snakk med ${FOLK[i].n}`; goal = at(i); return true; }
+  if (!S.sail && S.tier > 0) { const p = folk.find(f => f.i === 10); if (p) { $('qt').textContent = 'Snakk med skipper Storm'; goal = [Math.floor(p.g.position.x), Math.floor(p.g.position.y), Math.floor(p.g.position.z)]; return true; } }
   return false;
 }
-function drawFriends() { $('friends').innerHTML = FOLK.map((f, i) => `<div class="fr"><img class="i" src="${face(f, i)}" alt=""><div><b>${f.n}</b><br>${S.job?.i === i ? 'Du hjelper nå' : S.npc[i] ? `Hjulpet ${S.npc[i]} ${S.npc[i] === 1 ? 'gang' : 'ganger'}` : 'Trenger hjelp'}</div><button data-f="${i}" ${S.job ? 'disabled' : ''}>Vis vei</button></div>`).join(''); }
+function drawFriends() { $('friends').innerHTML = FOLK.map((f, i) => `<div class="fr"><img class="i" src="${face(f, i)}" alt=""><div><b>${f.n}</b><br>${S.job?.i === i ? 'Du hjelper nå' : S.npc[i] ? `Hjulpet ${S.npc[i]} ${S.npc[i] === 1 ? 'gang' : 'ganger'}` : 'Trenger hjelp'}</div><button data-f="${i}" ${S.job || S.isle ? 'disabled' : ''}>Vis vei</button></div>`).join(''); }
 $('friends').onclick = e => { const i = e.target.dataset.f; if (i === undefined || S.job) return; S.track = +i; findGoal(); shut(); };
 $('bTalk').onclick = e => talk(+e.currentTarget.dataset.i);
+
+/* ============ BÅTEN, KARTET OG ØYBOERNE ============ */
+const PEOPLE = { 10: { n: 'skipper Storm', coat: 0x24508f, hat: 0xf4f7fb, hair: 0xe9e4da }, 11: { n: 'Solveig', coat: 0xe39b2d, hat: 0xfff0c9, hair: 0x3a2418 }, 12: { n: 'Isak', coat: 0x3f8fc4, hat: 0xd94f4f, hair: 0xd8b070 }, 13: { n: 'Embla', coat: 0x8f2f2a, hat: 0x3b3640, hair: 0xe0662c } };
+const who = i => FOLK[i] || PEOPLE[i] || BO;
+const boat = new THREE.Group(); let dock = null; // dock: der man går i land, og hvilken vei båten ligger
+boat.add(box(1.7, .3, 4, 0x7a4a2c, 0, -.12, 0), box(.2, .5, 4.2, 0x9a6238, -.9, .15, 0), box(.2, .5, 4.2, 0x9a6238, .9, .15, 0), box(1.8, .5, .2, 0x9a6238, 0, .15, -2.1), box(1.2, .62, .5, 0x9a6238, 0, .2, 2.3), box(.6, .74, .4, 0xc98a4c, 0, .28, 2.6), box(1.6, .12, .5, 0xc98a4c, 0, .22, -1.1), box(.16, 3.6, .16, 0x5f3f25, 0, 1.8, .3), box(2.2, .1, .1, 0x5f3f25, 0, 3.3, .42), box(2.2, .1, .1, 0x5f3f25, 0, 1.3, .42));
+for (let i = 0; i < 4; i++) boat.add(box(2, .48, .07, i % 2 ? 0xfff4e2 : 0xd8433a, 0, 1.57 + i * .48, .44)); boat.add(box(.55, .3, .05, 0xffc83d, .3, 3.52, .3)); scene.add(boat);
+// Nærmeste strand med åpent vann utenfor, uten å røre noe som er bygget
+function findDock() {
+  const [sx, sz] = S.isle ? [C0, W - 14] : [C0, C0 + 14], c = []; for (let z = 7; z < W - 7; z++) for (let x = 7; x < W - 7; x++) c.push([Math.hypot(x - sx, z - sz), x, z]); c.sort((a, b) => a[0] - b[0]);
+  const plot = (x, z) => !S.isle && S.vill.some((v, j) => x > v[0] - 4 && x < v[0] + FOLK[j].w + 3 && z > v[1] - 4 && z < v[1] + FOLK[j].d + 3), open = (x, z) => get(x, SEA, z) === WATER && get(x, SEA + 1, z) === AIR;
+  for (const [, x, z] of c) {
+    const y = top(x, z); if (y < SEA || y > SEA + 2 || edits.has(I(x, y, z)) || plot(x, z)) continue;
+    for (const [a, b] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { let ok = get(x - a, y + 1, z - b) === AIR && Math.abs(top(x - a, z - b) - y) < 2; for (let i = 2; i < 8 && ok; i++) for (let k = -2; k <= 2; k++) if (!open(x + a * i + b * k, z + b * i + a * k)) { ok = false; break; } if (ok) return { x, z, y: y + 1, a, b }; }
+  }
+  return null;
+}
+function makeBoat() {
+  dock = findDock(); boat.visible = !!dock; if (!dock) return; const { x, z, y, a, b } = dock;
+  boat.position.set(x + .5 + a * 4.4, SEA + .9, z + .5 + b * 4.4); boat.rotation.y = Math.atan2(b, -a); addPerson(10, x + .5, y, z + .5);
+}
+function moveBoat() { if (!dock) return; const t = U.uTime.value; boat.position.y = SEA + .92 + Math.sin(t * 1.3) * .06; boat.rotation.z = Math.sin(t * 1.1) * .03; boat.rotation.x = Math.sin(t * .8) * .02; }
+function ashore() { // går i land ved siden av skipperen, vendt mot øya
+  if (!dock) return false; const { x, z, a, b } = dock, px = x - a * 2, pz = z - b * 2; for (const [u, v] of [[px, pz], [px + b, pz + a], [px - b, pz - a], [x - a, z - b]]) { P.x = u + .5; P.z = v + .5; P.y = top(u, v) + 1.01; if (!hits(P.x, P.y, P.z)) break; }
+  P.vx = P.vy = P.vz = 0; P.pitch = .04; P.yaw = Math.atan2(P.x - C0, P.z - C0); return true;
+}
+function drawMap() {
+  $('isles').innerHTML = ISLES.map((o, i) => `<button data-n="${i}" ${i === S.isle ? 'disabled' : ''}>${img(o.icon)}<b>${o.n}</b><span>${o.theme}</span>${i === S.isle ? '<em>Du er her</em>' : i && isleState(i).lit ? '<em>Lyser!</em>' : ''}</button>`).join('');
+}
+$('isles').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) travel(+b.dataset.n); };
+$('oMap').onclick = () => open('map');
+async function travel(n) {
+  if (n === S.isle || S.school || !playing) return; save(); if (!S.isle) homePos = here(); open('sail'); $('sailT').textContent = `Seiler til ${ISLES[n].n}`; playing = false; $('sbar').style.width = 0; await tick();
+  if (!S.isle) { S.homeJob = S.job; S.job = null; } S.isle = n; if (!n) { S.job = S.homeJob; S.homeJob = null; } // byggeoppdraget hjemme venter
+  S.sail = true; S.track = null; edits = maps[n]; removeBo(); await buildWorld(); if (!ashore()) spawn(); skyAt(S.time); playing = true; drawBar(); findGoal(); shut(); save(); good(); toast(n ? `Velkommen til ${ISLES[n].n}!` : 'Velkommen hjem!');
+}
+function talkSkipper() {
+  S.sail = true; saveSoon(); findGoal();
+  say(10, S.isle ? 'Klar for å seile? Velg en øy på kartet.' : 'Ohoi! Jeg seiler til tre øyer: en med ørken, en med is og en med vulkan. Blir du med?', [['Se kartet', () => open('map')], ['Ikke nå', () => shut()]]);
+}
+function talkIsle(i) {
+  const o = isle(), q = isleState(), name = o.lamps;
+  if (!q.met) return say(i, o.hi, [['Ja, jeg hjelper!', () => { q.met = true; findGoal(); saveSoon(); shut(); }]]);
+  const sell = (id, n, t) => [`${n} ${t}`, () => ask(`${n} ${t}`, 1, g => { give(id, n + g * 2); toast(`+${n + g * 2} ${t}`); }, S.isle === 2 ? shopTask() : null)];
+  say(i, S.isle === 2 ? 'Velkommen til butikken min! Hva vil du kjøpe?' : q.lit ? 'Så fint det lyser! Vil du ha noe å bygge med?' : 'Løs en oppgave, så får du noe å bygge med.', [sell(o.mat, 8, S.isle === 2 ? 'isblokker' : B[o.mat].name.toLowerCase()), sell(o.lamp, 2, name), ...S.isle === 3 ? [sell(TILE, 6, 'mosaikk')] : S.isle === 2 ? [sell(SNOWB, 8, 'snøblokker')] : [], ['Ikke nå', () => shut()]]);
+}
+function shopTask() { const paid = (n, max) => ({ ...payTask(n, max), text: `Det koster ${n} kr. Legg på pengene.` }), g = prog.grade, l = prog.lvl[g + 'penger'] || 1; return g === 3 ? { ...moneyTask(3, l), grade: 3 } : { ...paid(g === 1 ? [rint(2, 10), rint(6, 20), rint(11, 40), rint(21, 60), rint(30, 100)][l - 1] : rint(20, 60 * l), g === 1 ? [10, 10, 20, 20, 50][l - 1] : l < 3 ? 50 : 100), grade: g }; }
+function isleGoal() { // oppdragslinjen på øyene. Gir en blokk å lete etter, eller setter målet selv
+  const o = isle(), q = isleState(), at = i => { const p = folk.find(f => f.i === i)?.g.position; return p ? [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)] : null; }, left = sockets.filter(s => get(...s) === DARK + S.isle - 1);
+  if (!q.met) { $('qt').textContent = `Snakk med ${who(o.who).n}`; goal = at(o.who); return 0; }
+  if (!left.length) { $('qt').textContent = `${o.lit} lyser! Bygg, eller seil videre`; goal = at(10); return 0; }
+  if (cnt(o.gem) >= 3) { $('qt').textContent = `Tenn ${o.mon} (${3 - left.length} av 3)`; goal = left[0]; return 0; }
+  $('qt').textContent = `Finn 3 ${o.gems}: ${cnt(o.gem)}`; return o.gem;
+}
+function lightIsle(p) {
+  const o = isle(), [x, y, z] = p, c = GEMC[3 + S.isle]; if (cnt(o.gem) < 3) return toast(`Du trenger 3 ${o.gems}. Du har ${cnt(o.gem)}.`);
+  ask(`Tenn ${o.mon}`, 2, () => {
+    S.inv[o.gem] -= 3; setBlock(x, y, z, LIT + S.isle - 1); burst(x + .5, y + .5, z + 1.5, [c, 0xffffff], 70, 8, 1.6); fanfare(); const n = drawBeams();
+    if (n === 3) {
+      const q = isleState(); let text = `${o.lit} lyser! Du får 8 ${o.lamps}`; if (!q.lit) { q.lit = true; give(o.lamp, 8); if ([1, 2, 3].every(i => isleState(i).lit)) { give(TILE, 30); text = 'Alle øyene lyser! Du får 30 mosaikk'; } } for (let i = 0; i < 4; i++) setTimeout(() => { burst(C0 + rint(-5, 5), towerY + 15, C0 + rint(-5, 5), [c, 0xffffff, 0xffc83d], 60, 12, 2, .22); good(); }, 400 + i * 450); toast(text);
+    } drawBar(); findGoal(); saveSoon();
+  });
+}
+// Dyr på øyene: kamel, pingvin og ildøgle
+function isleBeast(x, y, z) {
+  const g = new THREE.Group(), legs = [], leg = (w, h, c, a, b) => { const l = box(w, h, w, c, a, h / 2, b); g.add(l); legs.push(l); }, eyes = (a, b, c) => g.add(box(.06, .09, .02, 0x1b1410, -a, b, c), box(.06, .09, .02, 0x1b1410, a, b, c));
+  if (S.isle === 1) { const c = 0xc99653; g.add(box(.72, .62, 1.35, c, 0, 1.2, 0), box(.46, .38, .5, 0xb58244, 0, 1.66, -.05), box(.28, .8, .28, c, 0, 1.62, .8), box(.34, .32, .56, c, 0, 2.06, .98), box(.08, .14, .08, 0xb58244, -.15, 2.28, .84), box(.08, .14, .08, 0xb58244, .15, 2.28, .84)); eyes(.12, 2.12, 1.27); for (const a of [-.24, .24]) for (const b of [-.5, .5]) leg(.17, .92, 0xb58244, a, b); }
+  else if (S.isle === 2) { g.add(box(.52, .7, .42, 0x26303f, 0, .5, 0), box(.4, .56, .04, 0xffffff, 0, .46, .22), box(.44, .34, .4, 0x26303f, 0, .98, 0), box(.34, .18, .04, 0xffffff, 0, .94, .21), box(.14, .08, .18, 0xffa62b, 0, .9, .28), box(.08, .44, .26, 0x26303f, -.31, .56, 0), box(.08, .44, .26, 0x26303f, .31, .56, 0)); eyes(.1, 1.02, .24); leg(.18, .14, 0xffa62b, -.13, .06); leg(.18, .14, 0xffa62b, .13, .06); }
+  else { const c = 0xd2452c; g.add(box(.5, .26, 1, c, 0, .32, 0), box(.42, .26, .42, 0xe5603a, 0, .4, .66), box(.24, .16, .6, c, 0, .3, -.75), box(.12, .1, .4, 0xffb03a, 0, .28, -1.2)); for (let i = 0; i < 4; i++) g.add(box(.1, .14, .14, 0xffc83d, 0, .5, .3 - i * .25)); eyes(.13, .46, .88); for (const a of [-.28, .28]) for (const b of [-.32, .34]) leg(.13, .2, 0x9c2f20, a, b); }
+  g.position.set(x, y, z); scene.add(g); animals.push({ g, legs, h: Math.random() * 6, t: 0, go: 0, sp: S.isle === 2 ? .7 : 1 });
+}
+// Snø på Isøya og glør på Vulkanøya
+const FN = 420, flakeP = new Float32Array(FN * 3).map(() => Math.random() * 40), flakes = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(flakeP, 3)), new THREE.PointsMaterial({ size: .11, fog: false, transparent: true, opacity: .9 })); flakes.frustumCulled = false; flakes.visible = false; scene.add(flakes);
+function moveFlakes(dt) {
+  if (!(flakes.visible = S.isle > 1)) return; const snow = S.isle === 2, c = cam.position, o = [c.x - 20, c.y - 14, c.z - 20], t = U.uTime.value; flakes.material.color.set(snow ? 0xffffff : 0xff8a3a); flakes.geometry.setDrawRange(0, snow ? FN : 130);
+  for (let i = 0; i < FN; i++) { flakeP[i * 3] += Math.sin(t + i) * dt * .5; flakeP[i * 3 + 1] += (snow ? -1.6 - i % 5 * .2 : .7 + i % 5 * .15) * dt; for (let k = 0; k < 3; k++) { const j = i * 3 + k, d = flakeP[j] - o[k]; flakeP[j] = o[k] + (d % 40 + 40) % 40; } } flakes.geometry.attributes.position.needsUpdate = true;
+}
 
 /* ============ BYGGESKOLEN ============ */
 // Bo viser ett grep om gangen. S.school = { k: steg, x, z, y }, der x og z er hjørnet av øvingsplassen.
@@ -778,6 +1073,7 @@ function schoolPlot() {
   return null;
 }
 function startSchool() {
+  if (S.slot > 8) S.slot = 0;
   const p = schoolPlot(); if (!p) return toast('Fant ingen plass til byggeskolen. Gå litt bort og prøv igjen.');
   S.school = { k: 0, ...p }; level(p.x - 1, p.z, PLOTW + 1, PLOTD, p.y - 1); removeBo(); lesson = null; said = '';
   schoolGoal(); saveSoon();
@@ -888,11 +1184,15 @@ function picture(kind, id, slot) {
 
 /* ============ SPILLET ============ */
 const KEYNAME = 'minemath-1';
-const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null, schooled: false };
-const edits = new Map(), P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: false, turn: 0, jumps: 0 };
-const HOT = [GRASS, DIRT, STONE, SAND, LOG, PLANK, GLASS, BRICK, LAMP];
+const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null, schooled: false, isle: 0, iq: {}, sail: false, homeJob: null };
+const maps = [0, 1, 2, 3].map(() => new Map()); let edits = maps[0], homePos = null; // endringer på hver øy
+const P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: false, turn: 0, jumps: 0 };
+const HOT = [GRASS, DIRT, STONE, SAND, LOG, PLANK, GLASS, BRICK, LAMP, SANDST, ICE, BASALT, SNOWB, CACTUS, TILE, SUNLAMP, FROSTLAMP, FIRELAMP]; // to rader med ni
+const rows = () => !S.school && (S.slot > 8 || HOT.slice(9).some(cnt)) ? 2 : 1;
 const cnt = id => S.inv[id] || 0, give = (id, n) => { S.inv[id] = cnt(id) + n; drawBar(); saveSoon(); };
-const snap = () => ({ s: S, p: prog, pos: [P.x, P.y, P.z, P.yaw, P.pitch], e: [...edits].flat() });
+const here = () => [P.x, P.y, P.z, P.yaw, P.pitch];
+// pos og e gjelder Hjemøya, slik som i eldre lagringer. at og i gjelder de andre øyene.
+const snap = () => ({ s: S, p: prog, pos: S.isle ? homePos : here(), e: [...maps[0]].flat(), at: S.isle ? here() : null, i: maps.slice(1).map(m => [...m].flat()) });
 let playing = false, panel = null, saveT = 0;
 const saveSoon = () => { if (playing) saveT ||= setTimeout(save, 1500); };
 function save() { saveT = 0; if (!playing) return; try { localStorage.setItem(KEYNAME, JSON.stringify(snap())); } catch { } }
@@ -906,9 +1206,11 @@ const QUESTS = [
 const litCount = () => sockets.filter((s, i) => get(...s) === SOCK + 4 + i).length;
 let goal = null;
 function findGoal() {
+  let best = 1e9;
   if (S.school) return schoolGoal();
+  if (S.isle) { goal = null; const k = isleGoal(); return k ? scan(k) : undefined; }
   while (QUESTS[S.quest][1]()) { S.quest++; fanfare(); toast('Oppdrag klart!'); saveSoon(); }
-  goal = null; let best = 1e9; const fg = folkGoal(); if (fg === true) return; if (fg) return scan(fg);
+  goal = null; const fg = folkGoal(); if (fg === true) return; if (fg) return scan(fg);
   const [t, , k] = QUESTS[S.quest]; $('qt').textContent = k === 'T' ? `${t} (${litCount()} av 4)` : GEMS.includes(k) || k === LOG || k === STONE ? `${t}: ${Math.min(cnt(k), 9)}` : t;
   if (k === 'T') { sockets.forEach((s, i) => { if (get(...s) < SOCK + 4 && cnt(GEMS[i]) >= 3 && !goal) goal = s; }); if (!goal) { const i = sockets.findIndex((s, j) => get(...s) < SOCK + 4); return scan(GEMS[i]); } return; }
   if (k) scan(k);
@@ -920,24 +1222,30 @@ function drawCompass() {
 }
 let toastT; function toast(t) { const e = $('toast'); e.textContent = t; e.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => e.style.opacity = 0, 2300); }
 function drawBar() {
-  $('bar').innerHTML = HOT.map((b, i) => `<button data-i="${i}" class="${i === S.slot ? 'on' : ''} ${b === schoolPick() ? 'hl' : ''} ${cnt(b) ? '' : 'no'}" aria-label="${B[b].name}, ${cnt(b)}">${img(b)}<span>${cnt(b) || ''}</span></button>`).join('');
-  $('gems').innerHTML = GEMS.map((g, i) => cnt(g) ? `<span>${img('g' + i)}${cnt(g)}</span>` : '').join('');
+  const two = rows() === 2, from = S.slot > 8 ? 9 : 0; $('bar').style.setProperty('--n', two ? 10 : 9);
+  $('bar').innerHTML = HOT.slice(from, from + 9).map((b, k) => [b, k + from]).map(([b, i]) => `<button data-i="${i}" class="${i === S.slot ? 'on' : ''} ${b === schoolPick() ? 'hl' : ''} ${cnt(b) ? '' : 'no'}" aria-label="${B[b].name}, ${cnt(b)}">${img(b)}<span>${cnt(b) || ''}</span></button>`).join('') + (two ? '<button id="swap" aria-label="Bytt rad"><svg viewBox="0 0 20 20"><path d="M6 1 1 7h3v11h4V7h3zM14 19l5-6h-3V2h-4v11H9z"/></svg></button>' : '');
+  $('gems').innerHTML = ALLGEMS.map((g, i) => cnt(g) && (S.isle ? g === isle().gem : i < 4) ? `<span>${img('g' + i)}${cnt(g)}</span>` : '').join('');
 }
-$('bar').onclick = e => { const b = e.target.closest('button'); if (b) select(+b.dataset.i); };
-const select = i => { S.slot = (i + 9) % 9; drawBar(); toast(B[HOT[S.slot]].name); if (S.school) schoolGoal(); };
+$('bar').onclick = e => { const b = e.target.closest('button'); if (b) select(b.id ? S.slot + 9 : +b.dataset.i); };
+const select = i => { const n = rows() * 9; S.slot = (i + n) % n; drawBar(); toast(B[HOT[S.slot]].name); if (S.school) schoolGoal(); };
 
 /* Oppgavevinduet */
 let T = null;
 function ask(title, n, done, fix) { if (panel) return; T = { title, n, fix, k: 0, done, gain: 0 }; $('tt').textContent = title; open('task'); newQ(); }
-function newQ() { T.t = T.fix || nextTask(T.t?.text); T.in = ''; T.miss = 0; T.lock = 0; $('q').textContent = T.t.word || T.t.text; $('q').className = T.t.word ? 'txt' : ''; if (T.t.pre) { const s = document.createElement('span'); s.className = 'st'; s.textContent = T.t.pre; $('q').prepend(s); } $('hint').textContent = ''; drawQ(); }
-function drawQ() { $('pips').innerHTML = Array.from({ length: T.n }, (_, i) => `<i class="${i < T.k ? 'ok' : ''}"></i>`).join(''); $('ans').textContent = T.in || '?'; $('ans').className = ''; }
+function newQ() { T.t = T.fix || nextTask(T.t?.id || T.t?.text); T.in = ''; T.coins = []; T.miss = 0; T.lock = 0; $('q').textContent = T.t.word || T.t.text; $('q').className = T.t.word ? 'txt' : ''; if (T.t.pre) { const s = document.createElement('span'); s.className = 'st'; s.textContent = T.t.pre; $('q').prepend(s); }
+  const own = !!THEMES[T.t.op]; $('task').classList.toggle('pic', own); if (own) $('q').innerHTML = (T.t.pic ? drawPic(T.t.pic) : '') + `<span>${T.t.text}</span>`; $('ans').hidden = !!T.t.opts;
+  $('hint').textContent = ''; drawPad(); drawQ(); }
+function drawQ() { $('pips').innerHTML = Array.from({ length: T.n }, (_, i) => `<i class="${i < T.k ? 'ok' : ''}"></i>`).join(''); $('ans').textContent = T.in || '?'; $('ans').className = ''; if (T.t.pay) { $('ans').className = 'pay'; $('ans').innerHTML = T.coins.map(coinSVG).join('') || '?'; } }
 function showHint() {
   const t = T.t, h = $('hint'); h.textContent = t.hint; if (!t.dots) return; const [a, b, m] = t.dots, d = document.createElement('div'); d.className = 'dots';
   if (m) { d.style.gridTemplateColumns = 'repeat(10,13px)'; for (let i = 0, n = m > 0 ? a + b : a; i < n; i++) { const e = document.createElement('i'); if (m > 0 && i >= a) e.style.background = 'var(--sun)'; if (m < 0 && i >= a - b) e.style.cssText = 'background:none;box-shadow:inset 0 0 0 2px var(--bad)'; d.append(e); } }
   else { d.style.gridTemplateColumns = `repeat(${b},13px)`; for (let i = 0; i < a * b; i++) d.append(document.createElement('i')); } h.append(d);
 }
 function key(k) {
-  if (!T || T.lock) return; if ($('ans').className === 'bad') drawQ();
+  if (!T || T.lock) return; if ($('ans').className.includes('bad')) drawQ(); const { opts, pay } = T.t;
+  if (opts && /^[1-9o]\d?$/.test(k)) { const i = k[0] === 'o' ? +k[1] : k - 1, b = $('pad').querySelector(`[data-k=o${i}]`); if (!b || b.disabled) return; T.in = opts[i]; T.btn = b; return answer(); }
+  if (pay && (k[0] === 'c' || k === 'del')) { if (k === 'del') T.coins.pop(); else if (T.coins.length < 15) T.coins.push(+k.slice(1)); T.in = T.coins.length ? String(T.coins.reduce((a, b) => a + b, 0)) : ''; return drawQ(); }
+  if ((opts || pay) && /^[\d,]$/.test(k) || opts && (k === 'ok' || k === 'del')) return;
   if (k === 'ok') return answer(); if (k === 'del') T.in = T.in.slice(0, -1); else if (k === 'hint') return showHint(); else if (k === 'say') return speak(T.t.pre || T.t.word || T.t.text); else if (k === 'x') { T = null; return shut(); }
   else if (T.in.length < 7 && !(k === ',' && (!T.in || T.in.includes(',')))) T.in += k; drawQ();
 }
@@ -945,26 +1253,30 @@ const norm = s => s.replace(/^0+(?=\d)/, '').replace(/(,\d*?)0+$/, '$1').replace
 function answer() {
   if (!T.in) return; const ok = norm(T.in) === norm(T.t.ans);
   if (ok) {
-    if (!T.miss) record(T.t, true); T.k++; T.lock = 1; good(); drawQ(); $('ans').className = 'ok'; $('ans').textContent = T.t.ans; if (!T.miss && prog.streak % 5 === 0) { T.gain++; $('hint').textContent = `${prog.streak} riktige på rad! Du får en ekstra belønning.`; } const me = T;
+    if (!T.miss) record(T.t, true); T.k++; T.lock = 1; good(); drawQ(); $('ans').classList.add('ok'); if (T.t.opts) T.btn.classList.add('ok'); else if (!T.t.pay) $('ans').textContent = T.t.ans; if (!T.miss && prog.streak % 5 === 0) { T.gain++; $('hint').textContent = `${prog.streak} riktige på rad! Du får en ekstra belønning.`; } const me = T;
     setTimeout(() => { if (T !== me) return; if (T.k >= T.n) { T = null; shut(); me.done(me.gain); saveSoon(); } else newQ(); }, T.gain && !T.miss && prog.streak % 5 === 0 ? 1300 : 650);
   } else {
-    if (!T.miss) record(T.t, false); T.miss++; wrong(); drawQ(); $('ans').className = 'bad'; T.in = '';
-    if (T.miss < 3) showHint(); else { T.lock = 1; const me = T; $('ans').textContent = T.t.ans; $('hint').textContent = `Svaret er ${T.t.ans}. ${T.t.hint} Vi prøver en ny.`; setTimeout(() => { if (T === me) newQ(); }, 4200); }
+    if (!T.miss) record(T.t, false); T.miss++; wrong(); drawQ(); $('ans').classList.add('bad'); const sum = +T.in; if (T.t.opts) { T.btn.disabled = true; T.btn.classList.add('no'); } if (!T.t.pay) T.in = '';
+    if (T.miss < 3) { showHint(); if (T.t.pay) $('hint').textContent = `Du har lagt ${sum} kr. ${sum < +T.t.ans ? `Det mangler ${T.t.ans - sum} kr.` : `Det er ${sum - T.t.ans} kr for mye.`}`; } else { T.lock = 1; const me = T; $('ans').textContent = T.t.ans; $('hint').textContent = `Svaret er ${T.t.ans}. ${T.t.hint} Vi prøver en ny.`; setTimeout(() => { if (T === me) newQ(); }, 4200); }
   }
 }
-function drawPad() { const c = prog.grade === 3; $('pad').innerHTML = [['7'], ['8'], ['9'], ['del', 'Slett'], ['4'], ['5'], ['6'], ['hint', 'Hint'], ['1'], ['2'], ['3'], voice() ? ['say', 'Les'] : ['x', 'Avbryt'], ['0'], c ? [','] : 0, ['ok', 'Svar', 1], voice() ? ['x', 'Avbryt'] : 0].filter(Boolean).map(([k, l, w]) => `<button data-k="${k}" class="${w ? 'go wide' : ''}" style="${l ? 'font:600 16px Rubik' : ''}${k === '0' && !c && !voice() ? ';grid-column:span 2' : k === 'ok' && c && voice() ? ';grid-column:span 1' : ''}">${l || k}</button>`).join(''); }
+function drawPad() {
+  const t = T.t, tools = `<button data-k="hint" class="tool">Hint</button>${voice() ? '<button data-k="say" class="tool">Les</button>' : ''}`;
+  if (t.opts) return void ($('pad').innerHTML = t.opts.map((o, i) => `<button class="opt" data-k="o${i}" ${t.optPic ? `aria-label="Svar ${i + 1}"` : ''}>${t.optPic ? drawPic(t.optPic[i]) : o}</button>`).join('') + tools + `<button data-k="x" class="tool" style="grid-column:span ${voice() ? 2 : 3}">Avbryt</button>`);
+  if (t.pay) return void ($('pad').innerHTML = t.pay.map(v => `<button class="coinB" data-k="c${v}">${coinSVG(v)}</button>`).join('') + `<button data-k="del" class="tool">Ta bort</button>${tools}<button data-k="x" class="tool">Avbryt</button><button data-k="ok" class="go" style="grid-column:1/-1;font-size:18px">Betal</button>`);
+  const c = prog.grade === 3; $('pad').innerHTML = [['7'], ['8'], ['9'], ['del', 'Slett'], ['4'], ['5'], ['6'], ['hint', 'Hint'], ['1'], ['2'], ['3'], voice() ? ['say', 'Les'] : ['x', 'Avbryt'], ['0'], c ? [','] : 0, ['ok', 'Svar', 1], voice() ? ['x', 'Avbryt'] : 0].filter(Boolean).map(([k, l, w]) => `<button data-k="${k}" class="${w ? 'go wide' : ''}" style="${l ? 'font:600 16px Rubik' : ''}${k === '0' && !c && !voice() ? ';grid-column:span 2' : k === 'ok' && c && voice() ? ';grid-column:span 1' : ''}">${l || k}</button>`).join(''); }
 $('pad').onclick = e => { const b = e.target.closest('button'); if (b) key(b.dataset.k); };
 
 /* Paneler */
-function open(id) { shut(true); panel = id; clearInput(); $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); if (id === 'task') drawPad(); if (id === 'craft') drawCraft(); if (id === 'menu') { drawMenu(); drawFriends(); } }
+function open(id) { shut(true); panel = id; clearInput(); $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); if (id === 'map') drawMap(); if (id === 'craft') drawCraft(); if (id === 'menu') { drawMenu(); drawFriends(); } }
 function shut(keep) { if (panel) $(panel).hidden = true; panel = null; if (!keep && playing && !TOUCH) lock(); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => shut()); $('bCraft').onclick = () => open('craft'); $('bMenu').onclick = () => open('menu');
 const costs = [[[LOG, 3], [STONE, 6]], [[COPPER, 3], [LOG, 2]], [[GOLD, 3], [LOG, 2]], [[SAFIR, 3], [LOG, 2]]];
-const ic = id => GEMS.includes(id) ? img('g' + GEMS.indexOf(id)) : img(id);
+const ic = id => ALLGEMS.includes(id) ? img('g' + ALLGEMS.indexOf(id)) : img(id);
 let recs = [];
 function drawCraft() {
   recs = []; if (S.tier < 4) recs.push({ ic: 'p' + (S.tier + 1), n: PICKS[S.tier + 1], d: `Kan hakke ${['kobber', 'gull', 'safir', 'rubin'][S.tier]}`, c: costs[S.tier], q: 3, f: () => { S.tier++; makeHand(); fanfare(); toast(`Du laget ${PICKS[S.tier].toLowerCase()}!`); } });
-  for (const [id, n, c] of [[PLANK, 6, [[LOG, 1]]], [BRICK, 6, [[STONE, 4]]], [GLASS, 6, [[SAND, 4]]], [LAMP, 4, [[LOG, 1], [COPPER, 1]]]]) recs.push({ ic: id, n: `${n} ${B[id].name.toLowerCase()}${id === LAMP ? 'r' : ''}`, c, q: 1, f: g => { give(id, n + g * 3); toast(`+${n + g * 3} ${B[id].name.toLowerCase()}${id === LAMP ? 'r' : ''}`); } });
+  for (const [id, n, c] of [[PLANK, 6, [[LOG, 1]]], [BRICK, 6, [[STONE, 4]]], [GLASS, 6, [[SAND, 4]]], [LAMP, 4, [[LOG, 1], [COPPER, 1]]], ...ISLES.slice(1).filter((o, i) => isleState(i + 1).lit).map(o => [o.lamp, 4, [[LOG, 1], [o.gem, 1]]])]) recs.push({ ic: id, n: `${n} ${B[id].name.toLowerCase()}${B[id].glow ? 'r' : ''}`, c, q: 1, f: g => { give(id, n + g * 3); toast(`+${n + g * 3} ${B[id].name.toLowerCase()}${B[id].glow ? 'r' : ''}`); } });
   $('recs').innerHTML = recs.map((r, i) => { const can = r.c.every(([k, n]) => cnt(k) >= n); return `<div class="rec">${img(r.ic)}<div><b>${r.n}</b>${r.d ? `<div style="font-size:14px">${r.d}</div>` : ''}<div class="cost">${r.c.map(([k, n]) => `<span class="${cnt(k) >= n ? '' : 'miss'}">${ic(k)}${B[k].name} ${cnt(k)} av ${n}</span>`).join('')}</div></div><button class="${can ? 'go' : ''}" data-r="${i}" ${can ? '' : 'disabled'}>Lag (${r.q === 1 ? '1 oppgave' : r.q + ' oppgaver'})</button></div>`; }).join('');
 }
 $('recs').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const r = recs[b.dataset.r]; shut(true); ask(r.n, r.q, g => { r.c.forEach(([k, n]) => S.inv[k] -= n); r.f(g); drawBar(); findGoal(); saveSoon(); }); };
@@ -974,13 +1286,13 @@ function picks(g, o) {
   $(o).onclick = e => { const k = e.target.dataset.o; if (!k) return; const on = prog.ops.includes(k); if (on && prog.ops.length === 1) return; prog.ops = on ? prog.ops.filter(x => x !== k) : [...prog.ops, k]; picks(g, o); saveSoon(); };
 }
 function drawMenu() {
-  $('oSchool').textContent = S.school ? 'Avslutt byggeskolen' : 'Start byggeskolen';
-  picks('mGrade', 'mOps'); const st = Object.entries(prog.stat); $('stats').innerHTML = st.length ? st.map(([k, [r, n]]) => `<div class="stat"><span>${OPS[k]}</span><div><i style="width:${r / n * 100}%"></i></div><span>${r} av ${n}</span></div>`).join('') + `<p class="help">Riktig på første forsøk. Lengste rekke: ${prog.best}.</p>` : '<p class="help">Ingen oppgaver løst ennå. Her ser du hvor mange som ble riktige på første forsøk.</p>';
+  $('oMap').disabled = !!S.school; $('oSchool').disabled = !!S.isle; $('oSchool').textContent = S.school ? 'Avslutt byggeskolen' : 'Start byggeskolen';
+  picks('mGrade', 'mOps'); const st = Object.entries(prog.stat); $('stats').innerHTML = st.length ? st.map(([k, [r, n]]) => `<div class="stat"><span>${OPS[k] || THEMES[k]}</span><div><i style="width:${r / n * 100}%"></i></div><span>${r} av ${n}</span></div>`).join('') + `<p class="help">Riktig på første forsøk. Lengste rekke: ${prog.best}.</p>` : '<p class="help">Ingen oppgaver løst ennå. Her ser du hvor mange som ble riktige på første forsøk.</p>';
   $('oSnd').setAttribute('aria-pressed', S.snd); $('oGfx').setAttribute('aria-pressed', gfx); $('oNew').textContent = 'Ny verden'; $('oNew').dataset.s = '';
-  $('help').textContent = TOUCH ? 'Gå med styrespaken til venstre. Dra på skjermen for å se deg rundt. Hold Hakk for å hakke, trykk Bygg for å sette ut blokken du har valgt nederst.' : 'WASD eller piltaster: gå. Mus: se deg rundt. Mellomrom: hopp. Hold venstre museknapp: hakk. Høyre museknapp: bygg. 1–9 eller hjulet: velg blokk. E: verksted. T: snakk. M: meny. Uten musepeker-lås: dra for å se, og bruk F for å hakke og R for å bygge.';
+  $('help').textContent = TOUCH ? 'Gå med styrespaken til venstre. Dra på skjermen for å se deg rundt. Hold Hakk for å hakke, trykk Bygg for å sette ut blokken du har valgt nederst.' : 'WASD eller piltaster: gå. Mus: se deg rundt. Mellomrom: hopp. Hold venstre museknapp: hakk. Høyre museknapp: bygg. 1–9 eller hjulet: velg blokk. Q: bytt rad med blokker. E: verksted. T: snakk. M: meny. Uten musepeker-lås: dra for å se, og bruk F for å hakke og R for å bygge.';
 }
 $('oSnd').onclick = () => { S.snd = !S.snd; drawMenu(); saveSoon(); }; $('oGfx').onclick = () => { scaleQ = 1; autoQ = false; setGfx(!gfx); drawMenu(); };
-$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } edits.clear(); Object.assign(S, { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null }); removeBo(); hideSchool(); b.textContent = 'Lager verden …'; await buildWorld(); spawn(); makeHand(); drawBar(); if (!S.schooled) startSchool(); findGoal(); shut(); save(); };
+$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } maps.forEach(m => m.clear()); edits = maps[0]; Object.assign(S, { isle: 0, iq: {}, sail: false, homeJob: null, tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null }); removeBo(); hideSchool(); b.textContent = 'Lager verden …'; await buildWorld(); spawn(); makeHand(); drawBar(); if (!S.schooled) startSchool(); findGoal(); shut(); save(); };
 
 /* Styring */
 const K = {}, act = { mine: false, used: false }, joy = { x: 0, y: 0 }; let lockOK = true;
@@ -988,8 +1300,9 @@ function clearInput() { for (const k in K) K[k] = false; act.mine = false; joy.x
 function lock() { if (TOUCH || !lockOK) return; try { const p = canvas.requestPointerLock?.(); p?.catch?.(() => { lockFail++; if (lockFail > 2) lockOK = false; }); } catch { lockOK = false; } } let lockFail = 0;
 addEventListener('keydown', e => {
   if (panel === 'task') { if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === ',' || e.key === '.') prog.grade === 3 && key(','); else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) key('ok'); } else if (e.key === 'Backspace') key('del'); else if (e.key === 'Escape') key('x'); return; }
+  if (panel === 'sail') return;
   if (panel) { if (e.key === 'Escape' || panel === 'craft' && e.code === 'KeyE') shut(); return; } if (!playing || e.ctrlKey || e.metaKey) return;
-  if (/^Digit[1-9]$/.test(e.code)) select(+e.code[5] - 1); else if (e.code === 'KeyE') { e.preventDefault(); open('craft'); } else if (e.code === 'KeyM') open('menu'); else if (e.code === 'KeyT') { if (!$('bTalk').hidden) talk(+$('bTalk').dataset.i); } else if (e.code === 'KeyR') place(); else if (e.code === 'KeyF') { if (!e.repeat) { act.mine = true; act.used = false; } }
+  if (/^Digit[1-9]$/.test(e.code)) select(+e.code[5] - 1 + (S.slot > 8 ? 9 : 0)); else if (e.code === 'KeyQ' || e.code === 'Digit0') { if (rows() > 1) select(S.slot + 9); } else if (e.code === 'KeyE') { e.preventDefault(); open('craft'); } else if (e.code === 'KeyM') open('menu'); else if (e.code === 'KeyT') { if (!$('bTalk').hidden) talk(+$('bTalk').dataset.i); } else if (e.code === 'KeyR') place(); else if (e.code === 'KeyF') { if (!e.repeat) { act.mine = true; act.used = false; } }
   if (/^(Space|Arrow)/.test(e.code)) { e.preventDefault(); if (document.activeElement?.tagName === 'BUTTON') document.activeElement.blur(); } K[e.code] = true;
 });
 addEventListener('keyup', e => { K[e.code] = false; if (e.code === 'KeyF') act.mine = false; }); addEventListener('blur', clearInput);
@@ -1025,10 +1338,11 @@ function movePlayer(dt) {
   const x = clamp(P.x + P.vx * dt, 1, W - 1), z = clamp(P.z + P.vz * dt, 1, W - 1); let bump = false;
   if (!hits(x, P.y, P.z)) P.x = x; else { bump = true; P.vx *= .2; } if (!hits(P.x, P.y, z)) P.z = z; else { bump = true; P.vz *= .2; }
   if (bump && l > .3) { if (P.ground && !hits(x, P.y + 1.05, z) && !hits(P.x, P.y + 1.05, P.z)) P.vy = 7.6; else if (wet) P.vy = Math.max(P.vy, 5.5); }
-  const y = P.y + P.vy * dt; if (!hits(P.x, y, P.z)) { P.y = y; P.ground = false; } else { if (P.vy < 0) { P.y = Math.floor(y) + 1; if (hits(P.x, P.y, P.z)) P.y = Math.ceil(P.y); P.ground = true; if (P.vy < -9) noise(300, .1, .3); } P.vy = 0; }
+  const y = P.y + P.vy * dt; if (!hits(P.x, y, P.z)) { P.y = y; P.ground = false; } else { if (P.vy < 0) { P.y = Math.floor(y) + 1; if (hits(P.x, P.y, P.z)) P.y = Math.ceil(P.y); P.ground = true; if (P.vy < -9) noise(300, .1, .3); } P.vy = 0; if (P.ground && get(Math.floor(P.x), Math.round(P.y) - 1, Math.floor(P.z)) === LAVA) { P.vy = 8.5; P.ground = false; burst(P.x, P.y, P.z, [0xffa12e, 0xff6a1a], 14, 4); noise(900, .2, .2); toast('Au, varmt!'); } }
   const v = Math.hypot(P.vx, P.vz); if (P.ground && v > 1) { const o = P.step || 0; P.step = o + v * dt; if ((o / 2.1 | 0) !== (P.step / 2.1 | 0)) noise(330, .05, .07); } if (P.y < -5) spawn();
 }
 function spawn() {
+  if (S.isle && ashore()) return;
   let bz = C0 + 14; for (let z = C0 + 10; z < C0 + 24; z++) { const y = top(C0, z); if (y > SEA && [-1, 0, 1].every(a => Math.abs(top(C0 + a, z - 1) - y) < 2)) bz = z; else break; }
   P.x = C0 + .5; P.z = bz + .5; P.y = top(C0, bz) + 1.01; P.vx = P.vy = P.vz = 0; P.yaw = 0; P.pitch = .04; }
 function ray(v = new THREE.Vector3(0, 0, -1).applyEuler(cam.rotation)) {
@@ -1048,8 +1362,9 @@ function breakBlock(p, id) {
 }
 function use(h) { // krystaller, kister og sokler krever matte
   const b = B[h.id], [x, y, z] = h.p; if (panel) return;
-  if (b.ore) { const gi = GEMS.indexOf(h.id); if (need(b)) return toast(`Du trenger ${PICKS[b.tier].toLowerCase()} for å hakke ${b.name.toLowerCase()}`); ask(b.name, 1, g => { breakBlock(h.p, h.id); burst(x + .5, y + .5, z + .5, [GEMC[gi], 0xffffff], 22, 5, 1); give(h.id, 1 + g); toast(`+${1 + g} ${b.name.toLowerCase()}`); findGoal(); }); }
-  else if (h.id === CHEST) ask('Skattekiste', 3, g => { setBlock(x, y, z, OPENED); burst(x + .5, y + 1, z + .5, [0xffc83d, 0xfff2a0, 0x36c5c0], 50, 6, 1.4); fanfare(); const gem = GEMS[Math.min(3, S.tier)]; const n = 2 + g; S.inv[LAMP] = cnt(LAMP) + 4; S.inv[GLASS] = cnt(GLASS) + 8; S.inv[BRICK] = cnt(BRICK) + 8; give(gem, n); toast(`Du fant ${n} ${B[gem].name.toLowerCase()}, 4 lamper, glass og murstein!`); findGoal(); });
+  if (b.ore) { const gi = ALLGEMS.indexOf(h.id); if (need(b)) return toast(`Du trenger ${PICKS[b.tier].toLowerCase()} for å hakke ${b.name.toLowerCase()}`); ask(b.name, 1, g => { breakBlock(h.p, h.id); burst(x + .5, y + .5, z + .5, [GEMC[gi], 0xffffff], 22, 5, 1); give(h.id, 1 + g); toast(`+${1 + g} ${b.name.toLowerCase()}`); findGoal(); }); }
+  else if (b.isle) lightIsle(h.p);
+  else if (h.id === CHEST) ask('Skattekiste', 3, g => { setBlock(x, y, z, OPENED); burst(x + .5, y + 1, z + .5, [0xffc83d, 0xfff2a0, 0x36c5c0], 50, 6, 1.4); fanfare(); const gem = isle().gem || GEMS[Math.min(3, S.tier)]; const n = 2 + g; S.inv[LAMP] = cnt(LAMP) + 4; S.inv[GLASS] = cnt(GLASS) + 8; S.inv[BRICK] = cnt(BRICK) + 8; give(gem, n); toast(`Du fant ${n} ${B[gem].name.toLowerCase()}, 4 lamper, glass og murstein!`); findGoal(); });
   else if (b.sock !== undefined) { const g = GEMS[b.sock]; if (cnt(g) < 3) return toast(`Sokkelen trenger 3 ${B[g].name.toLowerCase()}. Du har ${cnt(g)}.`); ask(`Tenn ${B[g].name.toLowerCase()}lyset`, 3, () => { S.inv[g] -= 3; setBlock(x, y, z, SOCK + 4 + b.sock); burst(x + .5, y + 1, z + .5, [GEMC[b.sock], 0xffffff], 70, 8, 1.6); fanfare(); drawBar(); if (drawBeams() === 4) setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => { burst(C0 + rint(-5, 5), towerY + 14, C0 + rint(-5, 5), GEMC, 60, 12, 2, .22); good(); }, i * 450); setTimeout(() => { const [r, n] = Object.values(prog.stat).reduce((a, s) => [a[0] + s[0], a[1] + s[1]], [0, 0]); $('winT').textContent = `Hele øya kan se lyset ditt. Du klarte ${r} av ${n} mattestykker på første forsøk.`; open('win'); }, 1900); }, 500); findGoal(); }); }
 }
 let digSnd = 0;
@@ -1065,16 +1380,16 @@ function mine(dt, h) {
 
 /* Hovedløkke */
 let last = 0, shT = 0, goalT = 0, slow = 0, frames = 0, autoQ = true, sunT = 0, orbit = 0;
-const aimName = h => !h ? '' : B[h.id].ore ? (need(B[h.id]) ? `${B[h.id].name} (trenger ${PICKS[B[h.id].tier].toLowerCase()})` : B[h.id].name) : B[h.id].use ? `${B[h.id].name}: trykk for å åpne`.replace('åpne', B[h.id].sock !== undefined ? 'tenne' : 'åpne') : '';
+const aimName = h => !h ? '' : B[h.id].ore ? (need(B[h.id]) ? `${B[h.id].name} (trenger ${PICKS[B[h.id].tier].toLowerCase()})` : B[h.id].name) : B[h.id].use ? `${B[h.id].name}: trykk for å åpne`.replace('åpne', B[h.id].sock !== undefined || B[h.id].isle ? 'tenne' : 'åpne') : '';
 function step(dt) {
   U.uTime.value += dt; if (playing) S.time = (S.time + dt / 780) % 1; if ((sunT -= dt) < 0) { sunT = .5; skyAt(S.time); shadowDirty = true; }
   if (playing) { if (!panel) { for (let k = Math.ceil(dt / .02), i = 0; i < k; i++) movePlayer(dt / k); } cam.position.set(P.x, P.y + 1.6 + (P.ground ? Math.sin((P.step || 0) * 3) * .035 * Math.min(1, Math.hypot(P.vx, P.vz) / 4) : 0), P.z); cam.rotation.set(P.pitch, P.yaw, 0); cam.updateMatrixWorld(); }
   else { orbit += dt * .035; const a = .55 + Math.sin(orbit) * .5; cam.position.set(C0 + Math.sin(a) * 27, towerY + 11, C0 + Math.cos(a) * 27); cam.lookAt(C0, towerY + 5, C0); }
-  let h = playing && !panel ? ray() : null; if (playing && !panel) { const w = folkAt(lookDir(), h ? h.d : 5); if (w) h = { w }; } sel.visible = !!h && !h.w; if (sel.visible) sel.position.set(...h.p).addScalar(.5); if (playing && !panel) mine(dt, h); else crack.visible = false; const an = h?.w ? FOLK[h.w.p.i].n : aimName(h); if ($('aim').textContent !== an) $('aim').textContent = an;
+  let h = playing && !panel ? ray() : null; if (playing && !panel) { const w = folkAt(lookDir(), h ? h.d : 5); if (w) h = { w }; } sel.visible = !!h && !h.w; if (sel.visible) sel.position.set(...h.p).addScalar(.5); if (playing && !panel) mine(dt, h); else crack.visible = false; const an = h?.w ? who(h.w.p.i).n : aimName(h); if ($('aim').textContent !== an) $('aim').textContent = an;
   hand.visible = playing; if (swing > 0) { swing += dt * 4.5; if (swing > 1) swing = act.mine ? .01 : 0; } const w = Math.sin(swing * Math.PI), port = cam.aspect < 1; hand.position.set(port ? .1 : .3, -.42 + Math.sin((P.step || 0) * 3) * .01 - w * .06, -.72 - w * .1); hand.rotation.set(-w * .9, -.75, .1 + w * .3);
   if (handMesh && playing) { const i = I(clamp(P.x | 0, 0, 127), clamp(P.y + 1.6 | 0, 0, H - 1), clamp(P.z | 0, 0, 127)); handMesh.material.color.setScalar(Math.max(.3, (sky[i] / 15) ** 1.5, (blk[i] / 15) ** 1.5)); }
   const under = playing && get(Math.floor(cam.position.x), Math.floor(cam.position.y + .12), Math.floor(cam.position.z)) === WATER; $('wet').hidden = !under; scene.fog.near = U.fogN.value = under ? 2 : 50; scene.fog.far = U.fogF.value = under ? 28 : 135;
-  moveAnimals(dt); moveFolk(dt); moveBo(dt); moveParts(dt); gMat.opacity = .26 + Math.sin(U.uTime.value * 4) * .1; clouds.position.x = C0 + ((U.uTime.value * .6) % 40) - 20; skyMesh.position.copy(cam.position);
+  moveAnimals(dt); moveFolk(dt); moveBo(dt); moveBoat(); moveFlakes(dt); moveParts(dt); gMat.opacity = .26 + Math.sin(U.uTime.value * 4) * .1; clouds.position.x = C0 + ((U.uTime.value * .6) % 40) - 20; skyMesh.position.copy(cam.position);
   if (dirty.size) { let n = 9; for (const i of dirty) { dirty.delete(i); buildChunk(i); if (!--n) break; } shadowDirty = true; }
   if (playing && (goalT -= dt) < 0) { goalT = 1.5; findGoal(); saveSoon(); } if (playing) drawCompass();
 }
@@ -1088,13 +1403,13 @@ function loop(t) {
 }
 const tick = () => new Promise(r => setTimeout(r));
 async function buildWorld() {
-  generate(S.seed); for (let i = 0, k = [...edits]; i < k.length; i++) world[k[i][0]] = k[i][1]; await tick(); changed = null; relight(0, W - 1, 0, W - 1); dirty.clear();
-  for (let i = 0; i < 64; i++) { buildChunk(i); $('load').firstElementChild.style.width = (i + 1) / 64 * 100 + '%'; if (i % 4 === 3) await tick(); } makeAnimals(); makeFolk(); drawBeams(); shadowDirty = true;
+  S.isle ? generateIsle(S.isle, S.seed) : generate(S.seed); for (let i = 0, k = [...edits]; i < k.length; i++) world[k[i][0]] = k[i][1]; await tick(); changed = null; relight(0, W - 1, 0, W - 1); dirty.clear();
+  for (let i = 0; i < 64; i++) { buildChunk(i); $('load').firstElementChild.style.width = $('sbar').style.width = (i + 1) / 64 * 100 + '%'; if (i % 4 === 3) await tick(); } makeAnimals(); makeFolk(); makeBoat(); drawBeams(); shadowDirty = true;
 }
 async function start(data) {
   let d = data; if (!d?.s) try { d = JSON.parse(localStorage.getItem(KEYNAME)); } catch { } const old = d?.s && d.pos;
-  if (old) { Object.assign(S, d.s); Object.assign(prog, d.p); for (let i = 0; i < d.e.length; i += 2) edits.set(d.e[i], d.e[i + 1]); }
-  resize(); skyAt(old ? S.time : .07); await tick(); await buildWorld(); if (old) [P.x, P.y, P.z, P.yaw, P.pitch] = d.pos; else spawn(); if (hits(P.x, P.y, P.z)) spawn(); makeHand(); drawBar(); setGfx(gfx); picks('sGrade', 'sOps'); $('load').hidden = true; $('ready').hidden = false; if (old) { $('play').textContent = 'Fortsett eventyret'; $('play2').textContent = 'Byggeskole'; $('play2').hidden = !!S.school; }
+  if (old) { Object.assign(S, d.s); Object.assign(prog, d.p); for (let i = 0; i < d.e.length; i += 2) maps[0].set(d.e[i], d.e[i + 1]); (d.i || []).forEach((e, n) => { for (let i = 0; i < e.length; i += 2) maps[n + 1].set(e[i], e[i + 1]); }); homePos = d.pos; edits = maps[S.isle]; }
+  resize(); skyAt(old ? S.time : .07); await tick(); await buildWorld(); if (old) [P.x, P.y, P.z, P.yaw, P.pitch] = S.isle && d.at || d.pos; else spawn(); if (hits(P.x, P.y, P.z)) spawn(); makeHand(); drawBar(); setGfx(gfx); picks('sGrade', 'sOps'); $('load').hidden = true; $('ready').hidden = false; if (old) { $('play').textContent = 'Fortsett eventyret'; $('play2').textContent = 'Byggeskole'; $('play2').hidden = !!S.school; }
   const go = school => { audio(); playing = true; $('start').hidden = true; $('hud').hidden = false; if (school) startSchool(); else if (!old) S.schooled = true; findGoal(); lock(); if (!S.school) toast(TOUCH ? 'Hold Hakk for å hakke. Trykk Bygg for å bygge.' : 'WASD: gå. Hold venstre museknapp: hakk. Høyre: bygg.'); save(); };
   $('play').onclick = () => go(!old); $('play2').onclick = () => go(!!old);
   requestAnimationFrame(t => { last = t; loop(t); });

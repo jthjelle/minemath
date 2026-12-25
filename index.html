@@ -52,6 +52,20 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
 #talk .panel{width:min(100%,460px)}#talk .who{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}#tkF{width:96px;height:96px;flex:none;box-shadow:0 0 0 4px var(--edge)}#tkT{margin:8px 0 0;font-size:19px;line-height:1.4}
 #q .st{display:block;font:500 18px/1.4 Rubik,sans-serif;text-align:left;margin-bottom:6px}
 #friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#0003;padding:8px;font-size:14px;line-height:1.3}.fr img{width:44px;height:44px}.fr b{font-size:16px}.fr button{padding:8px 12px}
+/* byggeskolen */
+#pic,#sk{display:none}
+body.sk #quest{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-items:center;width:min(370px,calc(100% - 108px));max-width:none}
+body.sk #quest b{font-size:19px}body.sk #pic{display:block;grid-row:1/4}body.sk #sk{display:flex;gap:10px;align-items:center;justify-content:space-between}
+body.sk #bCraft{display:none}
+#pic svg{display:block;width:104px;height:88px}#pic text{font:700 13px Rubik,sans-serif;fill:#fff1d6;text-anchor:middle}#pic image{image-rendering:pixelated}
+#pic .on{fill:var(--sun)}#pic text.k{fill:#3a2200}
+#skP{display:flex;gap:4px}#skP i{width:11px;height:11px;background:#0005;box-shadow:inset 0 0 0 2px var(--edge)}#skP i.ok{background:var(--sun);box-shadow:none}
+#skX{font-size:14px;padding:6px 10px}
+#pic .side{animation:side 1.6s ease-in-out infinite}#pic .up{animation:upp 1.6s ease-in-out infinite}#pic .press{animation:press 1s ease-in-out infinite}#pic .fill{transform-box:fill-box;transform-origin:left;animation:fill 1.6s linear infinite}
+@keyframes side{0%,100%{transform:translateX(-13px)}50%{transform:translateX(13px)}}@keyframes upp{0%,100%{transform:none}40%,80%{transform:translateY(-13px)}}@keyframes press{0%,100%{transform:none}50%{transform:translateY(4px)}}@keyframes fill{0%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}
+#hud .hl{outline:4px solid #fff;outline-offset:2px;animation:hl .9s ease-in-out infinite}@keyframes hl{50%{outline-color:var(--sun);outline-offset:7px}}
+@media(max-width:460px),(max-height:560px){body.sk #quest{grid-template-columns:78px minmax(0,1fr);padding:8px 9px;column-gap:9px}#pic svg{width:78px;height:66px}body.sk #quest b{font-size:17px}}
+body.t.sk #toast{top:176px}@media(max-height:560px){body.sk #quest{width:290px}body.t.sk #toast{top:70px}}
 /* paneler */
 .veil{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:#1a0f0b80;overflow:auto;touch-action:pan-y}
 .panel{width:min(100%,460px);background:var(--wood);box-shadow:0 0 0 4px var(--dark),0 0 0 8px var(--edge),0 0 0 12px var(--dark),0 24px 60px #0009;padding:20px;margin:12px 0}
@@ -63,7 +77,7 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
 #start h1{font-size:clamp(60px,15vw,112px);color:#fff;text-shadow:0 4px #d08a10,0 8px #7a4a12,0 14px 24px #0008;margin-bottom:12px}
 #start p{margin:0 auto 18px;max-width:42ch;font-size:17px;font-weight:500;text-shadow:0 1px 6px #000,0 0 2px #000}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-#start .row{justify-content:center;margin-bottom:12px}
+#start .row{justify-content:center;align-items:center;margin-bottom:12px}
 .pick button{background:#2a1a15;box-shadow:inset 0 0 0 2px var(--edge)}
 .pick button[aria-pressed=true]{background:var(--sea);color:#052c2b;font-weight:700;box-shadow:inset 0 0 0 2px #fff8}
 #start .go{font:700 25px var(--px);padding:12px 34px}
@@ -95,7 +109,7 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
 <canvas id="c" tabindex="0" aria-label="Spillverden"></canvas>
 <div id="hud" hidden>
   <div id="wet" hidden></div>
-  <div id="quest"><b id="qt"></b><div id="comp"><svg id="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 18 10 13 2 18Z"/></svg><span id="ct"></span></div></div>
+  <div id="quest"><div id="pic" aria-hidden="true"></div><b id="qt"></b><div id="comp"><svg id="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 18 10 13 2 18Z"/></svg><span id="ct"></span></div><div id="sk"><div id="skP"></div><button id="skX">Avslutt</button></div></div>
   <div id="tr"><button id="bCraft">Verksted</button><button id="bMenu">Meny</button></div>
   <div id="gems"></div>
   <div id="cross"></div><div id="aim"></div><button id="bTalk" hidden></button>
@@ -111,7 +125,7 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
   <div id="ready" hidden>
     <div class="row pick" id="sGrade"></div>
     <div class="row pick" id="sOps"></div>
-    <div class="row"><button class="go" id="play">Start eventyret</button></div>
+    <div class="row"><button class="go" id="play">Start eventyret</button><button id="play2">Start uten byggeskole</button></div>
   </div>
 </div></div>
 <div id="task" class="veil" hidden><div class="panel" role="dialog" aria-labelledby="tt">
@@ -124,6 +138,7 @@ body.t #toast{bottom:auto;top:100px;z-index:2}
   <h3 style="margin-top:0">Trinn</h3><div class="row pick" id="mGrade"></div>
   <h3>Regnearter</h3><div class="row pick" id="mOps"></div>
   <h3>Venner på øya</h3><div id="friends"></div>
+  <h3>Byggeskole</h3><div class="row"><button id="oSchool"></button></div>
   <h3>Fremgang</h3><div id="stats"></div>
   <h3>Innstillinger</h3><div class="row pick"><button id="oSnd">Lyd</button><button id="oGfx">Høy grafikk</button><button id="oNew">Ny verden</button></div>
   <h3>Styring</h3><p class="help" id="help"></p>
@@ -556,9 +571,13 @@ function moveAnimals(dt) {
 }
 // Hakka i hånda
 const hand = new THREE.Group(); cam.add(hand); let handMesh, swing = 0;
+function pickMesh(tier) {
+  const px = []; PICKART.forEach((r, y) => [...r].forEach((ch, x) => { const k = pickCol(ch, tier); if (k >= 0) px.push([x, y, k]); }));
+  const o = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1.3), new THREE.MeshLambertMaterial({ fog: false }), px.length), m = new THREE.Matrix4(), c = new THREE.Color(); px.forEach(([x, y, k], i) => { o.setMatrixAt(i, m.makeTranslation(x, 10 - y, 0)); o.setColorAt(i, c.set(k)); }); o.frustumCulled = false; return o;
+}
 function makeHand() {
-  if (handMesh) { hand.remove(handMesh); handMesh.dispose(); } const px = []; PICKART.forEach((r, y) => [...r].forEach((ch, x) => { const k = pickCol(ch, S.tier); if (k >= 0) px.push([x, y, k]); }));
-  handMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1.3), new THREE.MeshLambertMaterial({ fog: false }), px.length); const m = new THREE.Matrix4(), c = new THREE.Color(); px.forEach(([x, y, k], i) => { handMesh.setMatrixAt(i, m.makeTranslation(x, 10 - y, 0)); handMesh.setColorAt(i, c.set(k)); }); handMesh.scale.setScalar(.026); handMesh.frustumCulled = false; hand.add(handMesh);
+  if (handMesh) { hand.remove(handMesh); handMesh.dispose(); }
+  handMesh = pickMesh(S.tier); handMesh.scale.setScalar(.026); hand.add(handMesh);
 }
 // Partikler
 const PN = 260, parts = Array.from({ length: PN }, () => ({ l: 0 })), pMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), PN); pMesh.frustumCulled = false; { const c = new THREE.Color(1, 1, 1); for (let i = 0; i < PN; i++) pMesh.setColorAt(i, c); } scene.add(pMesh); let pi = 0;
@@ -631,23 +650,29 @@ function findPlot(i) {
   return [sx + 4 + i * 3, sz];
 }
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
+function person(f, beard, helmet) {
+  const g = new THREE.Group(), skin = 0xf3c6a0, arm = s => { const a = new THREE.Group(); a.position.set(s * .33, .78, 0); a.add(box(.15, .4, .18, f.coat, 0, -.17, 0), box(.13, .12, .15, skin, 0, -.42, 0)); g.add(a); return a; };
+  const legs = [box(.2, .22, .3, 0x4a2e20, -.14, .11, .03), box(.2, .22, .3, 0x4a2e20, .14, .11, .03)];
+  g.add(...legs, box(.52, .62, .36, f.coat, 0, .52, 0), box(.54, .08, .38, 0x3a2420, 0, .42, 0), box(.1, .1, .02, 0xffd86b, 0, .42, .2));
+  const h = new THREE.Group(); h.position.y = .83; g.add(h);
+  h.add(box(.56, .46, .48, skin, 0, .23, 0), box(.14, .13, .12, 0xe8a27e, 0, .19, .29), box(.08, .11, .02, 0x1b1410, -.14, .3, .245), box(.08, .11, .02, 0x1b1410, .14, .3, .245), box(.09, .06, .02, 0xf0957e, -.21, .17, .245), box(.09, .06, .02, 0xf0957e, .21, .17, .245));
+  if (beard) h.add(box(.5, .2, .1, f.hair, 0, .04, .25), box(.34, .16, .1, f.hair, 0, -.12, .23)); else h.add(box(.13, .42, .14, f.hair, -.33, .06, .06), box(.13, .42, .14, f.hair, .33, .06, .06), box(.2, .04, .02, 0xb5563f, 0, .08, .245));
+  if (helmet) h.add(box(.64, .16, .58, f.hat, 0, .5, 0), box(.5, .13, .46, f.hat, 0, .64, 0), box(.12, .07, .5, 0xfff6e6, 0, .72, 0), box(.56, .05, .2, f.hat, 0, .45, .36));
+  else h.add(box(.6, .14, .54, f.hat, 0, .48, 0), box(.46, .2, .42, f.hat, 0, .64, -.02), box(.32, .2, .3, f.hat, .03, .83, -.05), box(.18, .18, .18, f.hat, .09, 1, -.09), box(.14, .14, .14, 0xfff6e6, .15, 1.12, -.12));
+  return { g, h, legs, arms: [arm(-1), arm(1)] };
+}
 function makeFolk() {
   S.vill ||= []; for (let i = 0; i < FOLK.length; i++) S.vill[i] ||= findPlot(i);
   folk.splice(0).forEach(p => scene.remove(p.g));
   FOLK.forEach((f, i) => {
-    const g = new THREE.Group(), skin = 0xf3c6a0, arm = s => { const a = new THREE.Group(); a.position.set(s * .33, .78, 0); a.add(box(.15, .4, .18, f.coat, 0, -.17, 0), box(.13, .12, .15, skin, 0, -.42, 0)); g.add(a); return a; };
-    g.add(box(.2, .22, .3, 0x4a2e20, -.14, .11, .03), box(.2, .22, .3, 0x4a2e20, .14, .11, .03), box(.52, .62, .36, f.coat, 0, .52, 0), box(.54, .08, .38, 0x3a2420, 0, .42, 0), box(.1, .1, .02, 0xffd86b, 0, .42, .2));
-    const h = new THREE.Group(); h.position.y = .83; g.add(h);
-    h.add(box(.56, .46, .48, skin, 0, .23, 0), box(.14, .13, .12, 0xe8a27e, 0, .19, .29), box(.08, .11, .02, 0x1b1410, -.14, .3, .245), box(.08, .11, .02, 0x1b1410, .14, .3, .245), box(.09, .06, .02, 0xf0957e, -.21, .17, .245), box(.09, .06, .02, 0xf0957e, .21, .17, .245));
-    if (i % 2 === 0 && i) h.add(box(.5, .2, .1, f.hair, 0, .04, .25), box(.34, .16, .1, f.hair, 0, -.12, .23)); else h.add(box(.13, .42, .14, f.hair, -.33, .06, .06), box(.13, .42, .14, f.hair, .33, .06, .06), box(.2, .04, .02, 0xb5563f, 0, .08, .245));
-    h.add(box(.6, .14, .54, f.hat, 0, .48, 0), box(.46, .2, .42, f.hat, 0, .64, -.02), box(.32, .2, .3, f.hat, .03, .83, -.05), box(.18, .18, .18, f.hat, .09, 1, -.09), box(.14, .14, .14, 0xfff6e6, .15, 1.12, -.12));
+    const p = person(f, i % 2 === 0 && i), { g } = p;
     const mark = new THREE.Group(), mm = new THREE.MeshBasicMaterial({ color: 0xffc83d, fog: false }); for (const [hh, y] of [[.42, .38], [.15, 0]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.16, hh, .16), mm); m.position.y = y; mark.add(m); } mark.position.y = 2.25; mark.scale.setScalar(.62); g.add(mark);
-    const [x, z] = S.vill[i]; g.position.set(x - .5, top(x - 1, z) + 1, z + .5); scene.add(g); folk.push({ g, h, arms: [arm(-1), arm(1)], mark, i, wave: 0 });
+    const [x, z] = S.vill[i]; g.position.set(x - .5, top(x - 1, z) + 1, z + .5); scene.add(g); folk.push({ ...p, mark, i, wave: 0 });
   });
   if (S.npc[0] > 0) penSheep(); drawGhost();
 }
 function penSheep() { const [x, z] = S.vill[0]; animals.filter(a => a.pen).forEach(a => { scene.remove(a.g); animals.splice(animals.indexOf(a), 1); }); const a = beast(x + 2, top(x + 1, z + 1) + 1, z + 2, 0); a.pen = 1; a.sp = 0; }
-const has = i => S.job ? S.job.i === i && S.job.ready : true; // viser figuren utropstegn?
+const has = i => S.school ? false : S.job ? S.job.i === i && S.job.ready : true; // viser figuren utropstegn?
 function moveFolk(dt) {
   const t = U.uTime.value; let near = null, nd = 3.6;
   for (const p of folk) {
@@ -667,8 +692,10 @@ const ghost = new THREE.Group(); scene.add(ghost);
 const gMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .3, depthWrite: false }), gLine = new THREE.LineBasicMaterial({ color: 0xffffff }), gBox = new THREE.BoxGeometry(.94, .94, .94), gEdge = new THREE.EdgesGeometry(gBox);
 const jobCells = () => { const j = S.job; if (!j || j.k !== 'build') return []; const [x, z] = S.vill[j.i]; return FOLK[j.i].c.map(c => [x + c[0], j.y + c[1], z + c[2]]); };
 const missing = () => jobCells().filter(c => get(...c) !== FOLK[S.job.i].id);
-function drawGhost() { ghost.clear(); if (!S.job || S.job.ready) return; const m = missing(); if (!m.length) return; const c = colsOf(FOLK[S.job.i].id); gMat.color.set(c[5 % c.length]).lerp(new THREE.Color(0x8ff5ff), .45); for (const [x, y, z] of m) { const a = new THREE.Mesh(gBox, gMat); a.add(new THREE.LineSegments(gEdge, gLine)); a.position.set(x + .5, y + .5, z + .5); ghost.add(a); } }
-function ghostAt(max) { if (!ghost.children.length) return null; const r = new THREE.Ray(cam.position, lookDir()), o = new THREE.Vector3(), b = new THREE.Box3(); let best = null; for (const c of missing()) { b.min.set(...c); b.max.set(c[0] + 1, c[1] + 1, c[2] + 1); if (b.containsPoint(cam.position)) continue; if (r.intersectBox(b, o)) { const d = o.distanceTo(cam.position); if (d < max) { max = d; best = c; } } } if (best) best.d = max; return best; }
+const toBuild = () => S.school ? schoolCells() : missing(), buildWith = () => S.school ? SCHOOL[S.school.k] : { id: S.job.id, many: FOLK[S.job.i].many };
+function drawGhost() { ghost.clear(); if (S.school) return drawSchool(); if (!S.job || S.job.ready) return; const m = missing(); if (!m.length) return; const c = colsOf(FOLK[S.job.i].id); gMat.color.set(c[5 % c.length]).lerp(new THREE.Color(0x8ff5ff), .45); m.forEach(addGhost); }
+function addGhost([x, y, z]) { const a = new THREE.Mesh(gBox, gMat); a.add(new THREE.LineSegments(gEdge, gLine)); a.position.set(x + .5, y + .5, z + .5); ghost.add(a); return a; }
+function ghostAt(max) { if (!ghost.children.length) return null; const r = new THREE.Ray(cam.position, lookDir()), o = new THREE.Vector3(), b = new THREE.Box3(); let best = null; for (const c of toBuild()) { b.min.set(...c); b.max.set(c[0] + 1, c[1] + 1, c[2] + 1); if (b.containsPoint(cam.position)) continue; if (r.intersectBox(b, o)) { const d = o.distanceTo(cam.position); if (d < max) { max = d; best = c; } } } if (best) best.d = max; return best; }
 
 // Et regnestykke der svaret er n, tilpasset trinn og valgte regnearter
 function sumFor(n, many) {
@@ -685,10 +712,11 @@ function face(f, i) { // lite portrett
   r(0x7fc4ee, 0, 0, 16, 16); r(f.coat, 3, 13, 10, 3); r(f.hair, 2, 6, 12, 8); r(0xf3c6a0, 4, 6, 8, 7); r(f.hat, 3, 4, 10, 2); r(f.hat, 5, 2, 7, 2); r(f.hat, 8, 1, 4, 1); r(0xfff6e6, 11, 0, 2, 2); r(0x1b1410, 5, 8, 1, 2); r(0x1b1410, 10, 8, 1, 2); r(0xe8a27e, 7, 9, 2, 2); r(0xf0957e, 4, 10, 1, 1); r(0xf0957e, 11, 10, 1, 1); if (i % 2 === 0 && i) r(f.hair, 4, 11, 8, 4); else r(0xb5563f, 7, 12, 2, 1); return c.toDataURL();
 }
 let talkFns = [];
-function say(i, text, btns) { open('talk'); $('tkF').src = face(FOLK[i], i); $('tkN').textContent = FOLK[i].n; $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
+function say(i, text, btns) { const f = FOLK[i] || BO; open('talk'); $('tkF').src = face(f, i); $('tkN').textContent = f.n; $('tkT').textContent = text; talkFns = btns.map(b => b[1]); $('tkB').innerHTML = btns.map((b, k) => `<button data-b="${k}" class="${k ? '' : 'go'}">${b[0]}</button>`).join('') + (voice() ? '<button data-b="v">Les høyt</button>' : ''); }
 $('tkB').onclick = e => { const k = e.target.dataset.b; if (!k) return; if (k === 'v') return speak($('tkT').textContent); const f = talkFns[k]; shut(!!f); f?.(); };
 function talk(i) {
-  if (panel) return; const f = FOLK[i], j = S.job; S.met = true; S.track = null; saveSoon();
+  if (panel) return; if (S.school) return say(i, 'Hei! Bli ferdig hos Bo først, så kan du hjelpe meg.', [['Greit']]);
+  const f = FOLK[i], j = S.job; S.met = true; S.track = null; saveSoon();
   if (j && j.i !== i) return say(i, `Hei! Hjelp ${FOLK[j.i].n} ferdig først, så kan du hjelpe meg.`, [['Greit']]);
   if (j) {
     if (j.ready || j.k === 'bring' && cnt(j.id) >= j.n) return reward(i);
@@ -701,10 +729,11 @@ function talk(i) {
     else { const n = rint(3, 8); ask(`${f.n} trenger hjelp`, 1, () => { S.job = { i, k: 'bring', id: f.bring, n }; findGoal(); saveSoon(); toast(`Finn ${n} ${f.bringMany} til ${f.n}`); }, sumFor(n, f.bringMany)); }
   }], ['Ikke nå', () => { shut(); findGoal(); }]]);
 }
+function level(x, z, w, d, y) { for (let b = z; b < z + d; b++) for (let a = x; a < x + w; a++) { for (let h = top(a, b) + 1; h <= y; h++) setBlock(a, h, b, h === y ? GRASS : DIRT); if (get(a, y + 1, b)) setBlock(a, y + 1, b, AIR); } } // jevn ut bakken
 function startBuild(i) {
   const f = FOLK[i]; let [x, z] = S.vill[i], y = fits(x, z, f.w, f.d, 4);
   if (!y) { S.vill[i] = findPlot(i); [x, z] = S.vill[i]; y = fits(x, z, f.w, f.d, 4) || top(x, z); folk[i].g.position.set(x - .5, top(x - 1, z) + 1, z + .5); }
-  for (let b = z; b < z + f.d; b++) for (let a = x; a < x + f.w; a++) { for (let h = top(a, b) + 1; h <= y; h++) setBlock(a, h, b, h === y ? GRASS : DIRT); if (get(a, y + 1, b)) setBlock(a, y + 1, b, AIR); } // jevn ut bakken
+  level(x, z, f.w, f.d, y);
   S.job = { i, k: 'build', id: f.id, n: f.c.length, y: y + 1 }; give(f.id, f.c.length); S.slot = HOT.indexOf(f.id); drawBar(); drawGhost(); findGoal(); toast(`Du fikk ${f.c.length} ${f.many}. Bygg der det lyser!`);
 }
 function checkJob() { const j = S.job; if (!j || j.ready) return; if (j.k === 'build' ? !missing().length : cnt(j.id) >= j.n) { if (j.k === 'build') { j.ready = true; const [x, z] = S.vill[j.i], f = FOLK[j.i]; burst(x + f.w / 2, j.y + 2, z + f.d / 2, GEMC, 60, 7, 1.4); fanfare(); if (j.i === 0) penSheep(); if (j.i === 3) setBlock(x + 1, j.y, z + 1, FLR); toast(`Ferdig! Snakk med ${f.n}.`); saveSoon(); } } }
@@ -723,10 +752,144 @@ function drawFriends() { $('friends').innerHTML = FOLK.map((f, i) => `<div class
 $('friends').onclick = e => { const i = e.target.dataset.f; if (i === undefined || S.job) return; S.track = +i; findGoal(); shut(); };
 $('bTalk').onclick = e => talk(+e.currentTarget.dataset.i);
 
+/* ============ BYGGESKOLEN ============ */
+// Bo viser ett grep om gangen. S.school = { k: steg, x, z, y }, der x og z er hjørnet av øvingsplassen.
+const BO = { n: 'Bo', coat: 0xe8743a, hat: 0xffc83d, hair: 0x6b4427 };
+const PLOTW = 5, PLOTD = 4;
+const SCHOOL = [
+  { k: 'look', t: () => TOUCH ? 'Hei! Jeg er Bo. Dra på skjermen og finn meg.' : `Hei! Jeg er Bo. ${lockOK ? 'Flytt' : 'Dra med'} musen og finn meg.` },
+  { k: 'walk', t: () => 'Gå etter Bo' },
+  { k: 'jump', t: () => 'Hopp 2 ganger', n: 2 },
+  { k: 'mine', t: () => 'Hold inne og hakk planker', n: 3, id: PLANK, c: [[1, 0, 0], [2, 0, 0], [3, 0, 0]] },
+  { k: 'put', t: () => 'Bygg der det lyser', n: 4, id: PLANK, many: 'planker', c: [[1, 0, 3], [2, 0, 3], [3, 0, 3], [2, 1, 3]] },
+  { k: 'put', t: () => 'Sett lampen på toppen', n: 1, id: LAMP, many: 'lampen', c: [[2, 2, 3]] },
+];
+let bo = null, lesson = null, said = '';
+const schoolAll = () => { const { k, x, y, z } = S.school; return (SCHOOL[k].c || []).map(c => [x + c[0], y + c[1], z + c[2]]); };
+const schoolCells = () => SCHOOL[S.school.k].k === 'put' ? schoolAll().filter(c => get(...c) !== SCHOOL[S.school.k].id) : []; // det som mangler
+const schoolPick = () => { const q = S.school && SCHOOL[S.school.k]; return q && q.k === 'put' && HOT[S.slot] !== q.id ? q.id : 0; }; // blokken barnet må velge først
+
+// Flat plass i nærheten med fri vei dit, uten å røre noe som er bygget.
+function schoolPlot() {
+  const c = []; for (let z = 5; z < W - 8; z++) for (let x = 5; x < W - 8; x++) c.push([Math.hypot(x + 2.5 - P.x, z + 2 - P.z), x, z]); c.sort((a, b) => a[0] - b[0]);
+  const free = (x, z) => S.vill.every((v, j) => x + PLOTW + 3 < v[0] || v[0] + FOLK[j].w + 3 < x || z + PLOTD + 3 < v[1] || v[1] + FOLK[j].d + 3 < z);
+  const way = (x, z, d) => { let was = null; for (let i = 0; i <= d * 2; i++) { const t = i / (d * 2), a = Math.floor(P.x + (x + 2.5 - P.x) * t), b = Math.floor(P.z + (z + 2 - P.z) * t), y = top(a, b); if (y <= SEA || !GROUND.includes(get(a, y, b)) || was !== null && Math.abs(y - was) > 1) return false; was = y; } return true; };
+  for (const [tol, near, far, path] of [[0, 9, 32, 1], [1, 7, 45, 1], [1, 6, 999, 0], [4, 5, 999, 0]]) for (const [d, x, z] of c) { if (d < near || d > far || !free(x, z)) continue; const y = fits(x, z, PLOTW, PLOTD, tol); if (y && (!path || way(x, z, d))) return { x, z, y: y + 1 }; }
+  return null;
+}
+function startSchool() {
+  const p = schoolPlot(); if (!p) return toast('Fant ingen plass til byggeskolen. Gå litt bort og prøv igjen.');
+  S.school = { k: 0, ...p }; level(p.x - 1, p.z, PLOTW + 1, PLOTD, p.y - 1); removeBo(); lesson = null; said = '';
+  schoolGoal(); saveSoon();
+}
+function hideSchool() { document.body.classList.remove('sk'); $('pic').innerHTML = ''; lit(); }
+function endSchool() {
+  const q = S.school; if (!q) return; if (SCHOOL[q.k].k === 'mine') schoolAll().forEach(c => get(...c) === PLANK && setBlock(...c, AIR));
+  S.school = null; S.schooled = true; lesson = null; window.speechSynthesis?.cancel(); hideSchool(); drawGhost(); drawBar(); findGoal(); saveSoon();
+}
+function beginStep() { // gjør klar steget, også når et lagret spill fortsetter midt i
+  const q = SCHOOL[S.school.k]; lesson = { k: S.school.k, turn: P.turn, jumps: P.jumps };
+  if (q.c) for (const c of schoolAll()) {
+    const id = get(...c); if (id === q.id) continue; if (solid(...c)) { if (B[id].drop) give(B[id].drop, 1); setBlock(...c, AIR); }
+    if (q.k === 'mine' && !S.school.set) { if (P.x + R > c[0] && P.x - R < c[0] + 1 && P.z + R > c[2] && P.z - R < c[2] + 1 && P.y < c[1] + 1) P.z = c[2] + 1.6; setBlock(...c, PLANK); burst(c[0] + .5, c[1] + .5, c[2] + .5, [0xffc83d, 0xffffff], 10, 3); }
+  }
+  if (q.k === 'mine') S.school.set = 1;
+  if (q.k === 'put') { if (HOT[S.slot] === q.id && q.id === PLANK) S.slot = 0; if (cnt(q.id) < q.n) give(q.id, q.n - cnt(q.id)); }
+  drawBar(); drawGhost(); saveSoon();
+}
+function schoolDone() { // hvor langt er barnet kommet i steget?
+  const q = SCHOOL[S.school.k], b = bo.g.position, dx = b.x - P.x, dz = b.z - P.z, d = Math.hypot(dx, dz) || 1;
+  if (q.k === 'look') return P.turn - lesson.turn > .7 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) / d > .9 ? 1 : 0;
+  if (q.k === 'walk') return bo.there && d < 4 ? 1 : 0;
+  if (q.k === 'jump') return P.jumps - lesson.jumps;
+  return q.k === 'mine' ? schoolAll().filter(c => get(...c) !== PLANK).length : q.n - schoolCells().length;
+}
+function schoolGoal() {
+  document.body.classList.add('sk'); if (!bo) makeBo(); if (lesson?.k !== S.school.k) beginStep();
+  let q = SCHOOL[S.school.k], n = schoolDone();
+  if (n >= (q.n || 1)) {
+    const p = bo.g.position; burst(p.x, p.y + 2, p.z, [0xffc83d, 0xffffff, 0x36c5c0], 24, 4, 1); good();
+    if (S.school.k === SCHOOL.length - 1) return finishSchool();
+    S.school.k++; toast('Bra!'); return schoolGoal();
+  }
+  const b = bo.g.position, cells = q.k === 'mine' ? schoolAll().filter(c => get(...c) === PLANK) : schoolCells(), pick = schoolPick();
+  goal = cells[0] || [Math.floor(b.x), Math.floor(b.y), Math.floor(b.z)];
+  const free = !TOUCH && lockOK && canvas.requestPointerLock && !document.pointerLockElement, slot = HOT.indexOf(pick) + 1;
+  const text = free ? 'Klikk i spillet' : pick ? `Trykk på ${TOUCH ? pick === LAMP ? 'lampen' : 'plankene' : slot}` : q.t(), count = q.n > 1 && !pick && !free ? ` (${n}\u00a0av\u00a0${q.n})` : '';
+  if ($('qt').textContent !== text + count) $('qt').textContent = text + count;
+  const kind = free ? 'click' : pick ? 'pick' : q.k; if ($('pic').dataset.k !== kind + pick || !$('pic').firstChild) { $('pic').dataset.k = kind + pick; $('pic').innerHTML = picture(kind, pick, slot); lit(kind); }
+  if ($('skP').dataset.k !== '' + S.school.k) { $('skP').dataset.k = S.school.k; $('skP').innerHTML = SCHOOL.map((_, i) => `<i class="${i < S.school.k ? 'ok' : ''}"></i>`).join(''); }
+  if (playing && !panel && !free && said !== text) { said = text; if (S.snd) speak(text); }
+}
+function lit(kind) { for (const [id, k] of [['bMine', 'mine'], ['bPut', 'put'], ['bJump', 'jump'], ['stick', 'walk']]) $(id).classList.toggle('hl', k === kind); }
+function finishSchool() {
+  const p = bo.g.position; burst(p.x, p.y + 2, p.z, GEMC, 60, 7, 1.4); fanfare(); endSchool();
+  setTimeout(() => {
+    if (panel || !playing) return; const have = cnt(LAMP), n = 4, text = `Så flink du er! Nå kan du gå, hakke og bygge. Løs et regnestykke, så får du ${n} lamper.`;
+    say(-1, text, [['Få lamper', () => ask('Lamper fra Bo', 1, () => { give(LAMP, n); fanfare(); toast(`Du fikk ${n} lamper. Bygg hva du vil!`); }, { op: 'pluss', grade: prog.grade, text: `${have} + ${n}`, ans: no(have + n), pre: `Du har ${have} ${have === 1 ? 'lampe' : 'lamper'} og får ${n} til. Hvor mange har du da?`, dots: have + n <= 20 ? [have, n, 1] : 0, hint: plusHint(have, n) })], ['Nei takk', () => shut()]]); if (S.snd) speak(text);
+  }, 1300);
+}
+$('skX').onclick = () => { endSchool(); if (!TOUCH) lock(); };
+$('oSchool').onclick = () => { S.school ? endSchool() : startSchool(); shut(); };
+
+// Bo går foran, og viser hvert grep på en egen liten blokk
+const tileTex = t => { const c = document.createElement('canvas'); c.width = c.height = 16; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(tiles[t]).map((v, i) => i % 4 === 3 ? 255 : v), 16, 16), 0, 0); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.magFilter = THREE.NearestFilter; return x; };
+const tip = new THREE.Group(); { const m = new THREE.MeshBasicMaterial({ color: 0xffc83d, fog: false }); for (const [w, y] of [[.1, 0], [.3, .1], [.5, .2], [.18, .3], [.18, .4], [.18, .5]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, .1, .12), m); b.position.y = y; tip.add(b); } tip.visible = false; scene.add(tip); }
+function removeBo() { if (!bo) return; scene.remove(bo.g, bo.demo, bo.frame); bo = null; }
+function makeBo() {
+  const p = person(BO, false, true), { x, y, z, k } = S.school, home = [x - .5, z + 2], pick = pickMesh(1); pick.scale.setScalar(.055); pick.rotation.set(0, -Math.PI / 2, 0); pick.position.set(0, -.5, -.1); p.arms[1].add(pick);
+  const demo = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, .7), new THREE.MeshLambertMaterial({ map: tileTex(B[PLANK].t) })); demo.castShadow = true;
+  const crk = new THREE.Mesh(new THREE.BoxGeometry(.71, .71, .71), new THREE.MeshBasicMaterial({ map: crackT[0], transparent: true, depthWrite: false })); demo.add(crk);
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.7, .7, .7)), gLine); demo.position.set(x + .6, y + .35, z + 2); frame.position.copy(demo.position); demo.visible = frame.visible = false;
+  let [bx, bz] = home, by = y; const d = Math.hypot(home[0] - P.x, home[1] - P.z);
+  if (k < 2 && d > 6 && top(Math.floor(P.x), Math.floor(P.z)) < P.y + 1) { bx = P.x + (bx - P.x) / d * 4; bz = P.z + (bz - P.z) / d * 4; by = top(Math.floor(bx), Math.floor(bz)) + 1; } // starter like ved barnet
+  p.g.position.set(bx, by, bz); scene.add(p.g, demo, frame); bo = { ...p, home, pick, demo, crk, frame, there: false, t: 0, hit: 0 };
+}
+function moveBo(dt) {
+  if (S.school && playing && !panel) schoolGoal();
+  tip.visible = false; if (!bo) return; const q = bo.g.position, t = U.uTime.value, kind = S.school && SCHOOL[S.school.k].k, d = Math.hypot(P.x - q.x, P.z - q.z);
+  if (!S.school && d > 28) return removeBo(); // ferdig, og barnet har gått videre
+  let hx = bo.home[0] - q.x, hz = bo.home[1] - q.z, go = false; const left = Math.hypot(hx, hz); bo.there = left < .15;
+  if (!bo.there && kind !== 'look' && (d < 7 || left < 5)) { go = true; const s = Math.min(left, 3.4 * dt); q.x += hx / left * s; q.z += hz / left * s; }
+  const X = Math.floor(q.x), Z = Math.floor(q.z); let y = Math.floor(q.y + 1.2); while (y > 1 && !solid(X, y - 1, Z)) y--; while (y < H - 2 && solid(X, y, Z)) y++;
+  const hop = kind === 'jump' && !panel ? Math.max(0, Math.sin(t * 5)) * .8 : 0; bo.base = bo.base === undefined ? y : bo.base + (y - bo.base) * Math.min(1, dt * 9); q.y = bo.base + hop;
+  bo.legs.forEach((l, i) => l.position.z = .03 + (go ? Math.sin(t * 11 + i * Math.PI) * .16 : 0));
+  // Viser hakking og bygging i en løkke på 2,4 sekunder
+  const show = kind === 'mine' || kind === 'put', cy = (t % 2.4) / 2.4; let swing = 0; bo.demo.visible = bo.frame.visible = false; bo.pick.visible = kind === 'mine';
+  if (show) {
+    if (kind === 'mine') { const dig = cy < .7; bo.demo.visible = dig || cy > .88; bo.demo.scale.setScalar(cy > .88 ? (cy - .88) / .12 : 1); bo.crk.visible = dig; bo.crk.material.map = crackT[Math.min(4, cy / .7 * 5 | 0)]; swing = dig ? .5 + .5 * Math.sin(t * 13) : 0; if (dig) bo.hit = 1; else if (bo.hit) { bo.hit = 0; const p = bo.demo.position; burst(p.x, p.y, p.z, colsOf(PLANK), 12); } }
+    else { const on = cy > .4; bo.frame.visible = !on; bo.demo.visible = on; bo.crk.visible = false; bo.demo.scale.setScalar(Math.min(1, .6 + (cy - .4) * 5)); swing = Math.max(0, Math.sin(clamp((cy - .25) / .3, 0, 1) * Math.PI)); }
+  }
+  const at = show ? Math.atan2(bo.demo.position.x - q.x, bo.demo.position.z - q.z) + .25 : go ? Math.atan2(hx, hz) : Math.atan2(P.x - q.x, P.z - q.z); let a = at - bo.g.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bo.g.rotation.y += a * Math.min(1, dt * 7);
+  const wave = !show && !go; bo.arms[1].rotation.set(show ? -.5 - swing * 1.3 : go ? Math.sin(t * 11) * .6 : 0, 0, wave ? 2.5 + Math.sin(t * 9) * .35 : 0); bo.arms[0].rotation.x = go ? -Math.sin(t * 11) * .6 : 0;
+  tip.rotation.y = Math.atan2(P.x - tip.position.x, P.z - tip.position.z);
+  if (S.school) { const c = kind === 'mine' || kind === 'put' && !schoolPick() ? goal : null, bob = Math.sin(t * 5) * .1; if (c) { tip.visible = true; tip.position.set(c[0] + .5, c[1] + 1.35 + bob, c[2] + .5); } else if (kind === 'look' || kind === 'walk') { tip.visible = true; tip.position.set(q.x, q.y + 2 + bob, q.z); } }
+}
+function drawSchool() { // gul ramme rundt det som skal hakkes, gjennomsiktige blokker der det skal bygges
+  const q = SCHOOL[S.school.k]; if (q.k === 'mine') { gMat.color.set(0xffc83d); schoolAll().filter(c => get(...c) === PLANK).forEach(c => addGhost(c).scale.setScalar(1.09)); }
+  if (q.k === 'put') { gMat.color.set(q.id === LAMP ? 0xffd88a : 0xd9e0b0); schoolCells().forEach(addGhost); }
+}
+// Tegninger av grepet, for barn som ikke leser ennå
+function picture(kind, id, slot) {
+  const svg = c => `<svg viewBox="0 0 104 88">${c}</svg>`, sq = (x, y, w, h, on) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7b5237" class="${on ? 'on' : ''}"/><rect x="${x}" y="${y + h - 4}" width="${w}" height="4" fill="#0004"/>`;
+  const cap = (x, y, w, l, on) => `<g class="${on ? 'press' : ''}">${sq(x, y, w, 24, on)}<text class="${on ? 'k' : ''}" x="${x + w / 2}" y="${y + 16}">${l}</text></g>`;
+  const mouse = (x, b, cls = '') => `<g class="${cls}"><rect x="${x}" y="14" width="42" height="60" rx="14" fill="#fff1d6"/><path d="M${x} 38v-10a14 14 0 0 1 14-14h6v24z" fill="#cdb99a" class="${b === 'l' ? 'on' : ''}"/><path d="M${x + 42} 38v-10a14 14 0 0 0-14-14h-6v24z" fill="#cdb99a" class="${b === 'r' ? 'on' : ''}"/><rect x="${x + 18}" y="21" width="6" height="12" rx="3" fill="#4a3024"/></g>`;
+  const hand = (x, y, cls) => `<g class="${cls}"><path d="M${x} ${y}h9v15h17v22h-29v-14h3z" fill="#f3c6a0" stroke="#4a2e20" stroke-width="2.5"/></g>`, round = (l, on = 1) => `<circle cx="52" cy="36" r="30" fill="#4a3024" class="${on ? 'on' : ''}"/><text class="k" x="52" y="41" style="font-size:16px">${l}</text>`;
+  const block = (b, x, y, w) => `<image href="${icon(String(b))}" x="${x}" y="${y}" width="${w}" height="${w}"/>`, bar = '<rect x="12" y="78" width="80" height="8" fill="#0007"/><rect class="fill on" x="12" y="78" width="80" height="8"/>';
+  const arrows = '<path class="on" d="M14 34v20l-12-10zM90 34v20l12-10z"/>';
+  if (kind === 'click') return svg(mouse(31, 'l', 'press'));
+  if (kind === 'look') return svg(TOUCH ? '<rect x="18" y="12" width="68" height="46" rx="6" fill="#7fc4ee" stroke="#fff1d6" stroke-width="4"/>' + arrows + hand(46, 36, 'side') : arrows + mouse(31, '', 'side'));
+  if (kind === 'walk') return svg(TOUCH ? '<circle cx="52" cy="46" r="34" fill="#2a1a15" stroke="#fff8" stroke-width="3"/><path class="on" d="M42 12h20l-10-11z"/><circle class="up" cx="52" cy="42" r="15" fill="#fff1d6"/>' : cap(39, 16, 26, 'W', 1) + cap(10, 46, 26, 'A') + cap(39, 46, 26, 'S') + cap(68, 46, 26, 'D'));
+  if (kind === 'jump') return svg(TOUCH ? round('Hopp') + hand(50, 48, 'press') : '<path class="on up" d="M42 34h20l-10-14z"/>' + cap(4, 46, 96, 'Mellomrom', 1));
+  if (kind === 'mine') return svg((TOUCH ? round('Hakk') + hand(50, 38, '') : mouse(12, 'l') + cap(68, 32, 26, 'F', 1)) + bar);
+  if (kind === 'pick') return svg(`<rect x="24" y="4" width="56" height="56" fill="#0006" stroke="#ffc83d" stroke-width="4"/>${block(id, 30, 9, 44)}` + (TOUCH ? hand(50, 46, 'press') : cap(39, 62, 26, slot, 1)));
+  return svg(TOUCH ? round('Bygg') + hand(50, 48, 'press') : mouse(12, 'r') + cap(68, 32, 26, 'R', 1));
+}
+
 /* ============ SPILLET ============ */
 const KEYNAME = 'minemath-1';
-const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false };
-const edits = new Map(), P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: false };
+const S = { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, snd: true, seed: 20, time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null, schooled: false };
+const edits = new Map(), P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: false, turn: 0, jumps: 0 };
 const HOT = [GRASS, DIRT, STONE, SAND, LOG, PLANK, GLASS, BRICK, LAMP];
 const cnt = id => S.inv[id] || 0, give = (id, n) => { S.inv[id] = cnt(id) + n; drawBar(); saveSoon(); };
 const snap = () => ({ s: S, p: prog, pos: [P.x, P.y, P.z, P.yaw, P.pitch], e: [...edits].flat() });
@@ -743,6 +906,7 @@ const QUESTS = [
 const litCount = () => sockets.filter((s, i) => get(...s) === SOCK + 4 + i).length;
 let goal = null;
 function findGoal() {
+  if (S.school) return schoolGoal();
   while (QUESTS[S.quest][1]()) { S.quest++; fanfare(); toast('Oppdrag klart!'); saveSoon(); }
   goal = null; let best = 1e9; const fg = folkGoal(); if (fg === true) return; if (fg) return scan(fg);
   const [t, , k] = QUESTS[S.quest]; $('qt').textContent = k === 'T' ? `${t} (${litCount()} av 4)` : GEMS.includes(k) || k === LOG || k === STONE ? `${t}: ${Math.min(cnt(k), 9)}` : t;
@@ -756,11 +920,11 @@ function drawCompass() {
 }
 let toastT; function toast(t) { const e = $('toast'); e.textContent = t; e.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => e.style.opacity = 0, 2300); }
 function drawBar() {
-  $('bar').innerHTML = HOT.map((b, i) => `<button data-i="${i}" class="${i === S.slot ? 'on' : ''} ${cnt(b) ? '' : 'no'}" aria-label="${B[b].name}, ${cnt(b)}">${img(b)}<span>${cnt(b) || ''}</span></button>`).join('');
+  $('bar').innerHTML = HOT.map((b, i) => `<button data-i="${i}" class="${i === S.slot ? 'on' : ''} ${b === schoolPick() ? 'hl' : ''} ${cnt(b) ? '' : 'no'}" aria-label="${B[b].name}, ${cnt(b)}">${img(b)}<span>${cnt(b) || ''}</span></button>`).join('');
   $('gems').innerHTML = GEMS.map((g, i) => cnt(g) ? `<span>${img('g' + i)}${cnt(g)}</span>` : '').join('');
 }
 $('bar').onclick = e => { const b = e.target.closest('button'); if (b) select(+b.dataset.i); };
-const select = i => { S.slot = (i + 9) % 9; drawBar(); toast(B[HOT[S.slot]].name); };
+const select = i => { S.slot = (i + 9) % 9; drawBar(); toast(B[HOT[S.slot]].name); if (S.school) schoolGoal(); };
 
 /* Oppgavevinduet */
 let T = null;
@@ -810,12 +974,13 @@ function picks(g, o) {
   $(o).onclick = e => { const k = e.target.dataset.o; if (!k) return; const on = prog.ops.includes(k); if (on && prog.ops.length === 1) return; prog.ops = on ? prog.ops.filter(x => x !== k) : [...prog.ops, k]; picks(g, o); saveSoon(); };
 }
 function drawMenu() {
+  $('oSchool').textContent = S.school ? 'Avslutt byggeskolen' : 'Start byggeskolen';
   picks('mGrade', 'mOps'); const st = Object.entries(prog.stat); $('stats').innerHTML = st.length ? st.map(([k, [r, n]]) => `<div class="stat"><span>${OPS[k]}</span><div><i style="width:${r / n * 100}%"></i></div><span>${r} av ${n}</span></div>`).join('') + `<p class="help">Riktig på første forsøk. Lengste rekke: ${prog.best}.</p>` : '<p class="help">Ingen oppgaver løst ennå. Her ser du hvor mange som ble riktige på første forsøk.</p>';
   $('oSnd').setAttribute('aria-pressed', S.snd); $('oGfx').setAttribute('aria-pressed', gfx); $('oNew').textContent = 'Ny verden'; $('oNew').dataset.s = '';
   $('help').textContent = TOUCH ? 'Gå med styrespaken til venstre. Dra på skjermen for å se deg rundt. Hold Hakk for å hakke, trykk Bygg for å sette ut blokken du har valgt nederst.' : 'WASD eller piltaster: gå. Mus: se deg rundt. Mellomrom: hopp. Hold venstre museknapp: hakk. Høyre museknapp: bygg. 1–9 eller hjulet: velg blokk. E: verksted. T: snakk. M: meny. Uten musepeker-lås: dra for å se, og bruk F for å hakke og R for å bygge.';
 }
 $('oSnd').onclick = () => { S.snd = !S.snd; drawMenu(); saveSoon(); }; $('oGfx').onclick = () => { scaleQ = 1; autoQ = false; setGfx(!gfx); drawMenu(); };
-$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } edits.clear(); Object.assign(S, { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false }); b.textContent = 'Lager verden …'; await buildWorld(); spawn(); makeHand(); drawBar(); findGoal(); shut(); save(); };
+$('oNew').onclick = async e => { const b = e.currentTarget; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Sikker? Alt du har bygget, blir borte'; return; } edits.clear(); Object.assign(S, { tier: 0, inv: { [PLANK]: 12, [LAMP]: 4 }, slot: 5, quest: 0, seed: rint(1, 1e6), time: .07, vill: null, npc: [0, 0, 0, 0, 0], job: null, met: false, track: null, friends: false, school: null }); removeBo(); hideSchool(); b.textContent = 'Lager verden …'; await buildWorld(); spawn(); makeHand(); drawBar(); if (!S.schooled) startSchool(); findGoal(); shut(); save(); };
 
 /* Styring */
 const K = {}, act = { mine: false, used: false }, joy = { x: 0, y: 0 }; let lockOK = true;
@@ -828,7 +993,7 @@ addEventListener('keydown', e => {
   if (/^(Space|Arrow)/.test(e.code)) { e.preventDefault(); if (document.activeElement?.tagName === 'BUTTON') document.activeElement.blur(); } K[e.code] = true;
 });
 addEventListener('keyup', e => { K[e.code] = false; if (e.code === 'KeyF') act.mine = false; }); addEventListener('blur', clearInput);
-const look = (dx, dy, s) => { P.yaw -= dx * s; P.pitch = clamp(P.pitch - dy * s, -1.55, 1.55); };
+const look = (dx, dy, s) => { P.turn += Math.abs(dx * s); P.yaw -= dx * s; P.pitch = clamp(P.pitch - dy * s, -1.55, 1.55); };
 let drag = null;
 canvas.addEventListener('pointerdown', e => {
   audio(); if (!playing || panel) return; canvas.focus({ preventScroll: true });
@@ -856,7 +1021,7 @@ function movePlayer(dt) {
   let f = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0) - joy.y, s = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0) + joy.x; const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
   const wet = get(Math.floor(P.x), Math.floor(P.y + .5), Math.floor(P.z)) === WATER, sp = wet ? 3 : K.ShiftLeft ? 6.6 : 4.7, sn = Math.sin(P.yaw), cs = Math.cos(P.yaw), k = Math.min(1, dt * (P.ground ? 13 : 5));
   P.vx += ((-sn * f + cs * s) * sp - P.vx) * k; P.vz += ((-cs * f - sn * s) * sp - P.vz) * k;
-  if (wet) { P.vy += ((K.Space ? 3.6 : -1.1) - P.vy) * Math.min(1, dt * 5); } else { P.vy = Math.max(-32, P.vy - 25 * dt); if (K.Space && P.ground) { P.vy = 8.1; P.ground = false; } }
+  if (wet) { P.vy += ((K.Space ? 3.6 : -1.1) - P.vy) * Math.min(1, dt * 5); } else { P.vy = Math.max(-32, P.vy - 25 * dt); if (K.Space && P.ground) { P.vy = 8.1; P.ground = false; P.jumps++; } }
   const x = clamp(P.x + P.vx * dt, 1, W - 1), z = clamp(P.z + P.vz * dt, 1, W - 1); let bump = false;
   if (!hits(x, P.y, P.z)) P.x = x; else { bump = true; P.vx *= .2; } if (!hits(P.x, P.y, z)) P.z = z; else { bump = true; P.vz *= .2; }
   if (bump && l > .3) { if (P.ground && !hits(x, P.y + 1.05, z) && !hits(P.x, P.y + 1.05, P.z)) P.vy = 7.6; else if (wet) P.vy = Math.max(P.vy, 5.5); }
@@ -874,7 +1039,7 @@ let mining = null, placeT = 0;
 const need = b => b.tier && S.tier < b.tier;
 function place() {
   const now = performance.now(); if (!playing || panel || now - placeT < 170) return; const h = ray(), gh = ghostAt(h ? h.d + .01 : 5.6), w = folkAt(lookDir(), gh ? gh.d : h ? h.d : 5); if (w) { placeT = now; return talk(w.p.i); } if (!h && !gh) return; if (!gh && B[h.id].use) return use(h); placeT = now;
-  const b = HOT[S.slot]; if (gh && b !== S.job.id) return toast(`Bruk ${FOLK[S.job.i].many} her`); if (!cnt(b) && S.job?.k === 'build' && !S.job.ready && b === S.job.id) { const n = missing().length; give(b, n); toast(`Du fikk ${n} ${FOLK[S.job.i].many} til`); }
+  const b = HOT[S.slot], bw = gh || S.school || S.job?.k === 'build' && !S.job.ready ? buildWith() : null; if (gh && b !== bw.id) return toast(`Bruk ${bw.many} her`); if (!gh && S.school && toBuild().length) return toast('Sikt der det lyser'); if (!cnt(b) && bw?.id === b && toBuild().length) { const n = toBuild().length; give(b, n); toast(`Du fikk ${n} ${n > 1 ? bw.many : B[b].name.toLowerCase()} til`); }
   if (!cnt(b)) return toast(`Du har ikke flere ${B[b].name.toLowerCase()}`); const p = gh || (B[h.id].cross ? h.p : h.p.map((v, i) => v + h.n[i])); if (!inW(...p) || solid(...p)) return;
   if (p[0] + 1 > P.x - R && p[0] < P.x + R && p[2] + 1 > P.z - R && p[2] < P.z + R && p[1] + 1 > P.y && p[1] < P.y + HT) return gh && toast('Gå litt bort, så får blokken plass'); S.inv[b]--; setBlock(...p, b); if (get(p[0], p[1] - 1, p[2]) === GRASS) setBlock(p[0], p[1] - 1, p[2], DIRT); drawBar(); noise(520, .08, .25); swing = 1; drawGhost(); findGoal();
 }
@@ -892,6 +1057,7 @@ function mine(dt, h) {
   if (!act.mine || !h) { mining = null; crack.visible = false; return; } if (h.w) { crack.visible = false; if (!act.used) { act.used = true; talk(h.w.p.i); } return; } const b = B[h.id]; swing = Math.max(swing, .01); if (b.fixed) { crack.visible = false; return; }
   if (b.use) { if (!act.used) { act.used = true; use(h); } return; }
   if (need(b)) { if (!act.used) { act.used = true; use(h); } return; }
+  if (S.school && SCHOOL[S.school.k].k === 'mine' && !schoolAll().some(c => I(...c) === h.i)) { mining = null; crack.visible = false; return; } // ingen hull i bakken på øvingsplassen
   if (mining?.i !== h.i) mining = { i: h.i, t: 0 }; mining.t += dt * (1 + S.tier * .45) / b.hard; if ((digSnd -= dt) < 0) { digSnd = .19; sndDig(h.id); burst(h.p[0] + .5 + h.n[0] * .5, h.p[1] + .5 + h.n[1] * .5, h.p[2] + .5 + h.n[2] * .5, colsOf(h.id), 2, 1.5, .4, .07); }
   crack.visible = !b.cross; crack.position.set(...h.p).addScalar(.5); crack.material.map = crackT[Math.min(4, mining.t * 5 | 0)];
   if (mining.t >= 1) { mining = null; crack.visible = false; if (b.ore) { act.mine = false; return use(h); } breakBlock(h.p, h.id); if (b.drop) give(b.drop, 1); drawGhost(); findGoal(); }
@@ -908,7 +1074,7 @@ function step(dt) {
   hand.visible = playing; if (swing > 0) { swing += dt * 4.5; if (swing > 1) swing = act.mine ? .01 : 0; } const w = Math.sin(swing * Math.PI), port = cam.aspect < 1; hand.position.set(port ? .1 : .3, -.42 + Math.sin((P.step || 0) * 3) * .01 - w * .06, -.72 - w * .1); hand.rotation.set(-w * .9, -.75, .1 + w * .3);
   if (handMesh && playing) { const i = I(clamp(P.x | 0, 0, 127), clamp(P.y + 1.6 | 0, 0, H - 1), clamp(P.z | 0, 0, 127)); handMesh.material.color.setScalar(Math.max(.3, (sky[i] / 15) ** 1.5, (blk[i] / 15) ** 1.5)); }
   const under = playing && get(Math.floor(cam.position.x), Math.floor(cam.position.y + .12), Math.floor(cam.position.z)) === WATER; $('wet').hidden = !under; scene.fog.near = U.fogN.value = under ? 2 : 50; scene.fog.far = U.fogF.value = under ? 28 : 135;
-  moveAnimals(dt); moveFolk(dt); moveParts(dt); gMat.opacity = .26 + Math.sin(U.uTime.value * 4) * .1; clouds.position.x = C0 + ((U.uTime.value * .6) % 40) - 20; skyMesh.position.copy(cam.position);
+  moveAnimals(dt); moveFolk(dt); moveBo(dt); moveParts(dt); gMat.opacity = .26 + Math.sin(U.uTime.value * 4) * .1; clouds.position.x = C0 + ((U.uTime.value * .6) % 40) - 20; skyMesh.position.copy(cam.position);
   if (dirty.size) { let n = 9; for (const i of dirty) { dirty.delete(i); buildChunk(i); if (!--n) break; } shadowDirty = true; }
   if (playing && (goalT -= dt) < 0) { goalT = 1.5; findGoal(); saveSoon(); } if (playing) drawCompass();
 }
@@ -928,8 +1094,9 @@ async function buildWorld() {
 async function start(data) {
   let d = data; if (!d?.s) try { d = JSON.parse(localStorage.getItem(KEYNAME)); } catch { } const old = d?.s && d.pos;
   if (old) { Object.assign(S, d.s); Object.assign(prog, d.p); for (let i = 0; i < d.e.length; i += 2) edits.set(d.e[i], d.e[i + 1]); }
-  resize(); skyAt(old ? S.time : .07); await tick(); await buildWorld(); if (old) [P.x, P.y, P.z, P.yaw, P.pitch] = d.pos; else spawn(); if (hits(P.x, P.y, P.z)) spawn(); makeHand(); drawBar(); setGfx(gfx); picks('sGrade', 'sOps'); $('load').hidden = true; $('ready').hidden = false; if (old) $('play').textContent = 'Fortsett eventyret';
-  $('play').onclick = () => { audio(); playing = true; $('start').hidden = true; $('hud').hidden = false; findGoal(); lock(); toast(TOUCH ? 'Hold Hakk for å hakke. Trykk Bygg for å bygge.' : 'WASD: gå. Hold venstre museknapp: hakk. Høyre: bygg.'); save(); };
+  resize(); skyAt(old ? S.time : .07); await tick(); await buildWorld(); if (old) [P.x, P.y, P.z, P.yaw, P.pitch] = d.pos; else spawn(); if (hits(P.x, P.y, P.z)) spawn(); makeHand(); drawBar(); setGfx(gfx); picks('sGrade', 'sOps'); $('load').hidden = true; $('ready').hidden = false; if (old) { $('play').textContent = 'Fortsett eventyret'; $('play2').textContent = 'Byggeskole'; $('play2').hidden = !!S.school; }
+  const go = school => { audio(); playing = true; $('start').hidden = true; $('hud').hidden = false; if (school) startSchool(); else if (!old) S.schooled = true; findGoal(); lock(); if (!S.school) toast(TOUCH ? 'Hold Hakk for å hakke. Trykk Bygg for å bygge.' : 'WASD: gå. Hold venstre museknapp: hakk. Høyre: bygg.'); save(); };
+  $('play').onclick = () => go(!old); $('play2').onclick = () => go(!!old);
   requestAnimationFrame(t => { last = t; loop(t); });
 }
 const boot = d => start(d).catch(e => { console.error(e); $('intro').textContent = 'Spillet klarte ikke å starte her. Prøv en nyere nettleser.'; });
